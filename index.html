@@ -1210,7 +1210,9 @@ var CHANGELOG=[ {v:'v3.00',items:[
    ['bal','三叉山入场5项（三柱+绕山探路+知难而退），百关/山巅/中央大殿均增避战退出；避战卸标记可再抽。'],
    ['fix','蛊材淬境改为属性面板「蛊材」栏的手动「淬境」按钮（满3份且未达次数/修为上限才显示）；凡人期不再自动弹盘。'],
    ['bal','灵泉等事件收紧奖励：不再默认抬流派境界/塞道心，按事件本身给标记或轻量收益。'],
-   ['doc','版本升至 v3.00；对齐「三交感、奖励收紧、蛊虫文案、面板淬境、避战与多选项」参考清单。']
+   ['bal','炼天第二世时代凡人支线（含粮道风波、族长旧令等）：默认三分支不再给流派境界/道心/道缘；改为蛊材或道德/纯经历。'],
+   ['bal','炼天第二世 MORTAL_SCENES 好结果不再高概率抬等级与道心。'],
+   ['doc','版本升至 v3.00；对齐参考清单，并先收紧炼天第二世随意发奖。']
   ]}, {v:'v2.99',items:[
    ['new','凡人期新增独立「蛊材」计数：凡人事件结算按结果积累蛊材，面板显示当前数量；升仙后不再积累。'],
    ['new','新增凡人期「蛊材淬境」：消耗 3 份蛊材提升 1 级修为（S.lv，五转巅峰封顶），每世最多淬炼 2 次，仅 S.lv<6 可用。'],
@@ -12299,11 +12301,24 @@ async function eraMortalExtraDispatch(name){
   /* 拒绝入寨只结束往来，不凭空获得修行收益。 */
   S.marks.push('已见·异人来使');chr(name);renderPanel();return true;
  }
- if(S.eraIdx===10&&(name==='古月博·族长旧令'||name==='商心慈·粮道风波')){
+ /* v3.00：炼天第二世（era 10）凡人支线奖励收紧——办事/调查/稳局默认不给境界与道心。 */
+ if(S.eraIdx===10){
   var ec=await optW(name,e.options||[['细查来历',40],['出手相助',35],['收存线索',25]]);
-  if(ec===0){await say(e.outcomes[0],'sys');await mortalGrowthReward(mortalEraRewardSchool(S.eraIdx),name);await say('流派境界精进。','good');}
-  else if(ec===1){await say(e.outcomes[1],'sys');dhStep();S.morIdx=Math.min(7,S.morIdx+1);await say('道心+1，道德+1。','good');}
-  else{await say(e.outcomes[2],'sys');S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('道缘+1。','gold');}
+  var _b10=ec===0?'细查来历':(ec===1?'出手相助':'收存线索');
+  if(ec===0){
+   if(e.outcomes&&e.outcomes[0])await say(e.outcomes[0],'sys');
+   gainGuCai(1);
+   await say('你把这件事办结了，顺手收得一些可用蛊材（蛊材+1）。没有因此顿悟流派。','good');
+  }else if(ec===1){
+   if(e.outcomes&&e.outcomes[1])await say(e.outcomes[1],'sys');
+   S.morIdx=Math.min(7,S.morIdx+1);
+   await say('你出面压住了场面——道德+1。心性未动，道心不加。','good');
+  }else{
+   if(e.outcomes&&e.outcomes[2])await say(e.outcomes[2],'sys');
+   S.flags.daoYuan=(S.flags.daoYuan||0)+1;
+   await say('你记下关键节点——道缘+1。没有因此顿悟流派或道心。','good');
+  }
+  if(ERA_MORTAL_LINKS.some(function(x){return x.from===name;}))S.marks.push('支线选择·'+name+'·'+_b10);
   S.marks.push('已见·'+name);chr(name);renderPanel();return true;
  }
  /* v2.50：炼天第二世四条游历事件改为多段盘（三路门槛／判定／单场死斗／硬失败／世界资产／一次性门控），
@@ -12922,15 +12937,24 @@ async function genericEvent(name){
   await say(scene.outcomes[outcomeI],outcomeI===0?'good':'');
  }
  var FB=(S.flags.fudi?0.15:0)+(hasSchool('血道')?0.15:0);
- if(outcomeI===0){
+ /* v3.00：炼天第二世凡人场景奖励收紧 */
+ if(S.eraIdx===10&&S.fyLife===2){
+  if(outcomeI===0){
+   if(R(0.28+FB))await wormUp(1);
+   gainGuCai(1);
+  }else if(outcomeI===1){
+   if(R(0.22+FB))gainGuCai(1);
+  }
+ }else if(outcomeI===0){
   if(R(0.68+FB+tyBonusP())&&S.lv<5){S.lv+=1;log('等级+1 → '+lvName(),'good');}
   if(R(0.45+FB))await wormUp(1);
   if(R(0.3+FB))dhStep();
+  gainGuCai(1);
  }else{
   if(R(0.38+FB)&&S.lv<5)S.lv+=1;
   if(R(0.35+FB))await wormUp(1);
+  if(outcomeI<=1)gainGuCai(1);
  }
- if(outcomeI<=1)gainGuCai(1); /* v2.98：凡人游历所得零散蛊材，计入蛊材库存 */
  chr(name+'（'+scene.records[outcomeI]+'）');
 }
 
