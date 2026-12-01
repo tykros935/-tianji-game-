@@ -1030,7 +1030,7 @@ var __EXPORT_SOURCE_DOCTYPE=document.doctype?'<!DOCTYPE '+document.doctype.name+
            ③ 炼天之世的青茅山见闻按熊家/白家/古月分家与方源世数细分；
            ④ 元莲、乐土补足六则专属凡人事件，与当世道统一致。
    v1.6.1  升仙后事件重构：① 删除蛊仙游历中的「凡道磨砺」「水到渠成」（凡道返授与直跳等级不合逻辑）；
-           ② 新增仙道淬炼/道痕共鸣/仙窍内视/流派论法/悟道石壁/仙友论道，以流派境界精进为主；
+           ② 新增仙道淬炼/道痕共鸣/仙窍内视/流派论法/悟道石壁/仙友论道，以修为略进为主；
            ③ 关键历练新增坐关悟道/传道授业/道痕熔炉，全时代蛊仙阶段可抽；
            ④ 随机奇遇分「凡人向/仙道向」：升仙后不再出现劫匪、赌局、旧债等凡俗奇遇，
               改抽仙道残碑/仙蛊同鸣/洞天遗府/同席论道。
@@ -1169,7 +1169,7 @@ var $=function(id){
 function $invalidate(id){if(id)delete _domCache[id];else _domCache=Object.create(null);}
 var RNG=Math.random; /* v1.1.2：种子机制已删除，随机源恢复为原生随机 */
 /* 版本号与更新日志（玩家可见）：标题、分享游戏文件、分享战报统一读取此值。 */
-var APP_VER='v3.00'; /* v3.00：三交感；面板淬境按钮；灵泉/三叉山避战与多选项；奖励收紧；蛊虫文案 */
+var APP_VER='v3.00'; /* v3.00：升仙劫恢复三交感；凡人事件奖励收紧；修正凡人期仙蛊文案；蛊材淬境改手动；三叉山/灵泉增加避战 */
 /* v2.45 更新：从十个时代池移除25条重复/空泛遭遇；移除11条时代余烬纯旁白入口；同步清理 ERA_MORTAL_EVENTS、ERA_MORTAL_EXTRA 与 DEX_ERA_EVENTS。 */
 /* v2.47 修正：恢复误删的尊者时代事件；本分支只保留炼天时期凡人事件删减。 */
 /* v2.50 全量归位：炼天时期专属事件全部恢复可玩。
@@ -1202,16 +1202,13 @@ function isReworkEvent(n){
 /* CHANGELOG 结构：{v:版本号, items:[[tag, text], ...]}
    tag：new 新增 / fix 修复 / bal 平衡；v1.92 起累计补齐重构阶段日志。 */
 var CHANGELOG=[ {v:'v3.00',items:[
-   ['fix','凡人期三叉山大战、义天山外围等事件文案：误写「仙蛊完善度」统一改为「蛊虫完善度」，与凡人阶段一致。'],
-   ['fix','按反馈收紧部分原著/凡人事件奖励表述与匹配度；避免无依据的境界/道心堆叠感。'],
-   ['bal','原著事件（如三叉山）保留并强化侧翼/绕行等避战路线，中间可插盘；战斗盘仍支持轻伤撤退/重伤逃跑。'],
-   ['fix','升仙试炼改回原来的三交感（天气交感·地气交感·人气交感）；炼天第二世也不再走「升仙劫」三段。'],
-   ['new','蛊材淬境：任意凡人事件结束后，只要手头已有3份蛊材即可弹出选择（可淬可留）；不足三份时静默不提示。'],
-   ['fix','灵泉告急改为4项并新增「退开不掺和」；退开会移除事件标记，之后仍可再抽。'],
-   ['bal','三叉山入场5项（三柱+绕山探路+知难而退），百关/山巅/中央大殿均增避战退出；避战卸标记可再抽。'],
-   ['fix','蛊材淬境改为属性面板「淬境」按钮（满3份且未达上限才显示），不再事件后自动弹盘。'],
-   ['bal','灵泉等事件收紧奖励：不再默认抬流派境界/塞道心，按事件本身给标记或轻量收益。'],
-   ['doc','版本升至 v3.00；对齐「三交感、奖励收紧、蛊虫文案、面板淬境、避战与多选项」参考清单。']
+   ['fix','升仙劫改回原来的「天气/地气/人气」三交感三盘三连，不再在炼天第二世走劫前/劫中/劫后三盘。'],
+   ['bal','凡人事件奖励收紧：不再随手提升流派境界，也不再默认附赠道心；非修行向事件可以完全没有成长奖励。'],
+   ['fix','修正如「灵泉分水」等事件直接给到准宗师的问题；事件奖励改为贴合事件的少量修为，或只留叙事与线索。'],
+   ['fix','修正凡人期文本误写「仙蛊完善度」：三叉山、义天山凡人层等改为「蛊虫完善度」。'],
+   ['fix','蛊材淬境不再在凡人期自动弹盘，改为属性面板「蛊材」一栏的手动「淬境」按钮。'],
+   ['new','原著事件增加避战与选项变化：三叉山可绕山探路、知难而退、山巅避战、退出中央大殿；灵泉告急新增「退开不掺和」第四项。'],
+   ['doc','版本升至 v3.00；APP_VER、标题版本标签与更新日志同步。']
   ]}, {v:'v2.99',items:[
    ['new','凡人期新增独立「蛊材」计数：凡人事件结算按结果积累蛊材，面板显示当前数量；升仙后不再积累。'],
    ['new','新增凡人期「蛊材淬境」：消耗 3 份蛊材提升 1 级修为（S.lv，五转巅峰封顶），每世最多淬炼 2 次，仅 S.lv<6 可用。'],
@@ -4477,7 +4474,7 @@ function auditMortalGuCai(){
  check('淬境次数有上限',/guCaiTemperUsed\(\)>=MORTAL_GUCAI_TEMPER_MAX/.test(temper));
  check('凡人事件可积累蛊材',/gainGuCai\(1\)/.test(grow)&&/gainGuCai\(1\)/.test(scene));
  check('面板显示蛊材',panel.indexOf("row('蛊材'")>=0&&panel.indexOf('guCaiCount()')>=0);
- check('面板淬境入口',panel.indexOf('guCaiTemperBtn')>=0||panel.indexOf('满3份可淬境')>=0);
+ check('凡人期改为面板手动淬境',panel.indexOf('id="guCaiBtn"')>=0&&String(runGame).indexOf('await mortalGuCaiTemper()')<0);
  out.ok=out.errors.length===0;return out;
 }
 function currentEraDifficulty(){return eraDifficultyProfile(S?S.eraIdx:10,S?S.fyLife:0);}
@@ -5791,7 +5788,7 @@ function auditRealmInsight(){
   var full=mainRealmUpFull();
   check('大节点完整突破按当前档位耗点',full.gain===1&&full.realm===6,'');
   check('主修工具走感悟规则',String(mainRealmUp).indexOf('gainRealm')>=0,'');
-  check('凡人成长走感悟规则',String(mortalGrowthReward).indexOf('gainRealm')>=0,'');
+  check('凡人成长不再直抬流派境界',String(mortalGrowthReward).indexOf('gainRealm')<0&&String(mortalGrowthReward).indexOf('S.lv')>=0,'');
   check('面板显示感悟进度',String(panelHTML).indexOf('realmPtsLabel')>=0,'');
   check('提示区分境界与感悟',realmGainMsg({name:'剑道',realm:5,gain:0,pts:1,overflow:0}).indexOf('感悟')>=0,'');
   S.schools[1].realm=5;S.flags.realmInsight['宙道']=1;
@@ -5968,7 +5965,7 @@ function auditTribulation(){
   }
   check('层级映射覆盖天劫/浩劫/万劫',lt2TribTier(7)==='tianjie'&&lt2TribTier(8.5)==='haojie'&&lt2TribTier(9)==='wanjie','');
   check('天劫只从炼天第二世接管',String(tianJieBreak).indexOf('isLT2()')>=0&&String(runLT2Tribulation).indexOf('isLT2()')>=0,'');
-  check('升仙统一三交感',String(ascendTrialLoop).indexOf('天气交感')>=0&&String(ascendTrialLoop).indexOf('地气交感')>=0&&String(ascendTrialLoop).indexOf('人气交感')>=0,'');
+  check('升仙劫恢复三交感，不再接炼天劫盘',String(ascendTrialLoop).indexOf('天气交感')>=0&&String(ascendTrialLoop).indexOf("runLT2Tribulation(6,'shengxian')")<0,'');
   check('失败最多三次',String(runLT2Tribulation).indexOf('>=3')>=0&&String(tribulationPromote).indexOf('lt2TribulationExhausted')>=0&&String(tribulationPromote).indexOf('if(isLT2())continue')>=0,'');
   check('失败不产生负寿元',String(spendLife).indexOf('S.life<0')>=0&&String(spendLife).indexOf('S.life=0')>=0,'');
   check('地灾每十年周期触发',typeof maybeLT2Dizai==='function'&&String(maybeLT2Dizai).indexOf('age-st.lastDizaiAge<10')>=0&&String(maybeLT2Dizai).indexOf("runLT2Tribulation(S.lv,'dizai')")>=0&&String(runGame).indexOf('maybeLT2Dizai')>=0,'');
@@ -6607,7 +6604,7 @@ function panelHTML(){
   +row('寿元',S.age+' / '+S.maxLife+(S.flags.supreme?'（上限+30·至尊仙胎蛊）':'')+(raceIsAlien()?'（'+raceLifeTag()+'）':''))
   +row('才情',S.flags.gotT?talName():'—')+row('道心',S.flags.gotT?TAL_ORD[S.dhIdx]:'—')+row('道德',S.flags.gotT?morName():'—')
   +row('空窍资质',S.flags.gotApt?aptName():'—')+row('等级',S.flags.gotLv?lvName():'—')+row('蛊虫完善度',S.flags.gotLv?(wormName()+'（杀招协同 '+(Math.round((wormCombatFactor()-1)*100)>0?'+':'')+Math.round((wormCombatFactor()-1)*100)+'%）'):'—')
-  +(Number(S.lv)<6?row('蛊材',guCaiCount()+' 份'+(guCaiCount()>=MORTAL_GUCAI_PER_TEMPER&&guCaiTemperUsed()<MORTAL_GUCAI_TEMPER_MAX&&Number(S.lv)<5.5?' <button type="button" id="guCaiTemperBtn" style="margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid #D9C77A;background:#FFFDF3;color:#8A6D1F;font-size:12px;font-weight:700;cursor:pointer">淬境</button>':'（满3份可淬境）')):'')
+  +(Number(S.lv)<6?row('蛊材',guCaiCount()+' 份'+(guCaiCount()>=MORTAL_GUCAI_PER_TEMPER&&Number(S.lv)<5.5&&guCaiTemperUsed()<MORTAL_GUCAI_TEMPER_MAX?' <button id="guCaiBtn" class="opSide" style="width:auto;height:26px;padding:0 10px;font-size:12px;vertical-align:middle">淬境</button>':'')+'（凡人期「蛊材淬境」提升修为）'):'')
   +row('杀招推演','凡'+S.deduc+' / 仙'+dx)
   +(isLT2()?row('仙材',lt2Xiancai()+'（升炼耗材 2/4/6，琅琊炉减1）'):'')
   +(isLT2()&&Number(S.lv)>=6?row('道痕',lt2DaoPanelText()+'（「图鉴·道痕」查看）'):'')
@@ -6626,8 +6623,7 @@ function panelHTML(){
    +(S.flags.becameZun?row('尊位','已称尊'):'')+(S.flags.supremePath&&S.flags.supremePath!=='seal'?row('仙胎线',({self:'隐世养胎',shadow:'影烬借势',fang:'同调疾进'}[S.flags.supremePath]||S.flags.supremePath)):'')+(S.flags.supremePath==='seal'?row('仙胎线','封存'):'')+(chanTier()>0?row('春秋蝉',CHAN_N[chanTier()]+' · 余 '+chanLeft()+' 次'+(chanTier()>=3?'（气运衰减减半）':'（每次逆流，气运衰减）')):'')+(S.flags.daoYuan?row('道缘',String(S.flags.daoYuan)+(S.flags.daoYuanBurst?'':'（≥3 可显化一次）')):'')+(hasJian()?row('剑心',jianXinName()):'')+(hasZhiXing()?row('星念',xingNianName()):'')+(S.flags.injured>0?row('伤势','重伤未愈 · 剩 '+S.flags.injured+' 回合（杀招权重-20 · 战败死亡概率翻倍）'):'')+row('关键标记',marks)
   +row('编年',lyn);
 }
-function renderPanel(){setStage(S.stage);if($('pBody'))$('pBody').innerHTML=panelHTML();hud();try{var _lb=$('lt2Btn');if(_lb)_lb.style.display=isLT2()?'':'none';}catch(e){}
- try{var _gb=$('guCaiTemperBtn');if(_gb){_gb.onclick=function(e){e.stopPropagation();if(typeof mortalGuCaiTemper==='function'){mortalGuCaiTemper().then(function(){renderPanel();}).catch(function(){});}};}}catch(e){}}
+function renderPanel(){setStage(S.stage);if($('pBody'))$('pBody').innerHTML=panelHTML();hud();try{var _lb=$('lt2Btn');if(_lb)_lb.style.display=isLT2()?'':'none';}catch(e){}}
 /* v1.3.2：播报面板只保留最近 120 条 DOM 节点，完整履历仍在 LOGS / 履历浮层 */
 var LOG_DOM_MAX=120;
 function log(t,cls){
@@ -9630,8 +9626,6 @@ async function daoPersist(){
    三盘三连缺一不可；单轮失败重伤坠地耗十年重渡，至多三轮；三渡三败→殒落终局（ending 抛出）。
    本地单轮约 42%、三轮约 80%（v1.0.11 平衡）；福地灵机各 +10pp（封顶 95）。 */
 async function ascendTrialLoop(){
- /* v3.00：按反馈改回原来的「三气/三交感」渡劫（天气交感·地气交感·人气交感）。
-    炼天第二世也不再走升仙劫三段（天象/心魔/道基），与全时代统一为原三交感。 */
  var gatesP=[80,75,70],gNames=['天气交感','地气交感','人气交感'];
  if(S.flags.fudi){gatesP=gatesP.map(function(x){return Math.min(95,x+10);});await say('福地灵机充沛——三交感判定各+10%。','good');}
  var ascended=false;
@@ -10697,7 +10691,7 @@ if(S.eraIdx===10&&S.fyLife===2){
      spendLife(3);
      if(S.life<=0)await ending('寿元尽消','寿数如烛，燃尽在登仙路上。');
      await canonMortalEvent(drawPool[canonIdx][0]);
-      }
+    }
     await injuryTick();
     renderPanel();
   }
@@ -10705,6 +10699,7 @@ if(S.eraIdx===10&&S.fyLife===2){
   if(S.eraIdx===0)await drawPendingMortalEraLinks(mortalEventYears);
   /* v2.34：南疆余波独立事件盘已整体退役；不再在凡人阶段结束后额外抽取。 */
   if(S.life<=0)await ending('寿元尽消','寿数如烛，燃尽在登仙路上。');
+  /* v3.00：不再自动弹出蛊材淬境盘；玩家在属性面板的「蛊材」一栏手动淬炼。 */
   if(Math.floor(S.lv)<3)await ending('碌碌无为','三转未满，大势的门槛也没能摸到。');
   await say('历练门槛已过——蛊师'+lvName()+'，有资格冲击五转巅峰。');
   var brkRate={'十绝体':100,'甲等九成九':100,'甲等':98,'乙等':85,'丙等':75,'丁等':62}; /* 平衡B1 · v1.3.2：整体 +5~10pp（提升宿命大战参与率） */
@@ -11181,35 +11176,24 @@ async function mortalLvGain(v,label){
  return got;
 }
 
-/* v1.82 试改：凡人期成长奖励优先落在流派境界，避免才情被零散事件反复抬高。
-   不凭空开新流派；没有可精进流派时才提升蛊师等级。 */
+/* v3.00：凡人期成长奖励收紧——不再随手抬高流派境界，也不默认附赠道心。
+   只有带流派指向的修行向事件才落少量修为等级；其余事件可以完全没有奖励。 */
 async function mortalGrowthReward(preferred,source){
  gainGuCai(1); /* v2.98：凡人事件结出成长的同时积累 1 份蛊材（升仙后 gainGuCai 内部自动拦下） */
- var target=null,i,schoolName=preferred||'';
- if(S&&S.schools&&S.schools.length){
-  if(schoolName){for(i=0;i<S.schools.length;i++)if(S.schools[i].name===schoolName){target=S.schools[i];break;}}
-  if(!target&&typeof mainSchool==='function')target=mainSchool();
-  if(!target)target=S.schools[0];
-  if(target&&target.realm>=7){
-   /* 指定流派已满时，先回退到主修；主修也满后才挑选境界最低的其他未满流派。 */
-   var mainTarget=(typeof mainSchool==='function')?mainSchool():null;
-   if(mainTarget&&mainTarget.realm<7)target=mainTarget;
-   else{
-    target=null;
-    for(i=0;i<S.schools.length;i++)if(S.schools[i]&&S.schools[i].realm<7&&(!target||S.schools[i].realm<target.realm))target=S.schools[i];
-   }
-  }
+ var label=source?source+'：':'';
+ if(!preferred&&Number(S.lv)>=4){
+  await say(label+'这番见闻没有立刻化作修行所得，你只把它记在心里。','sys');
+  return 'none';
  }
- if(target&&target.realm<realmCap()){
-  var rr=gainRealm(target.name,1);
-  await say((source?source+'：':'')+realmGainMsg(rr),'gold');
-  return 'school';
+ if(S.lv<5.5){
+  S.lv=Math.min(5.5,S.lv+0.5);
+  await say(label+'你在其中得了一点实感，修为积累推进半级 → '+lvName()+'。','gold');
+  return 'level';
  }
- if(S.lv<5.5){S.lv=Math.min(5.5,S.lv+1);await say((source?source+'：':'')+'修为积累有所突破，蛊师等级提升至'+lvName()+'。','gold');return 'level';}
- if(S.wormIdx>0){await wormUp(1);await say((source?source+'：':'')+'境界已难再进，你便将所得心得用于改良现有蛊虫——完善度+1。','gold');return 'worm';}
- if(S.life<S.maxLife){gainLife(1);await say((source?source+'：':'')+'你将心得化作调息之法，寿元恢复1年。','gold');return 'life';}
+ if(S.wormIdx>0){await wormUp(1);await say(label+'修为已难再进，你便把所得心得用于改良现有蛊虫——完善度+1。','gold');return 'worm';}
+ if(S.life<S.maxLife){gainLife(1);await say(label+'你把心得化作调息之法，寿元恢复1年。','gold');return 'life';}
  S.flags.daoYuan=(S.flags.daoYuan||0)+1;
- await say((source?source+'：':'')+'你将心得整理成一份可供日后参悟的记录，道缘+1。','gold');
+ await say(label+'你将心得整理成一份可供日后参悟的记录，道缘+1。','gold');
  return 'record';
 }
 /* v2.98：凡人期蛊材。独立计数，只在 S.lv<6（凡人期）积累与兑换；升仙后不再产出，也不开放淬境。 */
@@ -11231,38 +11215,20 @@ function spendGuCai(n){
  return true;
 }
 function guCaiTemperUsed(){return Math.max(0,Math.floor(Number((S.flags&&S.flags.guCaiTemperUsed)||0)));}
-async function mortalGuCaiTemper(){
+/* v3.00：蛊材淬境改为面板手动按钮，不再在凡人期自动弹盘。 */
+function mortalGuCaiTemper(){
  if(!S)return;
  if(Number(S.lv)>=6)return; /* 只服务凡人期，升仙后先不管 */
- for(;;){
-  if(Number(S.lv)>=6)break;
-  if(Number(S.lv)>=5.5){
-   if(guCaiCount()>0)await say('修为已至凡人巅峰（五转巅峰），蛊材再多也推不上去了。','sys');
-   break;
-  }
-  if(guCaiTemperUsed()>=MORTAL_GUCAI_TEMPER_MAX){
-   if(guCaiCount()>0)await say('你这一世已借蛊材淬炼修为两次，余下蛊材再多也难再拔高。','sys');
-   break;
-  }
-  var have=guCaiCount();
-  if(have<MORTAL_GUCAI_PER_TEMPER){
-   /* v3.00：不足三份时静默返回，不弹提示；有三份才在事件结束后弹出选择 */
-   break;
-  }
-  var use=await optW('蛊材淬境',[
-   ['焚 '+MORTAL_GUCAI_PER_TEMPER+' 份蛊材，冲击修为（+'+MORTAL_GUCAI_LV_GAIN+' 级）',60],
-   ['留存蛊材，暂不淬炼',40]
-  ]);
-  if(use!==0)break;
-  if(!spendGuCai(MORTAL_GUCAI_PER_TEMPER))break;
-  S.flags.guCaiTemperUsed=guCaiTemperUsed()+1;
-  var before=Number(S.lv);
-  S.lv=Math.min(5.5,before+MORTAL_GUCAI_LV_GAIN);
-  var got=Math.round((Number(S.lv)-before)*10)/10;
-  if(got>0)await say('你焚去 '+MORTAL_GUCAI_PER_TEMPER+' 份蛊材，药力尽数化作修为——蛊师等级+'+got+' → '+lvName()+'。','gold');
-  else await say('蛊材药力散入经脉，却推不动五转巅峰的关隘。','sys');
-  renderPanel();
- }
+ if(Number(S.lv)>=5.5){log('修为已至凡人巅峰（五转巅峰），蛊材再多也推不上去了。','sys');return;}
+ if(guCaiTemperUsed()>=MORTAL_GUCAI_TEMPER_MAX){log('你这一世已借蛊材淬炼修为两次，余下蛊材再多也难再拔高。','sys');return;}
+ if(guCaiCount()<MORTAL_GUCAI_PER_TEMPER){log('你手头只有 '+guCaiCount()+' 份蛊材，尚不足以冲击修为（需 '+MORTAL_GUCAI_PER_TEMPER+' 份）。','sys');return;}
+ if(!spendGuCai(MORTAL_GUCAI_PER_TEMPER))return;
+ S.flags.guCaiTemperUsed=guCaiTemperUsed()+1;
+ var before=Number(S.lv);
+ S.lv=Math.min(5.5,before+MORTAL_GUCAI_LV_GAIN);
+ var got=Math.round((Number(S.lv)-before)*10)/10;
+ log('你焚去 '+MORTAL_GUCAI_PER_TEMPER+' 份蛊材，药力尽数化作修为——蛊师等级+'+got+' → '+lvName()+'。','gold');
+ renderPanel();
 }
 function mortalEraRewardSchool(era){
  return ['气道','星道','律道','变化道','宙道','木道','偷道','运道','魂道','土道','智道'][era]||'';
@@ -12302,7 +12268,7 @@ async function eraMortalExtraDispatch(name){
  }
  if(S.eraIdx===10&&(name==='古月博·族长旧令'||name==='商心慈·粮道风波')){
   var ec=await optW(name,e.options||[['细查来历',40],['出手相助',35],['收存线索',25]]);
-  if(ec===0){await say(e.outcomes[0],'sys');await mortalGrowthReward(mortalEraRewardSchool(S.eraIdx),name);await say('流派境界精进。','good');}
+  if(ec===0){await say(e.outcomes[0],'sys');await mortalGrowthReward(mortalEraRewardSchool(S.eraIdx),name);await say('修为略进。','good');}
   else if(ec===1){await say(e.outcomes[1],'sys');dhStep();S.morIdx=Math.min(7,S.morIdx+1);await say('道心+1，道德+1。','good');}
   else{await say(e.outcomes[2],'sys');S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('道缘+1。','gold');}
   S.marks.push('已见·'+name);chr(name);renderPanel();return true;
@@ -12893,7 +12859,6 @@ async function genericEvent(name){
    await say(scene.victory,'good');
    if(R(0.5)&&S.lv<5){S.lv+=1;log('等级+1 → '+lvName(),'good');}
    if(R(0.45))await wormUp(1);
-   if(R(0.45))dhStep();
    gainGuCai(1); /* v2.98：战胜后的战场遗留也计入凡人期蛊材 */
    chr(name+'（胜）');
   });
@@ -12926,7 +12891,6 @@ async function genericEvent(name){
  if(outcomeI===0){
   if(R(0.68+FB+tyBonusP())&&S.lv<5){S.lv+=1;log('等级+1 → '+lvName(),'good');}
   if(R(0.45+FB))await wormUp(1);
-  if(R(0.3+FB))dhStep();
  }else{
   if(R(0.38+FB)&&S.lv<5)S.lv+=1;
   if(R(0.35+FB))await wormUp(1);
@@ -15494,7 +15458,7 @@ async function birthBaiGu(){
  await say('白骨山的坊市不点灯，只用骨粉与蛊火。摊主戴着半张人皮面具，问你要买「活的」还是「死的」。','sys');
  var c=await optW('白骨坊市',[['买一枚可用蛊材',40],['打听双胞胎旧事',35],['只看不买',25]]);
  if(c===0){await wormUp(1);await say('你拿到一枚带着骨寒的凡蛊。完善度+1。','good');}
- else if(c===1){await mortalGrowthReward('魂道','事件历练');if(!hasMark('白骨旧闻'))S.marks.push('白骨旧闻');await say('有人说山上曾有一对双胞胎，后来只剩一个名字在流传。流派境界精进。','gold');}
+ else if(c===1){await mortalGrowthReward('魂道','事件历练');if(!hasMark('白骨旧闻'))S.marks.push('白骨旧闻');await say('有人说山上曾有一对双胞胎，后来只剩一个名字在流传。修为略进。','gold');}
  else{if(dhStep())await say('你把目光收回。道心+1。','good');}
  if(!hasMark('逛过白骨坊市'))S.marks.push('逛过白骨坊市');
  chr('白骨坊市');
@@ -15506,7 +15470,7 @@ async function birthWuJia(){
   var won=await battleRound(foeAnchor(0,1),'边境散修',async function(){await say('闹事者被你压下。','good');});
   if(won){S.lv=Math.min(5.5,S.lv+1);if(!hasMark('武家听用'))S.marks.push('武家听用');await say('族老多看你一眼。等级+1，获【武家听用】。','gold');}
  }else if(c===1){
-  if(await rollW(55+S.tIdx*3,'周旋盘')){await mortalLvGain(0.5,'事件历练');await wormUp(1);await say('你把事压成「误会」。流派境界精进，完善度+1。','good');}
+  if(await rollW(55+S.tIdx*3,'周旋盘')){await mortalLvGain(0.5,'事件历练');await wormUp(1);await say('你把事压成「误会」。修为略进，完善度+1。','good');}
   else await say('散修不吃这套，族老当面斥了你一顿。','bad');
  }else{S.morIdx=Math.max(0,S.morIdx-1);await say('差事落到旁支头上。道德-1。','bad');}
  if(c!==2&&!hasMark('领过武家差遣'))S.marks.push('领过武家差遣');
@@ -15517,7 +15481,7 @@ async function birthTieJia(){
  await say('万城山铁家近来不安。夜里有人听见蛊屋深处的锁链声，像在数人头。','bad');
  var c=await optW('铁家风波',[['查蛊屋',40],['安抚族人',35],['趁乱取利',25]]);
  if(c===0){
-  if(await rollW(50,'蛊屋盘')){await mortalGrowthReward('阵道','事件历练');if(!hasMark('铁家隐情'))S.marks.push('铁家隐情');await say('你看见一排空枷。流派境界精进，获【铁家隐情】。','gold');}
+  if(await rollW(50,'蛊屋盘')){await mortalGrowthReward('阵道','事件历练');if(!hasMark('铁家隐情'))S.marks.push('铁家隐情');await say('你看见一排空枷。修为略进，获【铁家隐情】。','gold');}
   else{S.pctMods-=0.03;await say('锁链擦过你的袖口（权重-3%）。','bad');}
  }else if(c===1){dhStep();S.morIdx=Math.min(7,S.morIdx+1);await say('族人稍安。道心+1，道德+1。','good');}
  else{S.morIdx=Math.max(0,S.morIdx-1);await wormUp(1);await say('你摸走一点无人看管的材料。完善度+1，道德-1。','bad');}
@@ -15528,7 +15492,7 @@ async function birthTieJia(){
 async function birthSanCha(){
  await say('三叉山路口立着一块旧碑，字迹被风雨磨浅。有人说这里曾「死过一次人，又活过一次」。','sys');
  var c=await optW('三叉山旧影',[['拓碑细读',40],['在路口坐一夜',35],['匆匆路过',25]]);
- if(c===0){await mortalLvGain(0.5,'事件历练');S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('碑阴有一行极小的字：路可分，心不可分。流派境界精进，道缘+1。','gold');}
+ if(c===0){await mortalLvGain(0.5,'事件历练');S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('碑阴有一行极小的字：路可分，心不可分。修为略进，道缘+1。','gold');}
  else if(c===1){dhStep();if(!hasMark('三叉山夜坐'))S.marks.push('三叉山夜坐');await say('风从三条路同时吹来。道心+1。','good');}
  else await say('你没有停。','');
  if(c===1&&!hasMark('坐过三叉山'))S.marks.push('坐过三叉山');
@@ -15536,12 +15500,12 @@ async function birthSanCha(){
  chr('三叉山旧影');
 }
 async function birthYiTian(){
- await say('义天山方向近来蛊师往来频繁。有人说「尊者的影子」在山里晃了一下，又有人说只是抢仙蛊的人多了。','gold');
+ await say('义天山方向近来蛊师往来频繁。有人说「尊者的影子」在山里晃了一下，又有人说只是抢机缘的人多了。','gold');
  var c=await optW('义天山风闻',[['前往探路',40],['收集情报',40],['按兵不动',20]]);
  if(c===0){
   if(await rollW(48+S.tIdx*3,'义天探路盘')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;if(!hasMark('义天见闻'))S.marks.push('义天见闻');await say('你在山腰看见废弃的阵基。道缘+1，获【义天见闻】。','gold');}
   else{damageLife(1);await say('乱流擦伤你（寿元-1）。','bad');}
- }else if(c===1){await mortalGrowthReward('阵道','事件历练');await say('你把几路消息拼在一起——流派境界精进。','good');}
+ }else if(c===1){await mortalGrowthReward('阵道','事件历练');await say('你把几路消息拼在一起——修为略进。','good');}
  else{if(dhStep())await say('你选择不当出头鸟。道心+1。','good');}
  if(!hasMark('经历义天山风闻'))S.marks.push('经历义天山风闻');
  chr('义天山风闻');
@@ -15549,7 +15513,7 @@ async function birthYiTian(){
 async function birthHeiJia(){
  await say('黑家议事堂里，黄金家族的名号被反复提起。有人咬牙，有人冷笑。','sys');
  var c=await optW('黑家议事',[['主张联姻',35],['主张备战',40],['沉默旁听',25]]);
- if(c===0){await mortalLvGain(0.5,'事件历练');if(!hasMark('黑家谋士'))S.marks.push('黑家谋士');await say('你的话被记了一笔。流派境界精进。','good');}
+ if(c===0){await mortalLvGain(0.5,'事件历练');if(!hasMark('黑家谋士'))S.marks.push('黑家谋士');await say('你的话被记了一笔。修为略进。','good');}
  else if(c===1){S.flatMods+=4;await say('备战令下，你的气机更沉。','good');}
  else{if(dhStep())await say('你把每张脸的表情都看清了。道心+1。','good');}
  if(!hasMark('经历黑家议事'))S.marks.push('经历黑家议事');
@@ -15571,7 +15535,7 @@ async function birthLiuJia(){
  await say('刘家的院墙裂了。族人说起墨人王时，声音会自觉压低。','sys');
  var c=await optW('刘家余烬',[['收拾残局',45],['另寻出路',35],['落井下石',20]]);
  if(c===0){S.morIdx=Math.min(7,S.morIdx+1);if(dhStep())await say('你帮着把账理清。道德+1，道心+1。','good');}
- else if(c===1){await mortalLvGain(0.5,'事件历练');S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你把自己的路从族谱里抽了出来。流派境界精进，道缘+1。','good');}
+ else if(c===1){await mortalLvGain(0.5,'事件历练');S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你把自己的路从族谱里抽了出来。修为略进，道缘+1。','good');}
  else{S.morIdx=Math.max(0,S.morIdx-1);await wormUp(1);await say('你捡了别人顾不上的东西。完善度+1，道德-1。','bad');}
  if(!hasMark('经手刘家'))S.marks.push('经手刘家');
  chr('刘家余烬');
@@ -15582,7 +15546,7 @@ async function birthXueShan(){
  if(c===0){
   if(R(0.4)){S.flags.luck=(S.flags.luck||0)+1;if(!hasMark('鸿运风闻'))S.marks.push('鸿运风闻');await say('有人私下说：鸿运齐天蛊曾在这片雪里闪过。气运+1。','gold');}
   else await say('没人愿意多说。','');
- }else if(c===1){await mortalGrowthReward('冰雪道','事件历练');await say('你把几句半真半假的话记在心里。流派境界精进。','good');}
+ }else if(c===1){await mortalGrowthReward('冰雪道','事件历练');await say('你把几句半真半假的话记在心里。修为略进。','good');}
  else await say('你站起身，雪马上盖住脚印。','');
  if(c!==2&&!hasMark('听过雪原夜话'))S.marks.push('听过雪原夜话');
  if(!hasMark('经历雪原夜话'))S.marks.push('经历雪原夜话');
@@ -15591,7 +15555,7 @@ async function birthXueShan(){
 async function birthLingYuan(){
  await say('灵缘斋的雨落在青瓦上，像有人在屋檐下轻轻叹气。女修往来，气息清冷。','sys');
  var c=await optW('灵缘听雨',[['请教双修理论',40],['观摩仙子演道',35],['雨中独自悟',25]]);
- if(c===0){await mortalGrowthReward('信道','事件历练');await say('你听懂了一句，又听不懂三句。流派境界精进。','good');}
+ if(c===0){await mortalGrowthReward('信道','事件历练');await say('你听懂了一句，又听不懂三句。修为略进。','good');}
  else if(c===1){setRealm('信道',Math.min(7,Math.max(1,rlm('信道')+1)));await say('信道精进。','good');}
  else{if(dhStep())await say('雨停时，心也静了。道心+1。','good');}
  if(!hasMark('灵缘听雨毕'))S.marks.push('灵缘听雨毕');
@@ -15602,17 +15566,17 @@ async function birthXianHe(){
  var c=await optW('仙鹤门下',[['以礼往来',40],['拒绝试探',35],['反试对方',25]]);
  if(c===0){S.morIdx=Math.min(7,S.morIdx+1);await say('你没有露出破绽。道德+1。','good');}
  else if(c===1){if(dhStep())await say('你把话堵了回去。道心+1。','good');}
- else{await mortalGrowthReward('奴道','事件历练');await say('对方先乱了一拍。流派境界精进。','good');}
+ else{await mortalGrowthReward('奴道','事件历练');await say('对方先乱了一拍。修为略进。','good');}
  if(!hasMark('过仙鹤门'))S.marks.push('过仙鹤门');
  chr('仙鹤门下');
 }
 async function birthZhanXian(){
- await say('战仙宗演武场上，仙蛊屋的残影一闪而过。旁人说：那是给真正的战仙看的。','sys');
+ await say('战仙宗演武场上，仙家楼影一闪而过。旁人说：那是给真正的战仙看的。','sys');
  var c=await optW('战仙演武',[['上台过招',45],['观摩屋影',35],['记下阵图',20]]);
  if(c===0){
   var won=await battleRound(foeAnchor(0,0),'战仙宗同门',async function(){await say('你站稳了。','good');});
   if(won){S.flatMods+=5;await say('气机更沉。','good');}
- }else if(c===1){await mortalGrowthReward('阵道','事件历练');await say('你看见屋影里的一道杀机。流派境界精进。','good');}
+ }else if(c===1){await mortalGrowthReward('阵道','事件历练');await say('你看见屋影里的一道杀机。修为略进。','good');}
  else{setRealm('阵道',Math.min(7,Math.max(1,rlm('阵道')+1)));await say('阵道精进。','good');}
  if(!hasMark('战仙演武毕'))S.marks.push('战仙演武毕');
  chr('战仙演武');
@@ -15621,7 +15585,7 @@ async function birthShenJia(){
  await say('沈家的海盟文书铺在长案上。东海正道的语气，总是温润而难拒。','sys');
  var c=await optW('沈家海盟',[['附议签约',40],['提出改条款',35],['不表态',25]]);
  if(c===0){S.morIdx=Math.min(7,S.morIdx+1);if(!hasMark('海盟一笔'))S.marks.push('海盟一笔');await say('你的名字落在附录里。道德+1。','good');}
- else if(c===1){await mortalGrowthReward('水道','事件历练');await say('改了一句，全场多看你一眼。流派境界精进。','gold');}
+ else if(c===1){await mortalGrowthReward('水道','事件历练');await say('改了一句，全场多看你一眼。修为略进。','gold');}
  else{if(dhStep())await say('你把沉默当成立场。道心+1。','good');}
  if(!hasMark('经历沈家海盟'))S.marks.push('经历沈家海盟');
  chr('沈家海盟');
@@ -15632,7 +15596,7 @@ async function birthSongJia(){
  if(c===0){
   if(await rollW(52,'海试盘')){S.lv=Math.min(5.5,S.lv+1);await say('你过了海试。等级+1。','gold');}
   else await say('浪把你拍回岸上。','');
- }else if(c===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await mortalGrowthReward('音道','事件历练');await say('你得到一句没有写进族谱的提醒。道缘+1，流派境界精进。','gold');}
+ }else if(c===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await mortalGrowthReward('音道','事件历练');await say('你得到一句没有写进族谱的提醒。道缘+1，修为略进。','gold');}
  else{await wormUp(1);await say('海水退去，材料留下。完善度+1。','good');}
  if(!hasMark('诗情海试毕'))S.marks.push('诗情海试毕');
  chr('诗情海域');
@@ -15663,7 +15627,7 @@ async function birthHuXianAsk(){
  await say('石台中央升起一团淡金地气，聚成人形轮廓。声音不辨男女：「三问。答得好，我认你；答得差，你仍是过客。」','gold');
  var a1=await optW('地灵·第一问',[['福地是家',34],['福地是资粮',33],['福地是棋盘',33]]);
  if(a1===0){if(dhStep())await say('「家……」地灵顿了顿，「很少有人先说这个。」道心+1。','good');}
- else if(a1===1){await mortalGrowthReward('奴道','事件历练');await say('「至少诚实。」流派境界精进。','good');}
+ else if(a1===1){await mortalGrowthReward('奴道','事件历练');await say('「至少诚实。」修为略进。','good');}
  else{S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('「棋盘。」地灵像是笑了一下，「你与某些人很像。」道缘+1。','gold');}
  var a2=await optW('地灵·第二问',[['守住便是赢',34],['能换则换',33],['宁毁不交外敌',33]]);
  if(a2===2){dhStep();S.flatMods+=3;await say('地气一紧：「这句话，我记下了。」道心+1。','gold');}
@@ -15672,7 +15636,7 @@ async function birthHuXianAsk(){
  var a3=await optW('地灵·第三问',[['奴役万物为用',34],['与万物定契',33],['先自役其心',33]]);
  if(a3===0){setRealm('奴道',Math.min(7,Math.max(1,rlm('奴道')+1)));await say('奴道精进。地灵道：「用，可以；忘本，不行。」','gold');}
  else if(a3===1){S.morIdx=Math.min(7,S.morIdx+1);if(dhStep())await say('道心+1，道德+1。','good');}
- else{dhStep();await mortalGrowthReward('奴道','事件历练');await say('「心役于欲，地亦不安。」道心+1，流派境界精进。','gold');}
+ else{dhStep();await mortalGrowthReward('奴道','事件历练');await say('「心役于欲，地亦不安。」道心+1，修为略进。','gold');}
  if(!hasMark('地灵认可'))S.marks.push('地灵认可');
  await say('淡金轮廓散开前，留下一句：「来认主吧——若你敢。」获【地灵认可】。','gold');
  chr('地灵三问');
@@ -15714,7 +15678,7 @@ async function birthHuXian2(){
  if(c===0){
   await mortalGrowthReward('土道','事件历练');dhStep();
   if(!hasMark('鹤门暂缓'))S.marks.push('鹤门暂缓');
-  await say('你把战事谈成「再议」，暂时争取到整顿时间。流派境界精进，道心+1。','good');
+  await say('你把战事谈成「再议」，暂时争取到整顿时间。修为略进，道心+1。','good');
  }else if(c===1){
   S.morIdx=Math.min(7,S.morIdx+1);await wormUp(1);
   if(!hasMark('鹤门求援'))S.marks.push('鹤门求援');
@@ -15762,7 +15726,7 @@ async function birthLangYa(){
  await say('琅琊地灵的声音从石壁里透出：「交易？可以。价格？你开。」','gold');
  var c=await optW('琅琊地灵',[['以材料换炼方',40],['询问第二空窍传闻',35],['只参观不买',25]]);
  if(c===0){await wormUp(2);setRealm('炼道',Math.min(7,Math.max(1,rlm('炼道')+1)));await say('炼方入手。完善度+2，炼道精进。','gold');}
- else if(c===1){await mortalGrowthReward('炼道','事件历练');if(!hasMark('空窍风闻'))S.marks.push('空窍风闻');await say('地灵只回了半句。流派境界精进。','good');}
+ else if(c===1){await mortalGrowthReward('炼道','事件历练');if(!hasMark('空窍风闻'))S.marks.push('空窍风闻');await say('地灵只回了半句。修为略进。','good');}
  else{if(dhStep())await say('你看完了炉火。道心+1。','good');}
  if(!hasMark('见过琅琊地灵'))S.marks.push('见过琅琊地灵');
  chr('琅琊地灵');
@@ -15772,7 +15736,7 @@ async function birthXingXiang(){
  await say('星象福地的观台上，星轨像被谁用金线钉过。','sys');
  var c=await optW('星象观台',[['夜观星变',45],['推演一卦',35],['睡到天明',20]]);
  if(c===0){setRealm('星道',Math.min(7,Math.max(1,rlm('星道')+1)));await say('星道精进。','good');}
- else if(c===1){await mortalGrowthReward('星道','事件历练');await say('卦象含糊，却有用。流派境界精进。','good');}
+ else if(c===1){await mortalGrowthReward('星道','事件历练');await say('卦象含糊，却有用。修为略进。','good');}
  else await say('你做了一个没有星的梦。','');
  if(!hasMark('星象观台毕'))S.marks.push('星象观台毕');
  chr('星象观台');
@@ -15782,7 +15746,7 @@ async function birthHeiFan(){
  await say('黑凡洞天里，真传的残页与争夺的血迹叠在同一层灰尘上。','sys');
  var c=await optW('黑凡残局',[['搜残页',40],['避开争夺',35],['参与分赃',25]]);
  if(c===0){
-  if(await rollW(50,'残页盘')){await mortalLvGain(0.5,'事件历练');if(!hasMark('黑凡残页'))S.marks.push('黑凡残页');await say('你读到一角功法。流派境界精进。','gold');}
+  if(await rollW(50,'残页盘')){await mortalLvGain(0.5,'事件历练');if(!hasMark('黑凡残页'))S.marks.push('黑凡残页');await say('你读到一角功法。修为略进。','gold');}
   else{S.pctMods-=0.03;await say('残页在你眼前碎成灰（权重-3%）。','bad');}
  }else if(c===1){if(dhStep())await say('你活着离开。道心+1。','good');}
  else{await wormUp(1);S.morIdx=Math.max(0,S.morIdx-1);await say('你分到一点余沥。完善度+1，道德-1。','bad');}
@@ -15794,7 +15758,7 @@ async function birthTieYing(){
  await say('铁鹰福地的旧旗帜还在，新主人的规矩已经换了三轮。有人提百足天君，有人只提地租。','sys');
  var c=await optW('铁鹰旧主',[['缴纳换平安',40],['打听旧主下落',35],['暗中积蓄',25]]);
  if(c===0){if(dhStep())await say('你买了一段安稳。道心+1。','good');}
- else if(c===1){await mortalGrowthReward('运道','事件历练');await say('消息真假参半。流派境界精进。','good');}
+ else if(c===1){await mortalGrowthReward('运道','事件历练');await say('消息真假参半。修为略进。','good');}
  else{await wormUp(1);S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你把力量藏进下一次。完善度+1，道缘+1。','good');}
  if(!hasMark('铁鹰旧主毕'))S.marks.push('铁鹰旧主毕');
  chr('铁鹰旧主');
@@ -16289,7 +16253,7 @@ async function hunF6(){
  var c=await optW('魂灯夜话·应对盘',[['坐下来听',50],['吹灯走人',50]]);
  if(c===0){
   dhStep();
-  if(S.tIdx<8&&R(0.4)){await mortalGrowthReward('魂道','事件历练');await sayS('灯下的残魂说了很多——关于死人，也关于活人。（道心+1、流派境界精进）','gold');}
+  if(S.tIdx<8&&R(0.4)){await mortalGrowthReward('魂道','事件历练');await sayS('灯下的残魂说了很多——关于死人，也关于活人。（道心+1、修为略进）','gold');}
   else await sayS('灯下的残魂说了很久——你听懂了一句。（道心+1）','good');
  }else{if(R(0.3)){await wormUp(1);await sayS('灯灭的一瞬，有东西落进你掌心（完善度+1）。','good');}else await sayS('你吹了灯——走出去很远，那点光还亮着。','');}
  if(R(0.55)&&S.lv<5)S.lv=Math.min(5,S.lv+1); /* v1.2.9增补④：幽魂之世蛊材丰足——凡俗修行同样顺遂 */
@@ -16329,7 +16293,7 @@ async function ltF7(){
  var c=await optW('归土安魂',[['亲手掘坑安葬',45],['请人代为收敛',30],['记下名字就走',25]]);
  if(c===0){S.flags.ltParadise=(S.flags.ltParadise||0)+1;dhStep();setRealm('土道',Math.min(7,Math.max(1,rlm('土道')+1)));await say('最后一铲土落下，风停了。土道精进，乐土善念+1。','gold');}
  else if(c===1){S.flags.ltParadise=(S.flags.ltParadise||0)+1;S.morIdx=Math.min(7,S.morIdx+1);await say('你出钱请人收敛。道德+1，乐土善念+1。','good');}
- else{await mortalGrowthReward('土道','事件历练');await say('你把名字一个个记在纸上，带走了。流派境界精进。','good');}
+ else{await mortalGrowthReward('土道','事件历练');await say('你把名字一个个记在纸上，带走了。修为略进。','good');}
  chr('归土安魂');
 }
 async function ltF8(){
@@ -17199,7 +17163,7 @@ async function ltCaravan(){
   if(await rollW(52,'验货盘')){
    await mortalGrowthReward('智道','蛤蟆商队验货');
    if(!hasMark('蛤蟆商队·验货'))S.marks.push('蛤蟆商队·验货');
-   await say('你找出两包被调换的次货，还核实了短少的蛊材数量。老管事把账目重新记过，按约给你一份报酬。流派境界精进。','gold');
+   await say('你找出两包被调换的次货，还核实了短少的蛊材数量。老管事把账目重新记过，按约给你一份报酬。修为略进。','gold');
   }else{
    S.morIdx=Math.max(0,S.morIdx-1);
    if(!hasMark('蛤蟆商队·验错'))S.marks.push('蛤蟆商队·验错');
@@ -17222,39 +17186,32 @@ async function ltCaravan(){
 async function ltSpring(){
  await say('天还没亮，守泉的族人敲响铜锣。灵泉水位一夜退了半尺，泉壁里传来闷响；三家取水的队伍堵在石阶上，谁也不肯退。','bad');
  await say('族老把火把塞进你手里：「下去看看。再退下去，今年谁都别想修行。」白家的人说要先分水，熊家的猎手已经把桶横在泉口。','');
- /* v3.00：4 项；退开不掺和 → 移除经历标记，之后还能再抽到 */
- var c=await optW('灵泉告急',[
-  ['下泉眼查裂隙',28],
-  ['先分开争水的人',28],
-  ['趁乱多取一桶',22],
-  ['退开，不掺和这场争水',22]
- ]);
+ var c=await optW('灵泉告急',[['下泉眼查裂隙',32],['先分开争水的人',28],['趁乱多取一桶',22],['退开，不掺和这场争水',18]]);
  if(c===0){
   await say('你顺着湿滑的泉壁下去，火把照见一道新裂的岩缝。水正从缝里往外渗，带着一股土腥味。','');
   if(await rollW(58,'泉眼探查盘')){
-   gainGuCai(1);
+   await mortalGrowthReward('炼道','灵泉裂隙');
    if(!hasMark('泉脉裂隙'))S.marks.push('泉脉裂隙');
-   await say('你用碎石和蛊材临时堵住裂隙，又记下暗流走向。泉流稳住。族老在泉口等你上来——你多了一份对泉脉的了解，并收得一些可用蛊材。','gold');
+   await say('你用碎石和蛊材临时堵住裂隙，又记下暗流走向。泉流稳住，族老在泉口等你上来。修为略进。','gold');
   }else{
+   S.dhIdx=Math.max(0,S.dhIdx-1);
    if(!hasMark('泉眼反噬'))S.marks.push('泉眼反噬');
-   await say('你刚靠近，泉壁猛地喷出一股元气乱流，火把熄灭，碎石擦过额角。你狼狈退回泉口，只来得及说一句「下面有裂」。','bad');
+   await say('你刚靠近，泉壁猛地喷出一股元气乱流，火把熄灭，碎石擦过额角。你狼狈退回泉口，只来得及说一句「下面有裂」。道心-1。','bad');
   }
  }else if(c===1){
   await say('你先让白家的人退半步，又按住熊家猎手的桶：「泉眼没查清，谁先动手，今天都别取水。」','');
+  await mortalGrowthReward('智道','灵泉分水');
   if(!hasMark('灵泉分水'))S.marks.push('灵泉分水');
-  await say('族老赶到时，石阶上已经排成一条线。水没立刻恢复，但没人再动手。你压住了一场斗殴，却没有因此顿悟流派或道心——只是把秩序暂时稳住了。','good');
+  await say('族老赶到时，石阶上已经排成一条线。水没立刻恢复，但没人再动手。修为略进。','good');
  }else if(c===2){
   await say('你趁众人争执，把桶沉进泉口，多灌了半桶。水声盖住了你的动作。','');
   await wormUp(1);
   S.morIdx=Math.max(0,S.morIdx-1);
   if(!hasMark('私取灵泉'))S.marks.push('私取灵泉');
-  await say('没人当场看见。但守泉人清点时少了一桶，目光在人群里扫过。蛊虫完善度+1，道德-1。','bad');
+  await say('没人当场看见。但守泉人清点时少了一桶，目光在人群里扫过。完善度+1，道德-1。','bad');
  }else{
-  await say('你把火把塞回族老手里：「泉眼的事，让懂的人去。」然后退到石阶外，不再掺和。','sys');
-  /* 避战离开：移除本次事件标记，之后还能再抽到 */
-  S.marks=S.marks.filter(function(x){return x!=='灵泉告急'&&x!=='灵泉分水'&&x!=='泉脉裂隙'&&x!=='私取灵泉'&&x!=='泉眼反噬';});
-  chr('灵泉告急·退开');
-  return;
+  if(!hasMark('灵泉告急·旁观'))S.marks.push('灵泉告急·旁观');
+  await say('你没有下泉，也没有去分水。三家争执到最后，族老自己带人下了泉眼。你只记住泉壁闷响的节奏——这件事没给你带来修行上的好处。','sys');
  }
  chr('灵泉告急');
 }
@@ -17272,7 +17229,7 @@ async function lianF1(){
   if(await rollW(55,'祖册查证盘')){
    await mortalGrowthReward('智道','祖册缺页');
    if(!hasMark('祖册缺页'))S.marks.push('祖册缺页');
-   await say('你顺着松香指向旁支一个管事。族老掀开他的袖口，残页果然藏在里面。流派境界精进，但你也记住了那人看你的眼神。','gold');
+   await say('你顺着松香指向旁支一个管事。族老掀开他的袖口，残页果然藏在里面。修为略进，但你也记住了那人看你的眼神。','gold');
   }else{
    S.morIdx=Math.max(0,S.morIdx-1);
    if(!hasMark('族中嫌隙'))S.marks.push('族中嫌隙');
@@ -17284,7 +17241,7 @@ async function lianF1(){
    await mortalGrowthReward('炼道','祖册残方');
    await wormUp(1);
    if(!hasMark('祖册残方'))S.marks.push('祖册残方');
-   await say('你只抄了三行，就把残页放回原处。没人看见。流派境界精进，完善度+1。','gold');
+   await say('你只抄了三行，就把残页放回原处。没人看见。修为略进，完善度+1。','gold');
   }else{
    S.morIdx=Math.max(0,S.morIdx-1);
    if(!hasMark('偷抄祖册'))S.marks.push('偷抄祖册');
@@ -17296,8 +17253,8 @@ async function lianF1(){
 async function lianF2(){
  await say('古月学舍的先生拿竹板敲桌：把昨天教的蛊诀背一遍。','sys');
  var c=await optW('古月学舍',[['老实背书',45],['卖弄小聪明',30],['装病溜走',25]]);
- if(c===0){await mortalLvGain(0.5,'事件历练');if(dhStep())await say('你背得一字不差。流派境界精进，道心+1。','good');}
- else if(c===1){if(await rollW(55,'先生考校盘')){await mortalLvGain(0.5,'事件历练');await say('你答出了先生没教的一句。流派境界精进。','gold');}else{S.morIdx=Math.max(0,S.morIdx-1);await say('先生罚你抄书三十遍。道德-1。','bad');}}
+ if(c===0){await mortalLvGain(0.5,'事件历练');if(dhStep())await say('你背得一字不差。修为略进，道心+1。','good');}
+ else if(c===1){if(await rollW(55,'先生考校盘')){await mortalLvGain(0.5,'事件历练');await say('你答出了先生没教的一句。修为略进。','gold');}else{S.morIdx=Math.max(0,S.morIdx-1);await say('先生罚你抄书三十遍。道德-1。','bad');}}
  else{if(!hasMark('古月学舍·逃课'))S.marks.push('古月学舍·逃课');await say('你借口身体不适，从后墙避开先生的巡查。溪边空无一人，你虽躲过了责罚，却也错过了当天的蛊诀讲授。','');}
  chr('古月学舍');
 }
@@ -17338,7 +17295,7 @@ async function lianF7(){
   if(!hasMark('见过白凝冰'))S.marks.push('见过白凝冰');
   if(!hasMark('白凝冰约战'))S.marks.push('白凝冰约战');
   S.marks=S.marks.filter(function(x){return x!=='白凝冰·错过';});
-  await say('约战落下。流派境界精进。你隐约感到，此人并非寻常白家弟子。','gold');
+  await say('约战落下。修为略进。你隐约感到，此人并非寻常白家弟子。','gold');
  }else{
   await say('你没有回答，只是转身沿溪上行。','');
   await say('身后传来极轻的一声笑：「识趣。」','sys');
@@ -17470,7 +17427,7 @@ async function lianF11(){
   await mortalGrowthReward('木道','事件历练');dhStep();
   if(!hasMark('识青书'))S.marks.push('识青书');
   if(!hasMark('古月青书·请教'))S.marks.push('古月青书·请教');
-  await say('流派境界精进，道心+1。他的教法没有私藏。','good');
+  await say('修为略进，道心+1。他的教法没有私藏。','good');
   var qsc=await optW('古月青书·请教之后',[['就此告辞',70],['请他指点实战',30]]);
   if(qsc===1){
    await say('青书把药箱交给同伴：「只切磋，不伤筋骨。」他以木道蛊术与医蛊手法拆招，攻守都留有余地。','sys');
@@ -19155,47 +19112,24 @@ async function doKeyTrial(n,force){
   S.flags.sanchaRoute='';S.flags.sanchaDelay=0;
   await say('南疆三叉山，三峰如叉。黄、蓝、红三道光柱冲天而起——犬王、信王、爆王的三份传承同时开启。山脚正魔云集：铁家、乌家、易家、商家，孔日天、龙青天、吴神通、易冲等散修都在等一个入场资格。','sys');
   await say('福地深处，地灵八龟按三百年前的旧规矩重演杀局：入局者仍要持钥匙闯关，只是对手会随你的境界抬升。方源已经在黄柱中养犬，白凝冰替他看着犬群。','sys');
-  /* 第一段：三色光柱 · v3.00 改为 5 项：三柱 + 绕山探路 + 知难而退 */
-  var entry=[
-   ['黄柱·犬王传承（犬蛊为钥）',24],
-   ['蓝柱·信王传承（纸鹤为钥）',24],
-   ['红柱·爆王传承（爆裂蛋为钥）',24],
-   ['绕山探路，先摸外围',16],
-   ['知难而退，先离开三叉山',12]
-  ];
-  var route=await optW('三叉山·入场',entry);
-  if(route===4){
-   await say('你估了估山脚的杀气，收住脚步，转身下山。三王传承仍在，只是这一次你没有入局。','sys');
-   S.marks=S.marks.filter(function(x){return x!=='三叉山大战'&&x!=='三叉山大战·完成';});
-   chr('三叉山·知难而退');
-   return;
-  }
+  /* 第一段：三色光柱 */
+  var entry=[['黄柱·犬王传承（犬蛊为钥）',26],['蓝柱·信王传承（纸鹤为钥）',26],['红柱·爆王传承（爆裂蛋为钥）',26],['绕山探路，先不夺钥',12],['知难而退，离开三叉山',10]];
+  var route=await optW('三叉山·三色光柱',entry);
   if(route===3){
-   await say('你不急着点柱，先沿着山脚绕行，想摸清正魔两道的站位与光柱背后的压力。','sys');
-   var scout=await optW('三叉山·外围探路',[
-    ['继续绕行，找侧门缝隙',40],
-    ['记下阵势后退出山脚',35],
-    ['半途改主意，仍去点柱',25]
-   ]);
-   if(scout===1){
-    await say('你把正魔站位、三柱方位与几处暗哨记在心里，随后退出山脚。今日不入局，来日仍可再来。','good');
-    S.tIdx=Math.min(8,S.tIdx+1);
-    S.marks=S.marks.filter(function(x){return x!=='三叉山大战'&&x!=='三叉山大战·完成';});
-    chr('三叉山·外围探路后退出');
-    return;
-   }
-   if(scout===0){
-    await say('侧门有乌家犬哨。你没有硬闯，只确认了一条可临时迂回的石径，便折回光柱前。','sys');
-    S.flags.sanchaEdge=(S.flags.sanchaEdge||0)+1;
+   await say('你没有碰三色光柱，只沿山脚绕行，先看犬群换岗和正魔两道的布阵。','sys');
+   if(await rollW(55,'三叉山·外围探路盘')){
+    if(!hasMark('三叉山·外围探路'))S.marks.push('三叉山·外围探路');
+    await say('你从犬群换岗的间隙摸清了三条上山小路，也看清山巅正魔两道的布阵。这次没有出手，但下次入山会多一分把握。','good');
    }else{
-    await say('绕了半圈，你仍决定从三柱中择一入场。','sys');
+    await say('山脚的雾气比你想象中重，你只走到半山便折返，没摸到有用的东西。','bad');
    }
-   /* 折回后让玩家再选三柱 */
-   route=await optW('三叉山·三色光柱',[
-    ['黄柱·犬王传承（犬蛊为钥）',34],
-    ['蓝柱·信王传承（纸鹤为钥）',33],
-    ['红柱·爆王传承（爆裂蛋为钥）',33]
-   ]);
+   S.marks=S.marks.filter(function(x){return x!=='三叉山大战';});
+   chr('三叉山·外围探路');return;
+  }
+  if(route===4){
+   await say('你看着三道光柱和山脚的杀局，没有下注。转身离开时，身后的喊杀声还在往山上涌。这一次，你选择了不进去。','sys');
+   S.marks=S.marks.filter(function(x){return x!=='三叉山大战';});
+   chr('三叉山·知难而退');return;
   }
   S.flags.sanchaRoute=route===0?'dog':(route===1?'xin':'bao');
   var e1=route===0?112:(route===1?110:114);
@@ -19221,27 +19155,13 @@ async function doKeyTrial(n,force){
    },{enemyMoves:[['气冲斗牛',ev1+9],['气墙如山',ev1+7],['气浪叠涌',ev1+6],['气吞山河',ev1+10],['御气成刃',ev1+5],['气爆',ev1+8]],enemySchool:'气道',deathName:'三叉山·孔日天'});
   }
   if(!all){S.flags.sanchaBattleFailed=true;chr('三叉山·入山失利');await say('光柱把你弹回山脚，三王传承暂时关闭了你的入口。','bad');return;}
-  /* 第二段：百关传承 · v3.00 增「避战绕行」 */
-  var s2opts=route===0?[
-   ['继续闯犬王百关',40],
-   ['绕开犬群，直取中央大殿',35],
-   ['避战绕行，退出百关',25]
-  ]:(route===1?[
-   ['继续闯信王百关',40],
-   ['挟纸鹤信线直取中央大殿',35],
-   ['避战绕行，退出百关',25]
-  ]:[
-   ['继续闯爆王百关',40],
-   ['强破红柱，直取中央大殿',35],
-   ['避战绕行，退出百关',25]
-  ]);
+  /* 第二段：百关传承 */
+  var s2opts=route===0?[['继续闯犬王百关',45],['绕开犬群，直取中央大殿',38],['避战：绕行保存实力',17]]:(route===1?[['继续闯信王百关',45],['挟纸鹤信线直取中央大殿',38],['避战：绕行保存实力',17]]:[['继续闯爆王百关',45],['强破红柱，直取中央大殿',38],['避战：绕行保存实力',17]]);
   var s2=await optW('三叉山·百关传承',s2opts);
   if(s2===2){
-   await say('你掂量了百关压力，决定先退出，不在此硬拼。三叉山的入口仍在，来日可再入。','sys');
-   S.marks=S.marks.filter(function(x){return x!=='三叉山大战'&&x!=='三叉山大战·完成';});
-   chr('三叉山·百关避战');
-   return;
-  }
+   await say('你没有再闯百关，只从侧翼绕行，避开守关者向中央大殿靠近。这一程没有额外收获。','sys');
+   all=true;
+  }else{
   var e2=s2===0?148:(route===2?150:142);
   var ev2=enemyMoveVal(e2);
   if(route===0){
@@ -19284,16 +19204,16 @@ async function doKeyTrial(n,force){
     },{enemyMoves:[['紫眼摄魂',ev2+10],['柔情蛊',ev2+7],['魂啸',ev2+8],['魂压',ev2+9],['万魂幡',ev2+6],['摄魂夺魄',ev2+5]],enemySchool:'魂道',deathName:'三叉山·莫无天'});
    }
   }
+  }
   if(!all){S.flags.sanchaBattleFailed=true;chr('三叉山·百关失利');await say('百关把你困在传承深处，等你脱身时，中央大殿的雾已经合拢。','bad');return;}
-  /* 第三段：山巅正魔大战 · v3.00 增避战观望 */
+  /* 第三段：山巅正魔大战 */
   await say('你踏上山巅时，正魔两道已经撞在一起。铁木白一人压住孔日天、龙青天、吴神通、易冲四人的余部；另一边，枯魔与吴鬼的犬群、骨翼正把铁家阵线撕开。','sys');
-  var campOpts=[['随正道联军，先清魔道',28],['随魔道散修，趁乱夺宝',27],['独行，谁挡路就打谁',27],['避战：退到山外观望',18]];
+  var campOpts=[['随正道联军，先清魔道',30],['随魔道散修，趁乱夺宝',29],['独行，谁挡路就打谁',29],['避战：退到山外观望',12]];
   var camp=await optW('三叉山·山巅阵营',campOpts);
   if(camp===3){
-   await say('你退到山外高处，只远远看着正魔相撞。中央大殿的雾没有为你而开——今日不入局，标记已卸，来日仍可再抽到三叉山。','sys');
-   S.marks=S.marks.filter(function(x){return x!=='三叉山大战'&&x!=='三叉山大战·完成';});
-   chr('三叉山·山巅观望');
-   return;
+   await say('你没有站队。趁正魔两道撞在一起，你从山脊侧面的裂口退了下去。山巅的杀声还在继续，但已经与你无关。','sys');
+   S.marks=S.marks.filter(function(x){return x!=='三叉山大战';});
+   chr('三叉山·山巅避战');return;
   }
   var e3=camp===0?205:(camp===1?200:195);
   var ev3=enemyMoveVal(e3);
@@ -19317,15 +19237,14 @@ async function doKeyTrial(n,force){
    },{enemyMoves:[['犬群冲锋',ev3+7],['钢甲犬阵',ev3+8],['玉眼犬王',ev3+9],['万犬阵',ev3+10],['犬嚎',ev3+5],['犬帝令',ev3+6]],enemySchool:'奴道',deathName:'三叉山·吴神通'});
   }
   if(!all){S.flags.sanchaBattleFailed=true;chr('三叉山·山巅失利');await say('山巅乱战把你卷出福地，中央大殿的门在你身后合上。','bad');return;}
-  /* 第四段：中央大殿·方源 · v3.00 增避战退出 */
+  /* 第四段：中央大殿·方源 */
   await say('中央大殿里，方源已经用犬王传承聚起上万犬兽。白凝冰立在殿侧，冰雪道把整座大殿压成一口冷棺。方源没有回头，只让犬群让开一条路——他还要时间，把定仙游蛊炼出来。','bad');
-  var s4opts=[['正面破殿，直取方源',38],['循犬群侧翼，先断白凝冰',37],['避战：退出中央大殿',25]];
+  var s4opts=[['正面破殿，直取方源',42],['循犬群侧翼，先断白凝冰',40],['避战：退出中央大殿',18]];
   var s4=await optW('三叉山·中央大殿',s4opts);
   if(s4===2){
-   await say('你估了估方源与白凝冰的联手，决定先退出中央大殿。今日的争夺到此为止，三叉山标记已卸，之后仍有机会再入。','sys');
-   S.marks=S.marks.filter(function(x){return x!=='三叉山大战'&&x!=='三叉山大战·完成';});
-   chr('三叉山·大殿退出');
-   return;
+   await say('你退到殿外，没有去碰方源和那座正在成形的定仙游蛊胎。犬群在你身后合拢，把中央大殿重新封死。','sys');
+   S.marks=S.marks.filter(function(x){return x!=='三叉山大战';});
+   chr('三叉山·中央大殿避战');return;
   }
   var ev4=enemyMoveVal(s4===0?210:200);
   if(s4===0){
@@ -19430,7 +19349,7 @@ async function doKeyTrial(n,force){
    }
    }
   }
-  await say('三峰同时崩裂，三叉山福地开始塌陷。幸存的蛊师四散奔逃；黄、蓝、红三道光柱一根接一根熄灭。方源已经离开，你最终带走的机缘以本局已成功结算的传承或仙蛊记录为准。','sys');
+  await say('三峰同时崩裂，三叉山福地开始塌陷。幸存的蛊师四散奔逃；黄、蓝、红三道光柱一根接一根熄灭。方源已经离开，你最终带走的机缘以本局已成功结算的传承或蛊虫记录为准。','sys');
   if(!hasMark('三叉山大战·完成'))S.marks.push('三叉山大战·完成');
   chr('三叉山大战·完成');
   return;
@@ -22406,7 +22325,7 @@ async function hlF1(){
  var c=await optW('昨日重影',[['对视',40],['避开',35],['追问',25]]);
  if(c===0){S.flags.hlTime=(S.flags.hlTime||0)+1;if(dhStep())await say('你们对视一息。光阴印记+1，道心+1。','gold');}
  else if(c===1)await say('你拐进小巷。背后没有脚步声。','');
- else{await mortalGrowthReward('宙道','事件历练');await say('对方只说：别问。流派境界精进。','good');}
+ else{await mortalGrowthReward('宙道','事件历练');await say('对方只说：别问。修为略进。','good');}
  chr('昨日重影');
 }
 async function hlF2(){
@@ -22427,7 +22346,7 @@ async function hlF5(){
  await say('小贩卖「改命符」，声称可换明日吉凶。符是黄纸，价是真金。','sys');
  var c=await optW('改命小贩',[['买一张',40],['拆穿',35],['买了撕掉',25]]);
  if(c===0){if(R(0.45)){S.flags.luck=(S.flags.luck||0)+1;await say('明日果然顺了点。气运+1。','gold');}else{S.pctMods-=0.03;await say('符是假的（权重-3%）。','bad');}}
- else if(c===1){await mortalGrowthReward('宙道','事件历练');await say('你当众拆穿——流派境界精进。','good');}
+ else if(c===1){await mortalGrowthReward('宙道','事件历练');await say('你当众拆穿——修为略进。','good');}
  else{S.morIdx=Math.min(7,S.morIdx+1);await say('你买了，当街撕了。道德+1。','good');}
  chr('改命小贩');
 }
@@ -22541,7 +22460,7 @@ async function jyF3(){
 }
 async function jyF4(){
  await say('北原赛马不止赛马，也赛骑手的气运。马失前蹄的人，会被笑三年。','sys');
- if(await rollW(50+S.tIdx*3+(S.flags.luck||0)*6,'赛马盘')){await mortalGrowthReward('运道','事件历练');await say('你险胜——流派境界精进。','good');}
+ if(await rollW(50+S.tIdx*3+(S.flags.luck||0)*6,'赛马盘')){await mortalGrowthReward('运道','事件历练');await say('你险胜——修为略进。','good');}
  else{S.pctMods-=0.03;await say('落马。尘土里全是笑声（权重-3%）。','bad');}
  chr('北原赛马');
 }
@@ -22697,7 +22616,7 @@ async function kmF6(){
  await say('有人变化走火，半人半兽在街上爬。围观者在赌他还能不能变回来。','bad');
  var c=await optW('变化走火',[['按住救治',45],['研究其形',35],['补一刀',20]]);
  if(c===0){dhStep();if(R(0.4))setRealm('变化道',Math.min(7,Math.max(1,rlm('变化道')+1)));await say('他回来了。道心+1。','good');}
- else if(c===1){await mortalGrowthReward('变化道','事件历练');await say('你记下了走火的纹路——流派境界精进。','good');}
+ else if(c===1){await mortalGrowthReward('变化道','事件历练');await say('你记下了走火的纹路——修为略进。','good');}
  else{S.morIdx=Math.max(0,S.morIdx-1);await wormUp(1);await say('街静了。完善度+1，道德-1。','bad');}
  chr('变化走火');
 }
@@ -23414,6 +23333,8 @@ on('autoBtn','click',function(){AUTO=!AUTO;if(AUTO)RIG_ON=false;if(AUTO)log('AUT
 on('fastBtn','click',function(){FAST=!FAST;try{persistUxPrefs();}catch(e){}syncToggles();});
 on('rigBtn','click',function(){if(chanTier()<=0){log('未得春秋蝉，定不得落点');return;}RIG_ON=!RIG_ON;if(RIG_ON)AUTO=false;syncRig();syncToggles();}); /* 开指定强制关 AUTO（互斥） */
 on('rerollBtn','click',function(e){e.stopPropagation();if(_pending2&&rerollLeft()>0){btn(false,'· · ·');var h=_pending2;_pending2=null;h('reroll');}});
+/* v3.00：蛊材淬境改为属性面板手动按钮，不再自动弹盘 */
+on('pBody','click',function(e){var t=e.target;if(t&&t.id==='guCaiBtn'){e.stopPropagation();mortalGuCaiTemper();}});
 on('restartBtn','click',function(){location.reload();});
 /* v2.79：中途存档续玩入口 */
 on('resumeGo','click',function(){doResumeRun();});
