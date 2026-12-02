@@ -12137,6 +12137,11 @@ var IDENTITY_EXTRA_EVENTS={
   if(c===0){if(await rollW(55,'族产核账盘')){await mortalGrowthReward('','族产旧账');await say('账目核清，族中暂时接受了你的处理。','good');S.marks.push('族产旧账·公开核账');}else{await say('账册缺页，几方都不肯认账。你没有得到好处，也记住了族中人情的复杂。','bad');S.marks.push('族产旧账·核账受阻');}}
   else if(c===1){if(await rollW(60,'私下线索盘')){await mortalGrowthReward('智道','族产旧账线索');S.marks.push('族产旧账·留存线索');await say('你从私下交换的线索中找到了账目矛盾，日后或许还能用上。','good');}else{S.marks.push('族产旧账·线索不全');await say('线索真假难辨，你没有贸然下注。');}}
   else{S.marks.push('族产旧账·置身事外');await say('你没有替任何一支站队，族中争执仍在继续。');}
+  if(hasMark('族产旧账·公开核账')){await say('几天后族议，有人当众提起那笔旧账。族老把核清的账册摊开，替你挡了回去——这件事上你站住了。','good');}
+  else if(hasMark('族产旧账·核账受阻')){await say('几天后族议，缺页的账册被人拿来做文章，矛头指向你。你没有再辩，只把能对上的部分记在心里——这笔账还没完。','bad');}
+  else if(hasMark('族产旧账·留存线索')){await say('几天后，旁支的人来问那条线索。你没有白给，换回一句准话——这笔人情记下了。','good');}
+  else if(hasMark('族产旧账·线索不全')){await say('几天后你才听说，那批线索里有一半是假的。你没有再追，只记住了谁在放话。','sys');}
+  else {await say('几天后，族中争执闹到族老面前，另一支的人被推出来背了责任。你什么都没说。','sys');}
   chr('家族经历·族产旧账');
 }}],
  tribe:[{n:'部族猎场分配',basis:'游戏原创设定',actId:'opening',f:async function(){
@@ -12150,11 +12155,30 @@ var IDENTITY_EXTRA_EVENTS={
  independent:[{n:'散修落脚处',basis:'游戏原创设定',actId:'opening',f:async function(){
   await say('你暂住在一处临时落脚点。附近散修各自防备，却也需要交换蛊材、消息与修行经验。','sys');
   var c=await optW('落脚处交涉',[['以蛊材换取修行心得',40],['替人辨认来历不明的货物',35],['不留姓名，悄然离开',25]]);
-  if(c===0){if(await rollW(55,'散修易物盘'))await mortalGrowthReward('','散修易物');else await say('对方临时抬价，交易没有谈成。','bad');}
-  else if(c===1){if(await rollW(60,'货物辨认盘'))await mortalGrowthReward('智道','散修辨货');else await say('货物来历不明，你选择不作判断。');}
-  else{S.marks.push('散修落脚处·匿名离开');await say('你不愿留下把柄，收拾行装离开了落脚处。');}
+  if(c===0){
+   if(await rollW(55,'散修易物盘')){
+    await mortalGrowthReward('','散修易物');
+    await say('交易散场，那个散修又折回来，压低声音问：“还有一批货，敢不敢接？”','sys');
+    var d=await optW('第二批货',[['接',50],['不接',50]]);
+    if(d===0){if(await rollW(55,'第二批货盘')){gainGuCai(1);await say('货脱手，你多赚了一份蛊材。','good');}else await say('货砸在手里，你只当买了个教训。','bad');}
+    else await say('你摇头。散修没再劝，收起货走了。','sys');
+   }else await say('对方临时抬价，交易没有谈成。','bad');
+  }else if(c===1){
+   if(await rollW(60,'货物辨认盘')){
+    await mortalGrowthReward('智道','散修辨货');
+    await say('货主找上门来，说那批货是脏物。','bad');
+    var d=await optW('脏物处置',[['交还货主',40],['装作不知',35],['替卖家遮掩',25]]);
+    if(d===0){S.morIdx=Math.min(7,S.morIdx+1);await say('你把货交还，货主没再追究。道德+1。','good');}
+    else if(d===1){await say('你装作不知，货主在门口站了一会儿，走了。','sys');}
+    else {S.morIdx=Math.max(0,S.morIdx-1);await say('你替卖家遮掩，货主记住了你的脸。道德-1。','bad');}
+   }else await say('货物来历不明，你选择不作判断。','sys');
+  }else{
+   S.marks.push('散修落脚处·匿名离开');
+   await say('你不愿留下把柄，收拾行装离开了落脚处。','sys');
+   await say('走到半路，你又遇见那个散修。他看了你一眼，没打招呼。','sys');
+  }
   chr('独立经历·散修落脚处');
-}}]
+ }}]
 };
 /* v1.82试作·家族身份差异：同属家族出身，不同地位会遇到不同的开局处境。 */
 var IDENTITY_ROLE_EVENTS={
@@ -12164,14 +12188,22 @@ var IDENTITY_ROLE_EVENTS={
   if(c===0){if(await rollW(55,'族议核验盘')){await mortalGrowthReward('智道','族议裁决');S.marks.push('族议裁决·公开核验');await say('账目与功簿相互印证，你的裁决暂时服众。','good');}else{S.marks.push('族议裁决·核验受阻');await say('账册缺漏，双方都不肯退让，你的威望没有因此增加。','bad');}}
   else if(c===1){S.marks.push('族议裁决·暂缓分配');await say('争执暂时平息，但资源分配仍未解决。你避免了当场结怨。');}
   else{S.marks.push('族议裁决·交还族老');await say('你没有越过族老擅自定夺，族中旧规得以维持。');}
+  if(hasMark('族议裁决·公开核验')){await say('裁决执行下去，两支都按你划的线退了半步。族老没有夸你，但下次议事把主位留给了你。','good');}
+  else if(hasMark('族议裁决·核验受阻')){await say('账册缺漏的事传开，两支都把责任往你身上推。你暂时压住了场面，但威望没有涨。','bad');}
+  else if(hasMark('族议裁决·暂缓分配')){await say('暂缓只是把争执往后拖。几天后两支又来找你，你仍没有点头。','sys');}
+  else {await say('族老接回了裁决。你保住了旧规，也把这件事从自己肩上卸了下去。','sys');}
   chr('家族经历·族议裁决');
  }}],
  '核心嫡系':[{n:'嫡系试炼',basis:'游戏原创设定',actId:'opening',f:async function(){
   await say('族中将一处蛊材库的短期看守交给嫡系子弟，既是差遣，也是一次考校。','sys');
   var c=await optW('嫡系试炼',[['进入库区，驱逐盘踞蛊兽',40],['清点蛊材，查验损耗',40],['让出名额，避免争功',20]]);
-  if(c===0){if(await battleRound(38,'嫡系试炼·库区蛊兽',async function(){await say('蛊兽被驱离，库区暂时恢复安全。','good');}))await mortalGrowthReward('','嫡系试炼');}
+  if(c===0){if(await battleRound(38,'嫡系试炼·库区蛊兽',async function(){await say('蛊兽被驱离，库区暂时恢复安全。','good');S.marks.push('嫡系试炼·驱兽');}))await mortalGrowthReward('','嫡系试炼');}
   else if(c===1){if(await rollW(60,'蛊材清点盘')){await wormUp(1);S.marks.push('嫡系试炼·查明损耗');await say('你找出保存不当的蛊材，族中允许你取一份余材修补本命蛊。','good');}else await say('几批蛊材已被调换，短时间内难以查清。','bad');}
   else{S.marks.push('嫡系试炼·让出名额');await say('你让出此次差遣，避免与同辈争功，也错过了试炼收获。');}
+  if(hasMark('嫡系试炼·查明损耗')){await say('库房按你查出的损耗重新立册，管事的旁支被调走。你再去库区时，没人敢拿旧账糊弄你。','good');}
+  else if(hasMark('嫡系试炼·让出名额')){await say('你让出的名额落到同辈手里，他得了赏，也记住了你这次退让。','sys');}
+  else if(hasMark('嫡系试炼·驱兽')){await say('库区的蛊兽被清走，差遣交回族中。你没有多留，只把库门的路线记熟。','sys');}
+  else {await say('蛊兽没被清走，差遣交回族中。你退出来时，库门已经重新封上。','bad');}
   chr('家族经历·嫡系试炼');
  }}],
  '普通嫡系':[{n:'族学讲习',basis:'游戏原创设定',actId:'opening',f:async function(){
@@ -12180,6 +12212,8 @@ var IDENTITY_ROLE_EVENTS={
   if(c===0){if(await rollW(60,'族学讲习盘'))await mortalGrowthReward(mainSchool().name,'族学讲习');else await say('先生讲得精深，你一时未能领会。');}
   else if(c===1){if(await battleRound(32,'族学切磋',async function(){await say('切磋中找到了自身招式的破绽。','good');}))await mortalGrowthReward(mainSchool().name,'族学切磋');}
   else{if(await rollW(55,'族学旧卷盘')){await mortalGrowthReward('智道','族学旧卷');S.marks.push('族学讲习·旧卷所得');}else await say('旧卷残缺，暂时没有可用线索。');}
+  if(hasMark('族学讲习·旧卷所得')){await say('你把旧卷里的残句抄进札记，下一次讲习时先生多看了你一眼。','good');}
+  else {await say('这一期讲习散了。你把没弄明白的地方记下来，留到下一次。','sys');}
   chr('家族经历·族学讲习');
  }}],
  '旁门支系':[{n:'旁支功簿',basis:'游戏原创设定',actId:'opening',f:async function(){
@@ -12188,14 +12222,22 @@ var IDENTITY_ROLE_EVENTS={
   if(c===0){if(await rollW(55,'功簿核验盘')){await mortalGrowthReward('','旁支功簿');S.marks.push('旁支功簿·申领成功');await say('凭据核验无误，族中拨给你一份修行资源。','good');}else{S.marks.push('旁支功簿·申领受阻');await say('旧册记录不全，申领暂被搁置。','bad');}}
   else if(c===1){if(await rollW(50,'功劳查证盘')){await mortalGrowthReward('智道','旁支功簿查证');S.marks.push('旁支功簿·查证成功');await say('你找出功簿中的矛盾，族中不得不重新核对。','good');}else await say('证据不足，你不愿凭猜测指控他人。','bad');}
   else{S.marks.push('旁支功簿·暂缓申领');await say('你暂时放下旧账，决定先以新的功劳争取立足之地。');}
+  if(hasMark('旁支功簿·申领成功')){await say('资源拨下来的那天，旁支几个老人特意来看了你一眼。你在族册上终于有了名字。','good');}
+  else if(hasMark('旁支功簿·申领受阻')){await say('旧册不全，申领被搁置。你把凭据收好——这件事还没完。','bad');}
+  else if(hasMark('旁支功簿·查证成功')){await say('功簿重核，旁支的份额被补了一截。有人记你的情，也有人记你的账。','good');}
+  else {await say('你暂时放下旧账，去接新的差遣。旁支的老人没说什么，只让你别把力气白费。','sys');}
   chr('家族经历·旁支功簿');
  }}],
  '家族边缘人':[{n:'库房缺额',basis:'游戏原创设定',actId:'opening',f:async function(){
   await say('家族库房清点时发现蛊材缺额。你虽不受重视，却因常在库房附近做事而被叫去问话。','sys');
   var c=await optW('库房缺额',[['核对出入记录，查明去向',40],['接下危险差遣，换取立足机会',35],['不作牵连，离开库房',25]]);
   if(c===0){if(await rollW(60,'库房查账盘')){await mortalGrowthReward('智道','库房缺额');S.marks.push('库房缺额·查明去向');await say('你查出蛊材被错记在另一支名下，终于证明自己并非无用之人。','good');}else await say('记录被人动过手脚，线索在此中断。','bad');}
-  else if(c===1){if(await battleRound(28,'库房差遣·荒地蛊兽',async function(){await say('你带回了差遣所需的蛊材，族中暂时记下这份功劳。','good');}))await mortalGrowthReward('','库房差遣');}
+  else if(c===1){if(await battleRound(28,'库房差遣·荒地蛊兽',async function(){await say('你带回了差遣所需的蛊材，族中暂时记下这份功劳。','good');S.marks.push('库房缺额·差遣');}))await mortalGrowthReward('','库房差遣');}
   else{S.marks.push('库房缺额·离开');await say('你没有替任何人背下罪名，离开库房后也不再过问此事。');}
+  if(hasMark('库房缺额·查明去向')){await say('缺额的事查清后，库房管事换了个说法，不再叫你“那个谁”。你在族中第一次有了点分量。','good');}
+  else if(hasMark('库房缺额·离开')){await say('你离开库房后，缺额的事被按在另一个杂役头上。你没有回头。','sys');}
+  else if(hasMark('库房缺额·差遣')){await say('危险差遣交回族中，你带回的蛊材被记了一笔。功劳不大，但够你站稳几天。','good');}
+  else {await say('差遣没办成，族中没再多问。你回到库房外，继续做原来的事。','sys');}
   chr('家族经历·库房缺额');
  }}]
 };
@@ -13047,6 +13089,18 @@ async function genericEvent(name){
   if(name==='完善蛊虫'){await ltWormCare();return;}
   if(name==='研习流派'){await ltStudySchool();return;}
   if(name==='外出游历'){await ltOuting();return;}
+  if(name==='采猎寻材'){await ltGather();return;}
+  if(name==='切磋试招'){await ltSpar();return;}
+  if(name==='旧诺'){await ltPromise();return;}
+  if(name==='道心·旧恩'){await ltOldGrace();return;}
+  if(name==='灵缘斋·听雨'){await ltLingyuan();return;}
+  if(name==='仙鹤门·换羽'){await ltXianhe();return;}
+  if(name==='战仙宗·演武'){await ltZhanxian();return;}
+  if(name==='天莲派·莲池'){await ltTianlian();return;}
+  if(name==='古魂门·魂灯'){await ltGuhun();return;}
+  if(name==='万龙坞·龙鱼'){await ltWanlong();return;}
+  if(name==='天妒楼·蛊坑消息'){await ltTiandu();return;}
+  if(name==='神帝城·拍卖'){await ltShendi();return;}
   if(name==='蛤蟆商队'){await ltCaravan();return;}
   if(name==='灵泉告急'){await ltSpring();return;}
   if(name==='青茅山祭祖'){await lianF1();return;}
@@ -14773,6 +14827,9 @@ var ERA_MORTAL_EVENTS={
  /* 炼天之世：青茅山凡人见闻（原通用表归入本世）+ 出生地/世数专属 */
  10:[/* v1.25：移除固定强制战斗类凡人事件（小兽潮支援/年末演武/山道遇袭/行旅救援） */
      {n:'专心修炼',w:10},{n:'完善蛊虫',w:10},
+     {n:'采猎寻材',w:9},{n:'切磋试招',w:7},
+     {n:'旧诺',w:6,g:function(){return !hasMark('旧诺·已了');}},
+     {n:'道心·旧恩',w:5,g:function(){return !hasMark('旧恩·已了');}},
      {n:'蛤蟆商队',w:11},{n:'灵泉告急',w:10},
      {n:'青茅山祭祖',w:8,g:function(){return qingmaoBirth();}},
      {n:'古月学舍',w:9,g:function(){return S.birth==='青茅山·古月';}},
@@ -14810,6 +14867,10 @@ var LIANTIAN_TRAVEL_REWORK=[
  /* 通用日常：1–5 转 */
  {n:'专心修炼',w:10,lvMin:1,lvMax:5},
  {n:'完善蛊虫',w:10,lvMin:1,lvMax:5},
+ {n:'采猎寻材',w:9,lvMin:1,lvMax:5},
+ {n:'切磋试招',w:7,lvMin:1,lvMax:5},
+ {n:'旧诺',w:6,lvMin:1,lvMax:5},
+ {n:'道心·旧恩',w:5,lvMin:1,lvMax:5},
  {n:'研习流派',w:9,lvMin:1,lvMax:5},
  {n:'蛤蟆商队',w:11,lvMin:1,lvMax:5},
  {n:'灵泉告急',w:10,lvMin:1,lvMax:5},
@@ -14869,6 +14930,7 @@ var LT2_MORTAL_EVENT_PHASE={
    其余经历盘人物事件、外出游历支线、出生地旧闻、时代回响、种族初历一律不再入池。 */
 var LT2_MORTAL_KEEP={
  '专心修炼':1,'完善蛊虫':1,'研习流派':1,'外出游历':1,'仇家追杀':1,
+ '采猎寻材':1,'切磋试招':1,'旧诺':1,'道心·旧恩':1,
  /* 原著时间线事件（仅由检查点直接触发） */
  '青茅山覆灭·外人视角':1,'白骨山百家传':1,'商家竞技场':1,
  '三叉山大战':1,'狐仙福地·完整认主':1,'王庭福地·完整争夺':1
@@ -15030,7 +15092,12 @@ async function lt2MortalCanonCheckpoints(){
    if(S.life<=0){await ending('寿元尽消','寿数如烛，燃尽在登仙路上。');return;}
    /* v3.02：不参与原著事件时补一次经历盘奖励事件。
       现阶段直接复用已有事件（等级/蛊虫/流派/道心各一条），后续可替换成专属小事件。 */
-   var _pb=[['专心修炼',34],['完善蛊虫',22],['研习流派',22],['外出游历',22]];
+   var _pb=[['专心修炼',24],['完善蛊虫',16],['研习流派',16],['外出游历',16],['采猎寻材',11],['切磋试招',6],['旧诺',6],['道心·旧恩',5]];
+   _pb=_pb.filter(function(x){
+    if(x[0]==='旧诺'&&hasMark('旧诺·已了'))return false;
+    if(x[0]==='道心·旧恩'&&hasMark('旧恩·已了'))return false;
+    return true;
+   });
    var _pi=await W('时间线·个人修行','不参与原著事件时，用这段时日做什么',_pb,{small:true});
    await genericEvent(_pb[_pi][0]);
    if(!hasMark('LT2时间线·'+p.id+'·未参与'))S.marks.push('LT2时间线·'+p.id+'·未参与');
@@ -16768,25 +16835,128 @@ var LT10_OUTINGS=[
  {n:'商心慈·危城夜',w:4},
  {n:'铁若男·旧案旁证',w:5}
 ];
+var LT10_OUTINGS_ZHONGZHOU=[
+ {n:'灵缘斋·听雨',w:6},
+ {n:'仙鹤门·换羽',w:6},
+ {n:'战仙宗·演武',w:6},
+ {n:'天莲派·莲池',w:6},
+ {n:'古魂门·魂灯',w:5},
+ {n:'万龙坞·龙鱼',w:6},
+ {n:'天妒楼·蛊坑消息',w:5},
+ {n:'神帝城·拍卖',w:5}
+];
 async function ltOuting(){
  await say('你在屋里闷得久了，收拾行囊，决定外出游历一趟。','sys');
- var pool=[],i,e;
- for(i=0;i<LT10_OUTINGS.length;i++){
-  e=liantianTravelEntry(LT10_OUTINGS[i].n);
-  if(e&&(!e.g||g(e.g))&&lt2MortalGateOk(e.n))pool.push(LT10_OUTINGS[i]);
+ var regions=['中洲','南疆','北原','东海','西漠'],opts=[],i,e;
+ for(i=0;i<regions.length;i++)if(regions[i]!==S.region)opts.push([regions[i],1]);
+ var di=await W('外出游历·去处','你打算往哪个方向走？',opts,{small:true});
+ var dest=opts[di][0];
+ await say('你一路往'+dest+'去。','sys');
+ if(dest==='南疆'){
+  var pool=[];
+  for(i=0;i<LT10_OUTINGS.length;i++){
+   e=liantianTravelEntry(LT10_OUTINGS[i].n);
+   if(e&&(!e.g||g(e.g))&&lt2MortalGateOk(e.n))pool.push(LT10_OUTINGS[i]);
+  }
+  if(pool.length){
+   var pick=pool[weightedPickIndex(pool.map(function(x){return x.w;}))];
+   var where={'三王山·犬群冲阵':'南疆三王山外围','三王山·信道残阵':'三王山外围的信道残阵','三王山·断道救援':'三王山外围的塌方山道','商心慈·危城夜':'商家城','铁若男·旧案旁证':'三叉山外围'}[pick.n]||'一处陌生地界';
+   await say('你循着路头往外走，最后到了'+where+'。','sys');
+   chr('外出游历');
+   await genericEvent(pick.n);
+   return;
+  }
  }
- if(!pool.length){
-  await say('你沿着山道走了几日，只遇见几场小雨和一群野雀。','');
-  dhStep();
-  await say('路走多了，心也定了些。道心+1。','good');
-  chr('外出游历');
-  return;
+ if(dest==='中洲'){
+  var zp=[];
+  for(i=0;i<LT10_OUTINGS_ZHONGZHOU.length;i++){var z=LT10_OUTINGS_ZHONGZHOU[i];if(!z.g||z.g())zp.push(z);}
+  if(zp.length){
+   var zpick=zp[weightedPickIndex(zp.map(function(x){return x.w;}))];
+   var zwhere={'灵缘斋·听雨':'灵缘斋外的青瓦檐下','仙鹤门·换羽':'飞鹤山外的换羽坡','战仙宗·演武':'战仙宗外门的演武场','天莲派·莲池':'天莲派的莲池外','古魂门·魂灯':'古魂门的魂灯廊','万龙坞·龙鱼':'万龙坞的水寨边','天妒楼·蛊坑消息':'天妒楼的暗巷','神帝城·拍卖':'神帝城的拍卖场'}[zpick.n]||'中洲一处地界';
+   await say('你一路往中洲去，最后到了'+zwhere+'。','sys');
+   chr('外出游历·中洲');
+   await genericEvent(zpick.n);
+   return;
+  }
  }
- var pick=pool[weightedPickIndex(pool.map(function(x){return x.w;}))];
- var where={'三王山·犬群冲阵':'南疆三王山外围','三王山·信道残阵':'三王山外围的信道残阵','三王山·断道救援':'三王山外围的塌方山道','商心慈·危城夜':'商家城','铁若男·旧案旁证':'三叉山外围'}[pick.n]||'一处陌生地界';
- await say('你循着路头往外走，最后到了'+where+'。','sys');
- chr('外出游历');
- await genericEvent(pick.n);
+ await say('你在'+dest+'转了几日，只见到几场小雨和一群野雀。','');
+ await say('没遇到值得下手的事，你把路记在心里，原路返回。','sys');
+ chr('外出游历·'+dest);
+}
+async function ltLingyuan(){
+ await say('灵缘斋外，雨打青瓦。斋里在办一场小型的听缘会，门前有人收伞，也有人只在檐下站着。','sys');
+ var c=await optW('灵缘斋·听雨',[['进斋听一段',45],['在檐下听路人闲谈',35],['把多余的伞卖给避雨的人',20]]);
+ if(c===0){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你进去坐了一炷香。斋主没讲什么大道理，只说了几句缘起缘灭。道缘+1。','good');}
+ else if(c===1){await say('你在檐下听两个散修聊了半天，没听到什么要紧的，只记住了灵缘斋不收白丁。','');}
+ else await say('你把伞卖给一个急着赶路的商人，换了几枚铜钱。雨停了，你也没进斋。','');
+ chr('灵缘斋·听雨');
+}
+async function ltXianhe(){
+ await say('飞鹤山外，鹤群正在换羽。地上落了一层白羽，守鹤弟子靠在石头上打盹，几只野雀在偷羽。','sys');
+ var c=await optW('仙鹤门·换羽',[['捡些鹤羽',45],['帮守鹤弟子赶走野雀',35],['趁他睡着多拿一捧',20]]);
+ if(c===0){if(typeof gainGuCai==='function')gainGuCai(1);await say('你捡了一小把干净的鹤羽，回去能换一份蛊材。蛊材+1。','good');}
+ else if(c===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你替他把野雀赶走。弟子醒来看见，抱了抱拳，说下次来飞鹤山可以报他的名字。道缘+1。','good');}
+ else{if(typeof gainGuCai==='function')gainGuCai(2);S.morIdx=Math.max(0,S.morIdx-1);await say('你趁他睡着多拿了一捧。鹤羽是够了，可走的时候，那弟子正好睁眼。蛊材+2，道德-1。','bad');}
+ chr('仙鹤门·换羽');
+}
+async function ltZhanxian(){
+ await say('战仙宗外门的演武场缺一个陪练。场边有人朝你招手：“来一场？点到为止。”','sys');
+ var c=await optW('战仙宗·演武',[['下场切磋',45],['在台下看',35],['推辞',20]]);
+ if(c===0){
+  if(await rollW(55,'战仙宗·演武盘')){await mortalGrowthReward(mainSchool()?mainSchool().name:'','战仙宗演武');await say('你收住最后一手，对方认输。场边有人记下了你的路数。','good');}
+  else await say('你被扫下台，拍了拍土。对方把你拉起来：“还行，再来。”没人受伤。','');
+ }else if(c===1){await say('你在台下看了一下午，把几个人的起手式记在心里。','');}
+ else await say('你摆了摆手，对方也不勉强，转身去找别人。','');
+ chr('战仙宗·演武');
+}
+async function ltTianlian(){
+ await say('天莲派的莲池外，莲实熟了。守莲人不在，池边只插着一块“勿取”的木牌。','sys');
+ var c=await optW('天莲派·莲池',[['采几枚莲实',45],['帮守莲人修补围栏',35],['多采一捧',20]]);
+ if(c===0){if(typeof gainGuCai==='function')gainGuCai(1);await say('你采了几枚熟透的莲实，回去能炼一份蛊材。蛊材+1。','good');}
+ else if(c===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你把被风刮倒的围栏重新扎好。守莲人回来时看见了，没说什么，只朝你点了点头。道缘+1。','good');}
+ else{if(typeof gainGuCai==='function')gainGuCai(2);S.morIdx=Math.max(0,S.morIdx-1);await say('你多采了一捧。莲实塞满袖袋，木牌还插在原地。蛊材+2，道德-1。','bad');}
+ chr('天莲派·莲池');
+}
+async function ltGuhun(){
+ await say('古魂门的魂灯廊里，一盏魂灯灭了。守灯人蹲在灯前，抬头看你：“敢不敢替我点一次？”','sys');
+ var c=await optW('古魂门·魂灯',[['接过火折子点灯',45],['摇头不碰',35],['趁他不注意刮些灯油',20]]);
+ if(c===0){
+  if(await rollW(55,'古魂门·点灯盘')){await mortalGrowthReward('','古魂门点灯');await say('灯芯重新亮起，火苗是冷的。守灯人看了你一眼：“手稳。”','good');}
+  else await say('火折子刚凑近，灯芯就灭了。守灯人把火折子收回去：“不急。”','');
+ }else if(c===1){await say('你摇了摇头。守灯人也没勉强，自己蹲回去继续点。','');}
+ else{if(typeof gainGuCai==='function')gainGuCai(1);S.morIdx=Math.max(0,S.morIdx-1);await say('你刮了小半瓶灯油。守灯人背对着你，没看见。蛊材+1，道德-1。','bad');}
+ chr('古魂门·魂灯');
+}
+async function ltWanlong(){
+ await say('万龙坞的水寨边，龙鱼群靠岸。渔民在收网，网里银光乱跳。','sys');
+ var c=await optW('万龙坞·龙鱼',[['帮渔民收网',45],['下水捉一条',35],['在岸边看',20]]);
+ if(c===0){if(typeof gainGuCai==='function')gainGuCai(1);await say('你帮着把网拖上岸。渔民按规矩分了你一份小鱼。蛊材+1。','good');}
+ else if(c===1){
+  if(await rollW(50,'万龙坞·捉鱼盘')){if(typeof gainGuCai==='function')gainGuCai(2);await say('你下水按住一条龙鱼，抱上岸时它还在甩尾。蛊材+2。','gold');}
+  else await say('你在水里扑了个空，湿淋淋地爬上岸。渔民笑了一声，没说什么。','');
+ }else await say('你在岸边看了一会儿，没下水。','');
+ chr('万龙坞·龙鱼');
+}
+async function ltTiandu(){
+ await say('天妒楼暗巷里，一个醉醺醺的散修在吹牛：城外有一处废弃蛊坑，原主走得急，没来得及收干净。他说得含糊，但位置像是真的。','sys');
+ var c=await optW('天妒楼·蛊坑消息',[['连夜去挖',45],['把消息转卖给另一个散修',35],['不信，走开',20]]);
+ if(c===0){
+  if(await rollW(50,'天妒楼·蛊坑盘')){if(typeof gainGuCai==='function')gainGuCai(2);await say('坑底还剩一层没被翻走的蛊材。你摸黑装了小半袋。蛊材+2。','gold');}
+  else await say('坑早被翻过了，只剩一层湿土。你白跑一趟。','');
+ }else if(c===1){if(typeof gainGuCai==='function')gainGuCai(1);await say('你把消息转给另一个散修，换了一份蛊材。他连夜出了城。蛊材+1。','good');}
+ else await say('你没信。那散修还在暗巷里吹牛，声音越来越远。','');
+ chr('天妒楼·蛊坑消息');
+}
+async function ltShendi(){
+ await say('神帝城的拍卖场里，最后一批残方流拍。主持的人问还有没有人出价。','sys');
+ var c=await optW('神帝城·拍卖',[['出一份蛊材拍下残方',45],['只看不买',35],['帮人举牌，赚份佣金',20]]);
+ if(c===0){
+  if((S.flags.guCai||0)<1)await say('你摸了摸袖袋，连一份蛊材都凑不出来。主持的人把残方收了回去。','');
+  else if(await rollW(50,'神帝城·拍卖盘')){spendGuCai(1);await wormUp(1);await say('你拍下残方，回去一拼，正好补上本命蛊缺的那一角。完善度+1。','gold');}
+  else await say('你举了价，旁边有人跟得更高。你收了手，蛊材还在。','');
+ }else if(c===1){await say('你站在场边看完了整场，记下了几样东西的行情。','');}
+ else{if(typeof gainGuCai==='function')gainGuCai(1);await say('你替一个不方便露面的客人举了两次牌。散场后，他塞给你一份蛊材。蛊材+1。','good');}
+ chr('神帝城·拍卖');
 }
 async function canonMortalEvent(name){
  if(name==='白骨山百家传')return await canonBaiguStory();
@@ -17588,6 +17758,59 @@ async function ltWormCare(){
  await wormUp(1);
  await say('蛊虫完善度+1。','gold');
  chr('完善蛊虫');
+}
+async function ltGather(){
+ await say('你带着本命蛊出城，沿旧猎道往山里走。石缝、朽木、兽骨下，都可能藏着可用的蛊材。','sys');
+ var c=await optW('采猎寻材',[['翻石缝、掏朽木',40],['追兽迹、找兽巢',35],['沿溪谷找水蛊',25]]);
+ if(c===0){
+  if(await rollW(60,'采猎·石缝盘')){if(typeof gainGuCai==='function')gainGuCai(1);await say('你从一块背阴的石头下翻出一小簇灰白菌丝，刮下来正好一份蛊材。','good');}
+  else await say('石缝里只剩空壳，虫早走了。你把手上的泥拍干净，起身换了个地方。','');
+ }else if(c===1){
+  if(await rollW(50,'采猎·兽巢盘')){if(typeof gainGuCai==='function')gainGuCai(2);await say('兽巢里铺着干草和碎骨，你在骨缝里找到两枚还没孵化的凡蛊。','gold');}
+  else await say('兽巢是空的，只剩一圈被压平的草。你在附近转了一圈，没再深追。','');
+ }else{
+  var waterChance=hasMark('采猎·水路消息')?80:55;
+  if(await rollW(waterChance,'采猎·溪谷盘')){if(typeof gainGuCai==='function')gainGuCai(1);if(!hasMark('采猎·水路消息'))S.marks.push('采猎·水路消息');await say('你在溪湾的浅滩里捞到一只水蛊，顺手还摸清了一条通往渡口的水路。下次再走这条溪谷，会顺得多。','good');}
+  else await say('溪水太急，你什么也没捞到。','');
+ }
+ chr('采猎寻材');
+}
+async function ltSpar(){
+ var ind=S.identityType==='independent';
+ if(ind)await say('落脚点外，一个过路散修把袖口一挽：“一个人练没意思，搭把手？”','');
+ else await say('演武场边，一个同辈蛊师朝你抬了抬下巴：“试试？”','');
+ var c=await optW('切磋试招',[['正面接招',45],['只守不攻，试他路数',35],['推辞',20]]);
+ if(c===0){
+  if(await rollW(55,'切磋·接招盘')){await mortalGrowthReward(mainSchool()?mainSchool().name:'','切磋');await say('你收住最后一手，对方退了半步，抱拳认输。','good');}
+  else await say('你被扫下台，拍了拍身上的土。对方伸手把你拉起来——只是切磋，没人受伤。','');
+ }else if(c===1){
+  if(await rollW(55,'切磋·眼力盘')){await say('你只守不攻，几招后看出他起手前肩头会先沉半寸。这一趟没白挨。','good');}
+  else await say('你守了十几招，没看出什么路数，最后自己先退了。','');
+ }else{
+  await say('你摆了摆手，对方也没勉强，转身去找别人。','');
+ }
+ chr('切磋试招');
+}
+async function ltPromise(){
+ if(hasMark('旧诺·已了')){await ltGather();return;}
+ await say('渡口边，一个老蛊师托你把一只封好的木匣顺路送到下游，说里面是“旧物”，不宜颠簸。','sys');
+ await say('走到半路，匣子里传出蛊虫爬动的细响。','');
+ var c=await optW('旧诺',[['按约送到，不多问',45],['撬开匣子，取走蛊虫，空匣送到',30],['把匣子原样退回去，不接这单',25]]);
+ if(c===0){S.morIdx=Math.min(7,S.morIdx+1);await say('你把匣子交到下游接货人手里，没多问一句。老蛊师后来托人带了句谢。道德+1。','good');}
+ else if(c===1){if(typeof gainGuCai==='function')gainGuCai(1);S.morIdx=Math.max(0,S.morIdx-1);await say('你撬开匣子，取走里面那只凡蛊，再把空匣送到。接货人没看出异样，你收钱时手心却有点发潮。蛊材+1，道德-1。','bad');}
+ else await say('你把匣子推回老蛊师手里：“这单我不接了。”他看了你一眼，没再劝。','');
+ if(!hasMark('旧诺·已了'))S.marks.push('旧诺·已了');
+ chr('旧诺');
+}
+async function ltOldGrace(){
+ if(hasMark('旧恩·已了')){await ltGather();return;}
+ await say('当年你顺手帮过的一个散修，如今在一方势力里做了管事。他派人捎话：只要你肯来，给你一个安稳位子，不用再一个人风里雨里。','sys');
+ var c=await optW('道心·旧恩',[['去，接下位子',40],['不去，继续走自己的路',35],['只收他捎来的礼，不去',25]]);
+ if(c===0){S.dhIdx=Math.max(0,S.dhIdx-1);await say('你去了。位子安稳，月月有例，可每次听人调遣时，你都会想起自己当年一个人走的路。道心-1。','bad');}
+ else if(c===1){dhStep();await say('你回了话，说自己的路还没走完。来人没多劝，只留下一句“想通了再来”。道心+1。','good');}
+ else{if(typeof gainGuCai==='function')gainGuCai(1);await say('你收下了他捎来的礼，却没答应过去。礼不重，意思到了。蛊材+1。','good');}
+ if(!hasMark('旧恩·已了'))S.marks.push('旧恩·已了');
+ chr('道心·旧恩');
 }
 async function ltCaravan(){
  await say('蛤蟆商队在山脚扎营。驼兽鼻息喷起白雾，货箱上还沾着南疆红泥。麻脸老管事蹲在帐前，用指甲刮一枚原石的石皮，头也不抬。','sys');
