@@ -1211,6 +1211,7 @@ var CHANGELOG=[ {v:'v3.00',items:[
    ['fix','蛊材淬境改为属性面板「蛊材」栏的手动「淬境」按钮（满3份且未达次数/修为上限才显示）；凡人期不再自动弹盘。'],
    ['bal','灵泉等事件收紧奖励：不再默认抬流派境界/塞道心，按事件本身给标记或轻量收益。'],
    ['bal','炼天第二世时代凡人支线（含粮道风波、族长旧令等）：默认三分支不再给流派境界/道心/道缘；改为蛊材或道德/纯经历。'],
+   ['fix','炼天第二世升仙后经历盘：不再因白名单过严丢弃仙道淬炼/异人交易等个人事件；仅将延后表移入触发盘。'],
    ['bal','炼天第二世 MORTAL_SCENES 好结果不再高概率抬等级与道心。'],
    ['doc','版本升至 v3.00；对齐参考清单，并先收紧炼天第二世随意发奖。']
   ]}, {v:'v2.99',items:[
@@ -2480,6 +2481,8 @@ var TAL_ORD=['E','D','C','B','A','S','SS','SSS','EX'];
 var DH_EVENT_CAP=5;
 function dhStep(){ if(typeof S==='undefined'||!S||typeof S.dhIdx!=='number')return 0;
  if(S.dhIdx>=DH_EVENT_CAP){ if(!S.flags.dhCapNote){S.flags.dhCapNote=1;if(typeof log==='function')log('道心已至【'+TAL_ORD[S.dhIdx]+'】——寻常历练不再推动道心，只有深修与关键剧情可以。','sys');} return 0;}
+ /* v3.00：炼天第二世升仙后，寻常道心+1 约 40% 入账（深修 dhDeep 不受影响） */
+ if(typeof isLT2MortalId==='function'&&isLT2MortalId()&&Number(S.lv)>=6&&!R(0.40))return 0;
  S.dhIdx=Math.min(8,S.dhIdx+1); return 1; }
 function dhDeep(){ if(typeof S==='undefined'||!S||typeof S.dhIdx!=='number')return 0; S.dhIdx=Math.min(8,S.dhIdx+1); return 1; }
 
@@ -2981,13 +2984,90 @@ var LT2_TRIGGER_RULES=[
  {n:'天庭招贤榜',when:function(){return hasZhiXing()&&!hasMark('天庭招贤榜');}},
  {n:'北原兽灾',when:function(){return Math.floor(S.lv)>=5&&!hasMark('北原兽灾');}}
 ];
+/* v3.00：炼天第二世升仙后原著时间线（粗粒度阶段，用于门控与权重，不写死唯一路线）
+   1 升仙初     ：狐仙福地窗口（对齐方源六转后定仙游抢遗窍）
+   2 立足中洲/北原余波：琅琊相识、真阳楼余烬
+   3 中期扩张   ：琅琊护阵、不败福地、繁星洞天、东方长凡
+   4 影宗线升温 ：紫山遗谋、超级蛊阵
+   5 义天山     ：至尊仙胎争夺（需前序立足，不宜一升仙就抽到）
+   6 义天后     ：黑凡洞天、龙宫梦境、五界山脉、龙鲸悔哭海
+   7 光阴红莲   ：光阴长河、石莲岛、逆流河
+   8 宿命大战
+   9 战后       ：龙鲸功德碑、兽灾洞天
+*/
+var LT2_IMMORTAL_STAGE={
+ '狐仙福地·完整认主':1,
+ '琅琊·毛民炼道':2,'真阳楼·残阵余烬':2,'琅琊福地·炼炉':2,
+ '琅琊派·炼炉护阵':3,'不败福地·成功道痕争夺':3,'繁星洞天·梦境残层':3,'东方长凡夺舍':3,'八十八角真阳楼·核心夺取':3,
+ '紫山真君·影宗遗谋':4,'超级蛊阵争夺战':4,'影无邪·分魂残响':4,'黑楼兰·霸仙之志':4,
+ '义天山大战':5,
+ '黑凡洞天·岁月遗藏':6,'龙宫仙蛊屋·梦境暗潮':6,'五界山脉混战':6,'龙鲸乐土·悔哭海':6,'龙鲸·悔蛊':6,'万年斗飞车·河战余波':6,
+ '光阴长河探索':7,'红莲石莲岛·真传争夺':7,'逆流河历练':7,
+ '宿命大战':8,
+ '龙鲸洞天·功德方尖碑':9,'兽灾洞天·百兽化身':9
+};
+function lt2ImmortalStageNow(){
+ if(!S)return 1;
+ if(S.flags&&S.flags.fateWarComplete)return 9;
+ if(hasMark('义天山大战')||hasMark('义天山大战·完成')||hasMark('至尊仙胎·玩家'))return 6;
+ if(hasMark('影宗之主')||hasMark('紫山真君·遗谋已探')||hasMark('超级蛊阵争夺战'))return 5;
+ if(hasMark('琅琊炼道·相识')||hasMark('狐仙真传')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed||hasMark('狐仙福地·完整认主'))return 3;
+ if(Math.floor(Number(S.lv)||0)>=7)return 3;
+ return 1; /* 刚升仙 */
+}
+function lt2ImmortalTimelineOk(name){
+ if(!isLT2()||!name)return true;
+ var st=LT2_IMMORTAL_STAGE[name];
+ if(st==null)return true; /* 通用坐关/拍卖等不卡阶段 */
+ var now=lt2ImmortalStageNow();
+ /* 狐仙：义天山之后或方源已占则不再作为完整窗口 */
+ if(name==='狐仙福地·完整认主'){
+  if(S.flags.huxianBlessedLandOwned||hasMark('狐仙真传'))return false;
+  if(S.flags.huxianFangYuanClaimed)return false;
+  if(hasMark('义天山大战')||hasMark('义天山大战·完成')||hasMark('至尊仙胎·玩家'))return false;
+  return true;
+ }
+ /* 义天山：至少过了升仙初阶段（建议先有立足/狐仙窗口结束或七转） */
+ if(name==='义天山大战'){
+  if(Math.floor(Number(S.lv)||0)<7)return false;
+  return now>=3||hasMark('琅琊炼道·相识')||hasMark('狐仙福地·完整认主')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed||hasMark('狐仙真传');
+ }
+ /* 黑凡：须义天山后 */
+ if(name==='黑凡洞天·岁月遗藏'){
+  return hasMark('义天山大战')||hasMark('义天山大战·完成');
+ }
+ /* 宿命大战：须义天山脉络或八转 */
+ if(name==='宿命大战'){
+  return hasMark('义天山大战')||hasMark('义天山大战·完成')||Math.floor(Number(S.lv)||0)>=8;
+ }
+ /* 战后洞天 */
+ if(name==='龙鲸洞天·功德方尖碑'||name==='兽灾洞天·百兽化身'){
+  return !!(S.flags&&S.flags.fateWarComplete);
+ }
+ /* 一般：不要超前超过当前阶段 +2（仍允许略提前，避免卡死） */
+ if(st>now+2)return false;
+ return true;
+}
+function lt2ImmortalTimelineWeight(name,w){
+ if(!isLT2()||!name)return w;
+ var st=LT2_IMMORTAL_STAGE[name];
+ if(st==null)return w;
+ var now=lt2ImmortalStageNow();
+ if(st===now||st===now+1)return Math.round(w*1.35);
+ if(st<now-1)return Math.max(3,Math.round(w*0.55)); /* 过期节点降权 */
+ if(st>now+1)return Math.max(2,Math.round(w*0.4));
+ return w;
+}
 function lt2CleanExperienceDeck(travelDeck,eraDeck,force){
  if(!force&&!isLT2())return {travel:travelDeck,era:eraDeck};
+ /* v3.00 修复：原先只保留白名单、其余直接丢弃 → 升仙后经历盘常被抽空。
+    现改为：延后表事件进触发盘；其余个人修行/探索/试炼全部留在经历盘。 */
  var travel=[],trigger=[],i,x,n;
  for(i=0;i<travelDeck.length;i++){
   x=travelDeck[i];n=String(x&&x.n||'');
-  if(LT2_EXPERIENCE_ALLOWED[n])travel.push(x);
-  else if(LT2_ERA_DEFER[n])trigger.push(x);
+  if(!n)continue;
+  if(LT2_ERA_DEFER[n])trigger.push(x);
+  else travel.push(x);
  }
  var seen=Object.create(null),era=[];
  for(i=0;i<eraDeck.length;i++){x=eraDeck[i];n=String(x&&x.n||'');if(!seen[n]){seen[n]=1;era.push(x);}}
@@ -4791,6 +4871,7 @@ function immortalEntryEligible(x){
  if(!x||x.used)return false;
  if(x.g&&!x.g())return false;
  if(!eventEraAllowed(x.n)||!nameAllowed(x.n))return false;
+ if(typeof lt2ImmortalTimelineOk==='function'&&!lt2ImmortalTimelineOk(x.n))return false;
  if(x.mech==='trial'){
   if(!keyTrialEraAllowed(x.n))return false;
   var km=keyTrialCompletionMark(x.n);
@@ -5565,8 +5646,8 @@ function auditExperienceBudget(){
   var sample=lt2CleanExperienceDeck(
    [{n:'问剑台'},{n:'北原兽灾'},{n:'无关事件'}],
    [{n:'义天山大战'}],true);
-  check('过滤样例只保留白名单事件',sample.travel.length===1&&sample.travel[0].n==='问剑台',String(sample.travel.length));
-  check('过滤样例把唯一事件移入触发盘',sample.era.length===1&&sample.trigger.length===1&&sample.trigger[0].n==='北原兽灾',String(sample.trigger.length));
+  check('过滤样例保留非延后经历',sample.travel.length===2&&sample.travel.some(function(x){return x.n==='问剑台';})&&sample.travel.some(function(x){return x.n==='无关事件';}),String(sample.travel.length));
+  check('过滤样例把延后事件移入触发盘',sample.era.length===1&&sample.trigger.length===1&&sample.trigger[0].n==='北原兽灾',String(sample.trigger.length));
   var ruleNames={},rules=LT2_TRIGGER_RULES||[];
   for(i=0;i<rules.length;i++)if(rules[i]&&rules[i].n)ruleNames[rules[i].n]=1;
   check('延后事件有触发盘规则',!!(ruleNames['北原兽灾']&&ruleNames['仙胎·吞窍蓄势']&&ruleNames['紫山真君·影宗遗谋']),String(rules.length));
@@ -8818,7 +8899,7 @@ function moveBase(m){
     凡道杀招基础值取「公式值」与「普攻底线（锚定÷2）」中的较大者——
     高转数下凡道公式低于普攻属计算口径缺陷（八转以上尤甚），本修复只抬升
     「低于普攻」的取值，公式值已达标的取值一概不变（对其他场景零影响）。 */
- if(m.t==='fan'){var wb=(m.school==='宙道'?(S.flags.wjIce||0):0);return Math.max(Math.round(20+S.deduc*10+anchor()/10),Math.round(anchor()/2))+wb;}
+ if(m.t==='fan'){var wb=(m.school==='宙道'?(S.flags.wjIce||0):0);var baseF=Math.max(Math.round(20+S.deduc*10+anchor()/10),Math.round(anchor()/2))+wb;var mulF=(typeof m.mul==='number'&&m.mul>0)?m.mul:1;return Math.max(1,Math.round(baseF*mulF));}
  if(m.t==='xian')return Math.round(60+S.deducX*20+anchor()/8)+(m.school==='宙道'?(S.flags.wjIce||0):0);
  if(m.t==='spec')return Math.round(100+S.deducX*20+anchor()/8)+(m.school==='宙道'?(S.flags.wjIce||0):0);
  if(m.t==='gu'){var gt=Math.max(6,Math.min(9,Number(m.guTier)||0));return Math.round((100+S.deducX*20+anchor()/8)*(1+(gt-6)*0.12));}
@@ -9012,51 +9093,51 @@ var COMBAT_BASIC_EXTRA={
  '阴阳道':["两仪掌", "阴阳刺", "太极印", "逆转击", "乾坤破"],
  '幻道':["幻影刺", "镜花掌", "真假印", "迷踪击", "破幻斩"]
 };
-var FAN_NAMED4={ /* v2.50：每个流派四套方向招式——方向只改这套招式的效果类型，不改流派本身 */
- '力道':{攻:['崩山拳','开碑手'],防:['铁骨靠','山岳桩'],控:['锁腕扣','断脉手'],增:['沉力蓄','势满架']},
- '血道':{攻:['凝血刺','血线牵'],防:['血膜护','补血诀'],控:['血滞手','封脉刺'],增:['蓄血回头','血涌动']},
- '炎道':{攻:['燃指诀','燎原步'],防:['火衣罩','热障'],控:['灼脉锁','断火印'],增:['引火蓄','焰势抬']},
- '剑道':{攻:['斩风式','点墨剑'],防:['剑架','回锋护'],控:['挑腕剑','封剑式'],增:['蓄剑势','剑气凝']},
- '风道':{攻:['风刃','风锥'],防:['风甲','风墙'],控:['风缚','乱风障'],增:['蓄风','借风势']},
- '毒道':{攻:['腐骨指','无形瘴'],防:['毒膜','解毒囊'],控:['痹筋丝','封息雾'],增:['积毒蓄','毒势催']},
- '金道':{攻:['碎金指','金芒截'],防:['金鳞甲','铁壁印'],控:['铐金锁','断刃扣'],增:['淬金蓄','劲满发']},
- '雷道':{攻:['惊雷指','炸雷拳'],防:['雷衣','拒雷障'],控:['雷缚','断讯击'],增:['聚雷蓄','雷势抬']},
- '刀道':{攻:['裂石刀','泼天刀'],防:['横刀架','护身刀'],控:['削腕刀','断筋斩'],增:['蓄刀势','刀气凝']},
- '骨道':{攻:['白骨钉','骨矛突'],防:['骨盾','骨质甲'],控:['锁关节','断脊扣'],增:['蓄骨力','壮骨诀']},
- '杀道':{攻:['杀机一闪','夺命线'],防:['杀心静','敛息藏'],控:['绝命缚','杀势锁'],增:['蓄杀意','杀机满']},
- '变化道':{攻:['易形刺','兽化拳'],防:['变形壳','换皮护'],控:['缠身变','错位步'],增:['蓄形变','拟态伏']},
- '土道':{攻:['镇岳印','埋骨掌'],防:['厚土壁','土甲'],控:['陷足泥','封土锁'],增:['蓄地脉','厚势聚']},
- '阵道':{攻:['困龙纹','连环印'],防:['护身阵','阵壁'],控:['锁气阵','困阵印'],增:['蓄阵力','叠纹聚']},
- '水道':{攻:['裂波指','镜水刺'],防:['水幕','寒潮护'],控:['滞流锁','漩缚'],增:['蓄水势','潮涌催']},
- '木道':{攻:['穿心藤','木刺林'],防:['树皮甲','藤障'],控:['缠根缚','封脉藤'],增:['蓄生机','催木势']},
- '冰雪道':{攻:['霜锋','雪葬'],防:['冰甲','雪障'],控:['冻足锁','寒缚'],增:['蓄寒气','冰势凝']},
- '星道':{攻:['星砂弹','落星点'],防:['星幕','轨光护'],控:['星锁','迷轨阵'],增:['蓄星力','星轨聚']},
- '暗道':{攻:['影刺','无声抹'],防:['影罩','匿形护'],控:['盲域','封目刺'],增:['蓄暗势','伏影聚']},
- '虚道':{攻:['虚晃一式','空门点'],防:['虚壁','无质护'],控:['错位锁','空锁'],增:['蓄虚力','虚空聚']},
- '云道':{攻:['翻云手','云锁击'],防:['云雾障','云甲'],控:['云缚','迷雾锁'],增:['蓄云势','雾聚势']},
- '禁道':{攻:['哑火印','禁步击'],防:['禁护印','封护罩'],控:['封口令','禁步'],增:['蓄禁力','叠禁印']},
- '炼道':{攻:['炉心指','爆丹手'],防:['淬体印','护炉罩'],控:['封炉锁','断火印'],增:['蓄炉火','引丹势']},
- '运道':{攻:['借运一击','气机拨'],防:['转运护','留余势'],控:['折运扣','滞气锁'],增:['蓄运气','运势催']},
- '人道':{攻:['人心刺','名分压'],防:['众口护','人望罩'],控:['夺名扣','断誉手'],增:['蓄人望','聚势诀']},
- '信道':{攻:['誓言钉','信标'],防:['信约护','守信障'],控:['禁言锁','破约印'],增:['蓄信力','立誓诀']},
- '气道':{攻:['气刃指','气爆掌'],防:['气墙','气罩'],控:['气缚','断息锁'],增:['蓄气海','气满诀']},
- '食道':{攻:['噬骨咬','食欲冲'],防:['饱食护','厚膏甲'],控:['饿魂锁','耗食印'],增:['蓄食力','饱食诀']},
- '律道':{攻:['律令击','罚则指'],防:['律身护','戒律罩'],控:['拘律锁','禁罚印'],增:['蓄律力','立规诀']},
- '光道':{攻:['光刃','曜阳击'],防:['光甲','折光障'],控:['眩光锁','夺目印'],增:['蓄光能','光满诀']},
- '丹道':{攻:['爆丹指','丹火冲'],防:['丹膜护','固本罩'],控:['封鼎锁','滞丹印'],增:['蓄丹火','炼丹诀']},
- '天道':{攻:['天罚指','雷罚印'],防:['天护罩','承天障'],控:['天锁','禁天印'],增:['蓄天势','天运聚']},
- '魅情道':{攻:['媚音刺','勾魂指'],防:['媚护罩','惑心障'],控:['迷心锁','惑神印'],增:['蓄魅势','媚满诀']},
- '智道':{攻:['谋击','策刺'],防:['布局护','先手障'],控:['算路锁','断策印'],增:['蓄谋势','筹算诀']},
- '宙道':{攻:['时刃','溯光击'],防:['缓时障','护时罩'],控:['滞时锁','夺时印'],增:['蓄时力','时势聚']},
- '魂道':{攻:['噬魂指','魂刃'],防:['魂罩','镇魂甲'],控:['缚魂锁','夺魂印'],增:['蓄魂力','聚魂诀']},
- '奴道':{攻:['驱役冲','御奴击'],防:['役护罩','奴盾'],控:['夺役锁','封契印'],增:['蓄役势','驭势诀']},
- '梦道':{攻:['寻梦刺','入梦击'],防:['梦障','梦甲'],控:['困梦锁','夺梦印'],增:['蓄梦境','积梦诀']},
- '宇道':{攻:['移空斩','裂空击'],防:['空壁','宇盾'],控:['困空锁','封界印'],增:['蓄宇力','纳空诀']},
- '音道':{攻:['破音击','噪刃'],防:['隔音障','音罩'],控:['乱音锁','夺声印'],增:['蓄音势','合声诀']},
- '偷道':{攻:['顺手刺','暗手击'],防:['牵影护','遁形障'],控:['偷机锁','夺械印'],增:['蓄潜势','伺机诀']},
- '画道':{攻:['墨刃','画刺'],防:['墨罩','画防'],控:['画地为牢','墨封印'],增:['蓄墨势','点墨诀']},
- '阴阳道':{攻:['阴阳冲','交替击'],防:['阴阳护','合障'],控:['阴阳锁','夺转印'],增:['蓄阴阳','转势诀']},
- '幻道':{攻:['幻刃','幻袭'],防:['幻障','幻甲'],控:['迷幻锁','乱神印'],增:['蓄幻势','积幻诀']},
+var FAN_NAMED4={ /* v2.50/v3.00：每流派四方向各四式具名，凡人推演与战斗展示用 */
+ '力道':{攻:['崩山拳','开碑手','千钧坠','力连环'],防:['力护身','力卸力','力固架','力守障'],控:['力锁脉','力封印','力缠丝','力压制'],增:['力蓄力','力聚势','力提气','力引满']},
+ '血道':{攻:['凝血刺','血线牵','赤雾散','血连环'],防:['血护身','血卸力','血固架','血守障'],控:['血锁脉','血封印','血缠丝','血压制'],增:['血蓄力','血聚势','血提气','血引满']},
+ '炎道':{攻:['燃指诀','燎原步','劫火点','炎连环'],防:['炎护身','炎卸力','炎固架','炎守障'],控:['炎锁脉','炎封印','炎缠丝','炎压制'],增:['炎蓄力','炎聚势','炎提气','炎引满']},
+ '剑道':{攻:['斩风式','点墨剑','横江截','剑连环'],防:['剑护身','剑卸力','剑固架','剑守障'],控:['剑锁脉','剑封印','剑缠丝','剑压制'],增:['剑蓄力','剑聚势','剑提气','剑引满']},
+ '风道':{攻:['裂空指','回风掌','无形飘','风连环'],防:['风护身','风卸力','风固架','风守障'],控:['风锁脉','风封印','风缠丝','风压制'],增:['风蓄力','风聚势','风提气','风引满']},
+ '毒道':{攻:['腐骨指','无形瘴','蚀心丝','毒连环'],防:['毒护身','毒卸力','毒固架','毒守障'],控:['毒锁脉','毒封印','毒缠丝','毒压制'],增:['毒蓄力','毒聚势','毒提气','毒引满']},
+ '金道':{攻:['碎金指','寒铁印','金芒截','金连环'],防:['金护身','金卸力','金固架','金守障'],控:['金锁脉','金封印','金缠丝','金压制'],增:['金蓄力','金聚势','金提气','金引满']},
+ '雷道':{攻:['惊雷指','电光缠','炸雷拳','雷连环'],防:['雷护身','雷卸力','雷固架','雷守障'],控:['雷锁脉','雷封印','雷缠丝','雷压制'],增:['雷蓄力','雷聚势','雷提气','雷引满']},
+ '刀道':{攻:['裂石刀','回风斩','泼天刀','刀连环'],防:['刀护身','刀卸力','刀固架','刀守障'],控:['刀锁脉','刀封印','刀缠丝','刀压制'],增:['刀蓄力','刀聚势','刀提气','刀引满']},
+ '骨道':{攻:['白骨钉','碎脊手','骨矛突','骨连环'],防:['骨护身','骨卸力','骨固架','骨守障'],控:['骨锁脉','骨封印','骨缠丝','骨压制'],增:['骨蓄力','骨聚势','骨提气','骨引满']},
+ '杀道':{攻:['杀机一闪','夺命线','绝情指','杀连环'],防:['杀护身','杀卸力','杀固架','杀守障'],控:['杀锁脉','杀封印','杀缠丝','杀压制'],增:['杀蓄力','杀聚势','杀提气','杀引满']},
+ '变化道':{攻:['易形刺','兽化拳','残面换','变连环'],防:['变护身','变卸力','变固架','变守障'],控:['变锁脉','变封印','变缠丝','变压制'],增:['变蓄力','变聚势','变提气','变引满']},
+ '土道':{攻:['镇岳印','埋骨掌','厚土壁','土连环'],防:['土护身','土卸力','土固架','土守障'],控:['土锁脉','土封印','土缠丝','土压制'],增:['土蓄力','土聚势','土提气','土引满']},
+ '阵道':{攻:['困龙纹','锁气阵','连环印','阵连环'],防:['阵护身','阵卸力','阵固架','阵守障'],控:['阵锁脉','阵封印','阵缠丝','阵压制'],增:['阵蓄力','阵聚势','阵提气','阵引满']},
+ '水道':{攻:['裂波指','寒潮涌','镜水刺','水连环'],防:['水护身','水卸力','水固架','水守障'],控:['水锁脉','水封印','水缠丝','水压制'],增:['水蓄力','水聚势','水提气','水引满']},
+ '木道':{攻:['穿心藤','木刺林','青囊手','木连环'],防:['木护身','木卸力','木固架','木守障'],控:['木锁脉','木封印','木缠丝','木压制'],增:['木蓄力','木聚势','木提气','木引满']},
+ '冰雪道':{攻:['霜锋','寒域锁','雪葬','冰连环'],防:['冰护身','冰卸力','冰固架','冰守障'],控:['冰锁脉','冰封印','冰缠丝','冰压制'],增:['冰蓄力','冰聚势','冰提气','冰引满']},
+ '星道':{攻:['星砂弹','轨光刺','落星点','星连环'],防:['星护身','星卸力','星固架','星守障'],控:['星锁脉','星封印','星缠丝','星压制'],增:['星蓄力','星聚势','星提气','星引满']},
+ '暗道':{攻:['影刺','盲域','无声抹','暗连环'],防:['暗护身','暗卸力','暗固架','暗守障'],控:['暗锁脉','暗封印','暗缠丝','暗压制'],增:['暗蓄力','暗聚势','暗提气','暗引满']},
+ '虚道':{攻:['虚晃一式','空门点','无质掌','虚连环'],防:['虚护身','虚卸力','虚固架','虚守障'],控:['虚锁脉','虚封印','虚缠丝','虚压制'],增:['虚蓄力','虚聚势','虚提气','虚引满']},
+ '云道':{攻:['云锁','雾隐刺','翻云手','云连环'],防:['云护身','云卸力','云固架','云守障'],控:['云锁脉','云封印','云缠丝','云压制'],增:['云蓄力','云聚势','云提气','云引满']},
+ '禁道':{攻:['封口令','禁步','哑火印','禁连环'],防:['禁护身','禁卸力','禁固架','禁守障'],控:['禁锁脉','禁封印','禁缠丝','禁压制'],增:['禁蓄力','禁聚势','禁提气','禁引满']},
+ '炼道':{攻:['炉心指','爆丹手','淬体印','炼连环'],防:['炼护身','炼卸力','炼固架','炼守障'],控:['炼锁脉','炼封印','炼缠丝','炼压制'],增:['炼蓄力','炼聚势','炼提气','炼引满']},
+ '运道':{攻:['借运一击','气机拨','顺水推','运连环'],防:['运护身','运卸力','运固架','运守障'],控:['运锁脉','运封印','运缠丝','运压制'],增:['运蓄力','运聚势','运提气','运引满']},
+ '人道':{攻:['人心刺','名分压','众口铄','人连环'],防:['人护身','人卸力','人固架','人守障'],控:['人锁脉','人封印','人缠丝','人压制'],增:['人蓄力','人聚势','人提气','人引满']},
+ '信道':{攻:['誓言钉','言出法随·残','信标','信连环'],防:['信护身','信卸力','信固架','信守障'],控:['信锁脉','信封印','信缠丝','信压制'],增:['信蓄力','信聚势','信提气','信引满']},
+ '气道':{攻:['罡气爆','聚气刺','散气掌','气连环'],防:['气护身','气卸力','气固架','气守障'],控:['气锁脉','气封印','气缠丝','气压制'],增:['气蓄力','气聚势','气提气','气引满']},
+ '食道':{攻:['吞力','化劲','反嚼','食连环'],防:['食护身','食卸力','食固架','食守障'],控:['食锁脉','食封印','食缠丝','食压制'],增:['食蓄力','食聚势','食提气','食引满']},
+ '律道':{攻:['律令一划','禁手','规则压','律连环'],防:['律护身','律卸力','律固架','律守障'],控:['律锁脉','律封印','律缠丝','律压制'],增:['律蓄力','律聚势','律提气','律引满']},
+ '光道':{攻:['炫目闪','光刃','日曜点','光连环'],防:['光护身','光卸力','光固架','光守障'],控:['光锁脉','光封印','光缠丝','光压制'],增:['光蓄力','光聚势','光提气','光引满']},
+ '丹道':{攻:['药毒反','丹火弹','凝元刺','丹连环'],防:['丹护身','丹卸力','丹固架','丹守障'],控:['丹锁脉','丹封印','丹缠丝','丹压制'],增:['丹蓄力','丹聚势','丹提气','丹引满']},
+ '天道':{攻:['天机一瞥','势压','劫数点','天连环'],防:['天护身','天卸力','天固架','天守障'],控:['天锁脉','天封印','天缠丝','天压制'],增:['天蓄力','天聚势','天提气','天引满']},
+ '魅情道':{攻:['魅心丝','情障','梦呓','魅连环'],防:['魅护身','魅卸力','魅固架','魅守障'],控:['魅锁脉','魅封印','魅缠丝','魅压制'],增:['魅蓄力','魅聚势','魅提气','魅引满']},
+ '智道':{攻:['破绽点','推演一击','算死草','智连环'],防:['智护身','智卸力','智固架','智守障'],控:['智锁脉','智封印','智缠丝','智压制'],增:['智蓄力','智聚势','智提气','智引满']},
+ '宙道':{攻:['时差刺','慢一息','光阴缝','宙连环'],防:['宙护身','宙卸力','宙固架','宙守障'],控:['宙锁脉','宙封印','宙缠丝','宙压制'],增:['宙蓄力','宙聚势','宙提气','宙引满']},
+ '魂道':{攻:['摄魂指','魂震','夺魄鸣','魂连环'],防:['魂护身','魂卸力','魂固架','魂守障'],控:['魂锁脉','魂封印','魂缠丝','魂压制'],增:['魂蓄力','魂聚势','魂提气','魂引满']},
+ '奴道':{攻:['奴印激','驱役','命牌碎','奴连环'],防:['奴护身','奴卸力','奴固架','奴守障'],控:['奴锁脉','奴封印','奴缠丝','奴压制'],增:['奴蓄力','奴聚势','奴提气','奴引满']},
+ '梦道':{攻:['入梦刺','魇压','醒时刀','梦连环'],防:['梦护身','梦卸力','梦固架','梦守障'],控:['梦锁脉','梦封印','梦缠丝','梦压制'],增:['梦蓄力','梦聚势','梦提气','梦引满']},
+ '宇道':{攻:['空间刺','挪移点','缝里刃','宇连环'],防:['宇护身','宇卸力','宇固架','宇守障'],控:['宇锁脉','宇封印','宇缠丝','宇压制'],增:['宇蓄力','宇聚势','宇提气','宇引满']},
+ '音道':{攻:['音道式','音道劲','音道印','音连环'],防:['音护身','音卸力','音固架','音守障'],控:['音锁脉','音封印','音缠丝','音压制'],增:['音蓄力','音聚势','音提气','音引满']},
+ '偷道':{攻:['鬼手摸','无声取','掉包刺','偷连环'],防:['偷护身','偷卸力','偷固架','偷守障'],控:['偷锁脉','偷封印','偷缠丝','偷压制'],增:['偷蓄力','偷聚势','偷提气','偷引满']},
+ '画道':{攻:['落笔封','墨杀','点睛','画连环'],防:['画护身','画卸力','画固架','画守障'],控:['画锁脉','画封印','画缠丝','画压制'],增:['画蓄力','画聚势','画提气','画引满']},
+ '阴阳道':{攻:['阴阳逆','两仪刺','中和破','阴连环'],防:['阴护身','阴卸力','阴固架','阴守障'],控:['阴锁脉','阴封印','阴缠丝','阴压制'],增:['阴蓄力','阴聚势','阴提气','阴引满']},
+ '幻道':{攻:['幻杀','真假手','镜花刺','幻连环'],防:['幻护身','幻卸力','幻固架','幻守障'],控:['幻锁脉','幻封印','幻缠丝','幻压制'],增:['幻蓄力','幻聚势','幻提气','幻引满']},
 };
 function fanPool(school,dir){
  var t=FAN_NAMED4[school];
@@ -9103,7 +9184,10 @@ function makeOriginalMove(name,school,t,dir){
  var prefix=t==='xian'?'仙道杀招·':(t==='fan'?'凡道杀招·':'');
  var base=originalMoveBaseName(name),full=prefix+base;
  if(hasMove(full)||hasOriginalMoveBase(base))return null;
- return {name:full,t:t||'fan',dir:dir||schoolDirOf(school)||'攻',school:school||'',origin:'original'};
+ /* v3.00：凡人期原创杀招按名字拉开倍率，避免盘面与结算「式式同数」 */
+ var h=0,i;for(i=0;i<base.length;i++)h=(h*31+base.charCodeAt(i))|0;
+ var mul=0.88+((Math.abs(h)%28)/100); /* 0.88~1.15 */
+ return {name:full,t:t||'fan',dir:dir||schoolDirOf(school)||'攻',school:school||'',origin:'original',mul:mul};
 }
 function learnFanNamed(name,school,dir){
  var type=isImmortal()?'xian':'fan',move=makeOriginalMove(name,school,type,dir);
@@ -10902,7 +10986,7 @@ if(S.eraIdx===10&&S.fyLife===2){
    {n:'天意垂青',w:8,g:function(){return (S.flags.tyTier||0)>0;}},
    {n:'逆流河历练',w:8,g:function(){return true;}},
    {n:'仙蛊拍卖会',w:8,g:function(){return true;}},
-   {n:'义天山大战',w:12,g:function(){return S.lv>=6&&!hasMark('义天山前夜')&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成')&&!S.flags.yiTianBattleFailed&&!hasMark('至尊仙胎·玩家');}},
+   {n:'义天山大战',w:12,g:function(){return S.lv>=7&&!hasMark('义天山前夜')&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成')&&!S.flags.yiTianBattleFailed&&!hasMark('至尊仙胎·玩家')&&(hasMark('琅琊炼道·相识')||hasMark('狐仙福地·完整认主')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed||hasMark('狐仙真传')||Math.floor(S.lv)>=8);}},
    {n:'五界山脉混战',w:9,g:function(){return S.tIdx>=3&&S.lv>=6;}},
    {n:'超级蛊阵争夺战',w:8,g:function(){return (hasSchool('梦道')||hasSchool('水道')||hasSchool('阵道')||hasSchool('暗道'))&&S.lv>=6&&!hasMark('超级蛊阵争夺战');}},
    {n:'龙鲸·悔蛊',w:8,g:function(){return hasMark('悔哭海·沈家线');}},
@@ -10925,7 +11009,7 @@ if(S.eraIdx===10&&S.fyLife===2){
     /* 三王/血海余烬改由凡人阶段结束后独立事件盘触发 */
     /* v2.50：王庭福地·完整争夺 已按原著移入凡人阶段原著事件盘（canonPool），不再在升仙后抽取。 */
     /* v2.74 B：升仙后仅窗口未关时可补抢 */
-    {n:'狐仙福地·完整认主',w:10,g:function(){return !hasMark('狐仙真传')&&!S.flags.huxianBlessedLandOwned&&!S.flags.huxianFangYuanClaimed&&!hasMark('狐仙福地·完整认主')&&(hasMark('狐仙地缘')||S.lv>=5);}},
+    {n:'狐仙福地·完整认主',w:16,g:function(){return !hasMark('狐仙真传')&&!S.flags.huxianBlessedLandOwned&&!S.flags.huxianFangYuanClaimed&&!hasMark('狐仙福地·完整认主')&&(hasMark('狐仙地缘')||S.lv>=5)&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成')&&!hasMark('至尊仙胎·玩家')&&Math.floor(S.lv)<=7;}},
     {n:'八十八角真阳楼·核心夺取',w:10,g:function(){return (hasMark('王庭福地·完整争夺')||hasMark('真阳楼·残阵余烬')||S.flags.wangtingSeen||hasMark('黑楼兰·霸仙之志'))&&S.lv>=7&&!hasMark('八十八角真阳楼·核心夺取');}},
     {n:'不败福地·成功道痕争夺',w:11,g:function(){return S.lv>=7&&!hasMark('不败福地·成功道痕争夺');}},
     {n:'琅琊派·炼炉护阵',w:11,g:function(){return S.lv>=7&&!hasMark('琅琊派·炼炉护阵');}},
@@ -11049,7 +11133,11 @@ if(S.eraIdx===10&&S.fyLife===2){
    if(!cand.length&&!useEra&&ec.length&&eraDrawn<eraTarget){useEra=true;cand=ec;}
    if(!cand.length)break;
    if(useEra&&!_eraHintShown){await say(eraTrialHint(),'gold');_eraHintShown=true;}
-   var dw=[];for(_i=0;_i<cand.length;_i++)dw.push([cand[_i].n,cand[_i].w]);
+   var dw=[];for(_i=0;_i<cand.length;_i++){
+    var _cw=cand[_i].w;
+    if(typeof lt2ImmortalTimelineWeight==='function')_cw=lt2ImmortalTimelineWeight(cand[_i].n,_cw);
+    dw.push([cand[_i].n,_cw]);
+   }
    var pick=await W((useEra?_imRg+'·游历盘 '+(eraDrawn+1)+'/'+eraTarget:_imRg+'·经历盘 '+(travelDrawn+1)+'/'+travN),
       useEra?'原著历史剧情 · 耗寿按原事件结算':'个人修行与机缘 · 耗寿按原事件结算',dw,{small:true});
    var entry=cand[pick];
@@ -11166,7 +11254,7 @@ function canonFresh(n){
  if(n==='商家竞技场')return !S.flags.shangArenaRunDone&&!hasMark('已见·商家竞技场');
  if(n==='三叉山大战')return !hasMark('三叉山大战')&&!hasMark('三叉山大战·完成');
  if(n==='青茅山覆灭·外人视角')return !S.flags.qingmaoOutsiderRunDone&&!hasMark('青茅山覆灭·外人');
- if(n==='狐仙福地·完整认主')return !hasMark('狐仙真传')&&!S.flags.huxianBlessedLandOwned&&!S.flags.huxianFangYuanClaimed&&!hasMark('狐仙福地·完整认主')&&S.lv>=5;
+ if(n==='狐仙福地·完整认主')return !hasMark('狐仙真传')&&!S.flags.huxianBlessedLandOwned&&!S.flags.huxianFangYuanClaimed&&!hasMark('狐仙福地·完整认主')&&S.lv>=5&&Math.floor(S.lv)<=7&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成')&&!hasMark('至尊仙胎·玩家');
  return true;
 }
 /* v2.50：凡人期境界奖励——可给半转或一转；升仙前五转封顶，不得突破六转（升仙后按原样累加）。
@@ -11186,6 +11274,11 @@ async function mortalLvGain(v,label){
    不凭空开新流派；没有可精进流派时才提升蛊师等级。 */
 async function mortalGrowthReward(preferred,source){
  gainGuCai(1); /* v2.98：凡人事件结出成长的同时积累 1 份蛊材（升仙后 gainGuCai 内部自动拦下） */
+ /* v3.00：炼天第二世默认成长大幅降权——办事/游历不再次次抬境界；约 22% 才真正感悟流派 */
+ if(S&&S.eraIdx===10&&S.fyLife===2&&!R(0.22)){
+  await say((source?source+'：':'')+'此行有所得（蛊材已计入），但尚未支撑流派境界精进。','sys');
+  return 'guCai';
+ }
  var target=null,i,schoolName=preferred||'';
  if(S&&S.schools&&S.schools.length){
   if(schoolName){for(i=0;i<S.schools.length;i++)if(S.schools[i].name===schoolName){target=S.schools[i];break;}}
@@ -11269,24 +11362,44 @@ function mortalEraRewardSchool(era){
  return ['气道','星道','律道','变化道','宙道','木道','偷道','运道','魂道','土道','智道'][era]||'';
 }
 function foeAnchor(off,span){var lvE=clamp(Math.floor(S.lv)+off+ri(0,span),1,6);return ANCH_T[lvE]||35;}
-/* v2.25：敌方通用招式完全独立于玩家原创招式库；以下均为敌方通用表现名，不代表原著具名杀招。 */
+/* v2.25：敌方通用招式完全独立于玩家原创招式库；以下均为敌方通用表现名，不代表原著具名杀招。
+   v3.00：每式补 mul（相对同阶底值的倍率），盘面权重与结算不再六式全等。 */
 var ENEMY_GENERIC_POOLS={
  martial:[
-  {name:'裂阵重拳',dir:'攻'},{name:'断岳劲',dir:'攻'},{name:'护脉铁衣',dir:'防'},
-  {name:'追风步',dir:'增'},{name:'锁脉擒拿',dir:'控'},{name:'崩山肘',dir:'攻'}
+  {name:'裂阵重拳',dir:'攻',mul:1.12},{name:'断岳劲',dir:'攻',mul:1.05},{name:'护脉铁衣',dir:'防',mul:0.92},
+  {name:'追风步',dir:'增',mul:0.88},{name:'锁脉擒拿',dir:'控',mul:0.95},{name:'崩山肘',dir:'攻',mul:1.08},
+  {name:'破军刺',dir:'攻',mul:1.15},{name:'盘根步',dir:'防',mul:0.90},{name:'压身劲',dir:'控',mul:0.98},
+  {name:'贯脊拳',dir:'攻',mul:1.10},{name:'卸力靠',dir:'防',mul:0.85},{name:'开山喝',dir:'增',mul:0.94}
  ],
  elemental:[
-  {name:'烈焰冲',dir:'攻'},{name:'寒潮缚',dir:'控'},{name:'罡风护体',dir:'防'},
-  {name:'雷火迸发',dir:'增'},{name:'地脉震击',dir:'攻'},{name:'蚀灵雾',dir:'控'}
+  {name:'烈焰冲',dir:'攻',mul:1.12},{name:'寒潮缚',dir:'控',mul:0.96},{name:'罡风护体',dir:'防',mul:0.90},
+  {name:'雷火迸发',dir:'增',mul:0.95},{name:'地脉震击',dir:'攻',mul:1.08},{name:'蚀灵雾',dir:'控',mul:0.92},
+  {name:'冰棱刺',dir:'攻',mul:1.05},{name:'流沙困',dir:'控',mul:0.94},{name:'炎盾',dir:'防',mul:0.88},
+  {name:'雷引线',dir:'增',mul:0.97},{name:'木刺阵',dir:'攻',mul:1.02},{name:'毒雾障',dir:'防',mul:0.86}
  ],
  control:[
-  {name:'缚魂锁',dir:'控'},{name:'封窍印',dir:'控'},{name:'迷心雾',dir:'控'},
-  {name:'镇魂壁',dir:'防'},{name:'摄念诀',dir:'增'},{name:'破妄刺',dir:'攻'}
+  {name:'缚魂锁',dir:'控',mul:1.00},{name:'封窍印',dir:'控',mul:0.98},{name:'迷心雾',dir:'控',mul:0.94},
+  {name:'镇魂壁',dir:'防',mul:0.90},{name:'摄念诀',dir:'增',mul:0.92},{name:'破妄刺',dir:'攻',mul:1.06},
+  {name:'定身符',dir:'控',mul:0.96},{name:'乱意针',dir:'控',mul:1.02},{name:'镜花障',dir:'防',mul:0.88},
+  {name:'追影索',dir:'攻',mul:1.04},{name:'夺神一瞥',dir:'增',mul:0.93},{name:'封喉指',dir:'攻',mul:1.10}
  ],
  support:[
-  {name:'聚元诀',dir:'增'},{name:'回气印',dir:'增'},{name:'护身罡',dir:'防'},
-  {name:'破敌掌',dir:'攻'},{name:'借势步',dir:'增'},{name:'定身符',dir:'控'}
+  {name:'聚元诀',dir:'增',mul:0.95},{name:'回气印',dir:'增',mul:0.90},{name:'护身罡',dir:'防',mul:0.92},
+  {name:'破敌掌',dir:'攻',mul:1.08},{name:'借势步',dir:'增',mul:0.88},{name:'定身符',dir:'控',mul:0.96},
+  {name:'炼材劲',dir:'攻',mul:1.05},{name:'吞纳息',dir:'增',mul:0.94},{name:'炉火罩',dir:'防',mul:0.89},
+  {name:'食气斩',dir:'攻',mul:1.12},{name:'运势偏',dir:'控',mul:0.97},{name:'奴役鞭',dir:'控',mul:1.00}
  ]
+};
+/* v3.00：少量流派专属敌方词条（仍非原著具名），有则优先混入通用池 */
+var ENEMY_SCHOOL_FLAVOR={
+ '食道':[{name:'化食劲',dir:'攻',mul:1.12},{name:'耗食印',dir:'控',mul:0.98},{name:'吞元掌',dir:'攻',mul:1.15},{name:'饿魂锁',dir:'控',mul:1.02}],
+ '血道':[{name:'血雾刺',dir:'攻',mul:1.12},{name:'凝血盾',dir:'防',mul:0.90},{name:'血影步',dir:'增',mul:0.94},{name:'锁血丝',dir:'控',mul:1.00}],
+ '力道':[{name:'崩岳拳',dir:'攻',mul:1.14},{name:'铁壁架',dir:'防',mul:0.92},{name:'巨力推',dir:'攻',mul:1.10},{name:'压关节',dir:'控',mul:0.96}],
+ '剑道':[{name:'截脉剑',dir:'攻',mul:1.13},{name:'剑幕',dir:'防',mul:0.91},{name:'点穴刺',dir:'控',mul:1.00},{name:'剑意扬',dir:'增',mul:0.95}],
+ '智道':[{name:'推演锁',dir:'控',mul:1.02},{name:'算破',dir:'攻',mul:1.08},{name:'心障',dir:'控',mul:0.96},{name:'预案盾',dir:'防',mul:0.90}],
+ '魂道':[{name:'魂刺',dir:'攻',mul:1.12},{name:'魂障',dir:'防',mul:0.90},{name:'摄魂',dir:'控',mul:1.00},{name:'聚魂',dir:'增',mul:0.94}],
+ '炼道':[{name:'炉火冲',dir:'攻',mul:1.08},{name:'锻体罩',dir:'防',mul:0.92},{name:'淬锋',dir:'增',mul:0.96},{name:'熔筋',dir:'控',mul:0.98}],
+ '奴道':[{name:'役兽扑',dir:'攻',mul:1.10},{name:'群奴墙',dir:'防',mul:0.91},{name:'号令鞭',dir:'控',mul:1.00},{name:'血契',dir:'增',mul:0.93}]
 };
 var ENEMY_SCHOOL_ARCHETYPE={
  '力道':'martial','剑道':'martial','刀道':'martial','骨道':'martial','杀道':'martial','变化道':'martial','偷道':'martial','宙道':'martial','宇道':'martial','光道':'martial',
@@ -11298,10 +11411,26 @@ var ENEMY_MOVE_DIRS={};
 Object.keys(ENEMY_GENERIC_POOLS).forEach(function(k){ENEMY_GENERIC_POOLS[k].forEach(function(m){ENEMY_MOVE_DIRS[m.name]=m.dir;});});
 var ENEMY_MOVES=ENEMY_GENERIC_POOLS.martial.map(function(m){return m.name;});
 var MORTAL_ENEMY_MOVES=ENEMY_GENERIC_POOLS.martial.map(function(m){return m.name;});
-function genericEnemyMoves(school,immortal){
+function genericEnemyMoveSpecs(school,immortal){
+ /* v3.00：返回带 dir/mul 的规格；每场从大池洗牌抽 6~8 式，避免总是同一六式、同一数值 */
  var kind=ENEMY_SCHOOL_ARCHETYPE[school]||'martial';
- var pool=ENEMY_GENERIC_POOLS[kind]||ENEMY_GENERIC_POOLS.martial;
- return pool.map(function(m){return immortal?'仙·'+m.name:m.name;});
+ var base=(ENEMY_GENERIC_POOLS[kind]||ENEMY_GENERIC_POOLS.martial).slice();
+ var flav=(typeof ENEMY_SCHOOL_FLAVOR!=='undefined'&&ENEMY_SCHOOL_FLAVOR[school])?ENEMY_SCHOOL_FLAVOR[school]:[];
+ var pool=base.concat(flav);
+ var i,j,tmp;
+ for(i=pool.length-1;i>0;i--){j=Math.floor((typeof RNG==='function'?RNG():Math.random())*(i+1));tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;}
+ var n=Math.min(pool.length,6+Math.floor((typeof RNG==='function'?RNG():Math.random())*3)); /* 6~8 */
+ var out=[],seen=Object.create(null),m,nm;
+ for(i=0;i<pool.length&&out.length<n;i++){
+  m=pool[i];nm=(immortal?'仙·':'')+m.name;
+  if(seen[nm])continue;seen[nm]=1;
+  out.push({name:nm,dir:m.dir||'攻',mul:typeof m.mul==='number'?m.mul:1,weight:Math.max(1,Math.round((typeof m.mul==='number'?m.mul:1)*100))});
+ }
+ if(!out.length)out.push({name:immortal?'仙·破势击':'破势击',dir:'攻',mul:1,weight:100});
+ return out;
+}
+function genericEnemyMoves(school,immortal){
+ return genericEnemyMoveSpecs(school,immortal).map(function(m){return m.name;});
 }
 /* v2.10：专属敌招支持 {name,weight,val} 或 [name,val,weight]。
    旧版 [name,val] 继续令 val 同时充当抽取权重与单式战力，确保存量配置概率不变。 */
@@ -11597,6 +11726,38 @@ async function maybeRandEvent(phase){
  }
 }
 
+/* v3.00：炼天第二世身份线奖励降权（办事≠顿悟） */
+function isLT2MortalId(){return !!(S&&Number(S.eraIdx)===10&&Number(S.fyLife)===2);}
+async function idWormUp(chance){
+ /* chance: 1=必给（第二世约35%），0~1=原概率在第二世再×0.5 */
+ if(chance==null)chance=1;
+ if(isLT2MortalId()){
+  var p=chance>=1?0.35:chance*0.5;
+  if(!R(p)){gainGuCai(1);return false;}
+ }else if(chance<1&&!R(chance))return false;
+ await wormUp(1);return true;
+}
+function idDhStep(chance){
+ if(chance==null)chance=1;
+ if(isLT2MortalId()){
+  var p=chance>=1?0.25:chance*0.45;
+  if(!R(p))return false;
+ }else if(chance<1&&!R(chance))return false;
+ return !!dhStep();
+}
+function idLvUp(chance){
+ if(chance==null)chance=1;
+ if(Number(S.lv)>=5)return false;
+ if(isLT2MortalId()){
+  var p=chance>=1?0.22:chance*0.45;
+  if(!R(p))return false;
+ }else if(chance<1&&!R(chance))return false;
+ S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');return true;
+}
+function idRealmOne(name,src){
+ if(isLT2MortalId()&&!R(0.22)){gainGuCai(1);return null;}
+ return gainRealm(name||((typeof mainSchool==='function'&&mainSchool())?mainSchool().name:''),1);
+}
 var ID_EVENTS={
  '少族长':[
   {n:'族长传承',f:async function(){
@@ -11605,7 +11766,7 @@ var ID_EVENTS={
    if(r===0){setLvM(5);await say('等级跃升至5转！','good');}
    else if(r===1){S.wormIdx=Math.min(S.wormIdx,1);await say('本命蛊到手——完善度S+。','good');}
    else if(r===2){var t2=pick(S.schools);var _r2=gainRealm(t2.name,1);await say(realmGainMsg(_r2),'good');}
-   else{await wormUp(1);await say('传承中溢出一只特殊蛊虫！','gold');}
+   else{await idWormUp(1);await say('传承中溢出一只特殊蛊虫！','gold');}
    var reb=S.dhIdx>=7?20:40;
    if(R(reb/100)){
     await say('反噬失控！族老提议牺牲族人施行血祭辅助——','bad');
@@ -11620,8 +11781,8 @@ var ID_EVENTS={
    var b=await optW('巡视遭遇',[['假账私吞',60],['刺客伪装',40]]);
    if(b===0){
     var c=await optW('假账处置',[['上报族长',50],['要挟分成',25],['装作不知',25]]);
-    if(c===0){dhStep();S.morIdx=Math.min(7,S.morIdx+1);await say('族长赏识——道心+1、道德+1。','good');}
-    else{S.morIdx=Math.max(0,S.morIdx-1);await wormUp(1);await say('道德-1，但私囊渐丰（完善度+1，至多S）。','bad');}
+    if(c===0){idDhStep();S.morIdx=Math.min(7,S.morIdx+1);await say('族长赏识——道心+1、道德+1。','good');}
+    else{S.morIdx=Math.max(0,S.morIdx-1);await idWormUp(1);await say('道德-1，但私囊渐丰（完善度+1，至多S）。','bad');}
    }else{
     await say('刺客现形——三名敌人连续来犯！','bad');
     var killed=0;
@@ -11639,8 +11800,8 @@ var ID_EVENTS={
       else{extendLife(10);await say('十年寿蛊——寿元上限+10。','gold');}
      }
     }else{
-     if(R(0.4)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-     else await wormUp(1);
+     if(!idLvUp(0.40))
+     await idWormUp(1);
     }
    }
    chr('巡视疆域');
@@ -11651,11 +11812,12 @@ var ID_EVENTS={
    if(d===0)await battleRound(55,'外交·刺杀',async function(){await say('反杀刺客——联盟诚意更足！','good');});
    else if(d===1){S.morIdx=clamp(S.morIdx+(R(0.5)?1:-1),0,7);await say('流言风波平息，你的名声起了微妙变化。');}
    if(R(0.05)){setLvM(S.lv+1);log('等级+1 → '+lvName(),'good');}
-   await wormUp(1);
-   S.tIdx=Math.min(8,S.tIdx+2);await say('外交历练——才情+2。','good');
-   if(dhStep())await say('道心+1（直面诱惑的抉择）。','good');
+   await idWormUp(1);
+   if(isLT2MortalId()){if(R(0.4)){S.tIdx=Math.min(8,S.tIdx+1);await say('外交历练——才情+1。','good');}}
+   else{S.tIdx=Math.min(8,S.tIdx+2);await say('外交历练——才情+2。','good');}
+   if(idDhStep())await say('道心+1（直面诱惑的抉择）。','good');
    if(R(0.5))S.morIdx=clamp(S.morIdx+1,0,7);else S.morIdx=clamp(S.morIdx-1,0,7);
-   if(R(0.02)){await say('对方以家族秘库珍蛊相赠，以示结盟诚意！','gold');await wormUp(1);}
+   if(R(0.02)){await say('对方以家族秘库珍蛊相赠，以示结盟诚意！','gold');await idWormUp(1);}
    S.flags.ally=true;await say('结盟达成——解锁【盟友召唤】（凡人阶段可请求对方支援）。','gold');
    chr('主持家族外交·盟友召唤');
   }}
@@ -11671,7 +11833,7 @@ var ID_EVENTS={
    if(S.dhIdx>=4&&R(0.3)){
     await say('族老倾囊相授——压箱底的本命杀招传给你了！','gold');
     var _eventMove=pickFanNamed(mainSchool().name);if(_eventMove)learnFanNamed(_eventMove,mainSchool().name,mainSchool().dir);
-    await wormUp(1);dhStep();
+    await idWormUp(1);idDhStep();
    }
    chr('通过族老试炼');
   }},
@@ -11687,13 +11849,12 @@ var ID_EVENTS={
     var ok=await battleRound(80,'商队·截杀队',async function(){await say('击退截杀队先锋！','good');});
     if(ok&&R(0.5)){
      await say('追亡逐北——全歼截杀队，触发【反杀缴获】！','gold');
-     if(R(0.5)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-     else if(R(0.5))await wormUp(2);
-     if(R(0.3)){await say('截杀队长身上搜出密信——家族另赏特殊蛊虫一只！','gold');await wormUp(1);}
+     if(!idLvUp(0.50)){if(R(0.5))await idWormUp(1);}
+     if(R(0.3)){await say('截杀队长身上搜出密信——家族另赏特殊蛊虫一只！','gold');await idWormUp(1);}
     }
    }
-   if(R(0.45)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-   await wormUp(1);
+   idLvUp(0.45);
+   await idWormUp(1);
    if(R(0.5))S.morIdx=clamp(S.morIdx+1,0,7);else S.morIdx=clamp(S.morIdx-1,0,7);
    chr('护送商队');
   }},
@@ -11705,13 +11866,13 @@ var ID_EVENTS={
    if(h===3&&S.tIdx>=3){
     await say('异象源头竟是一处小型上古蛊阵遗迹——触发【地脉秘藏】！','gold');
     var t=await optW('地脉秘藏转盘',[['完善度+1',40],['随机流派境界+1',30],['特殊蛊虫',20],['道心+1',10]]);
-    if(t===0)await wormUp(1);
+    if(t===0)await idWormUp(1);
     else if(t===1){var q=pick(S.schools);var _r3=gainRealm(q.name,1);await say(realmGainMsg(_r3),'good');}
-    else if(t===2){await say('特殊蛊虫入手！','gold');await wormUp(1);}
-    else{if(dhStep())await say('道心+1。','good');}
+    else if(t===2){await say('特殊蛊虫入手！','gold');await idWormUp(1);}
+    else{if(idDhStep())await say('道心+1。','good');}
    }else await say('隐患清除，辖区重归安宁。');
-   if(R(0.45)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-   await wormUp(1);
+   idLvUp(0.45);
+   await idWormUp(1);
    if(R(0.5))S.morIdx=clamp(S.morIdx+1,0,7);else S.morIdx=clamp(S.morIdx-1,0,7);
    chr('清剿辖区隐患');
   }}
@@ -11726,15 +11887,23 @@ var ID_EVENTS={
      if(await battleRound(35,'采集·劫匪',async function(){await say('劫匪授首！','good');})){
       await say('搜出一张藏宝图——触发【劫匪的藏宝图】！','gold');
       var t=await optW('藏宝图转盘',[['完善度+1',50],['道德-1（黑吃黑）',30],['特殊蛊虫',20]]);
-      if(t===0)await wormUp(1);
+      if(t===0)await idWormUp(1);
       else if(t===1)S.morIdx=Math.max(0,S.morIdx-1);
-      else{await say('特殊蛊虫入手！','gold');await wormUp(1);}
+      else{await say('特殊蛊虫入手！','gold');await idWormUp(1);}
      }
     }else await say('惹不起躲得起，绕道而行。');
    }else await say('你咬牙穿过了毒瘴。');
-   if(R(0.30)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-   await wormUp(1);
-   if(dhStep())await say('道心+1（孤独险地中的磨砺）。','good');
+   /* v3.00：炼天第二世身份线采集降权 */
+   if(S.eraIdx===10&&S.fyLife===2){
+    gainGuCai(1);
+    if(R(0.25))await idWormUp(1);
+    if(R(0.18)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
+    await say('险地采得蛊材；心性未因一次差事骤然大进。','sys');
+   }else{
+    idLvUp(0.30);
+    await idWormUp(1);
+    if(idDhStep())await say('道心+1（孤独险地中的磨砺）。','good');
+   }
    chr('险地采蛊材');
   }},
   {n:'探索失控据点',f:async function(){
@@ -11749,14 +11918,14 @@ var ID_EVENTS={
     if(await battleRound(80,'据点·魔道蛊师',async function(){await say('魔道蛊师授首！','good');})){
      await say('其储物袋中有一枚来历不明的蛊虫——触发【魔道的遗产】！','gold');
      var t=await optW('遗产转盘',[['特殊蛊虫',35],['道德-1（私吞魔物）',25],['完善度+1',25],['道心-1（魔物蚀心）',15]]);
-     if(t===0){await say('特殊蛊虫入手！','gold');await wormUp(1);}
+     if(t===0){await say('特殊蛊虫入手！','gold');await idWormUp(1);}
      else if(t===1)S.morIdx=Math.max(0,S.morIdx-1);
-     else if(t===2)await wormUp(1);
+     else if(t===2)await idWormUp(1);
      else S.dhIdx=Math.max(0,S.dhIdx-1);
     }
    }
-   if(R(0.45)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-   await wormUp(1);
+   idLvUp(0.45);
+   await idWormUp(1);
    if(R(0.3)){S.tIdx=Math.min(8,S.tIdx+1);await say('才情+1（侦查与推理的磨砺）。','good');}
    if(R(0.5))S.morIdx=clamp(S.morIdx+1,0,7);else S.morIdx=clamp(S.morIdx-1,0,7);
    chr('探查失控据点');
@@ -11769,11 +11938,17 @@ var ID_EVENTS={
     if(await rollW(rounds[r][1],rounds[r][0]+'晋级盘')){win++;await say(rounds[r][0]+'——晋级！','good');}
     else{await say(rounds[r][0]+'——落败出局。','bad');break;}
    }
-   if(R(0.45)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-   if(R(0.5))S.morIdx=clamp(S.morIdx+1,0,7);else S.morIdx=clamp(S.morIdx-1,0,7);
+   if(S.eraIdx===10&&S.fyLife===2){
+    if(win>=2&&R(0.35)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
+    if(R(0.4))S.morIdx=clamp(S.morIdx+1,0,7);
+   }else{
+    idLvUp(0.45);
+    if(R(0.5))S.morIdx=clamp(S.morIdx+1,0,7);else S.morIdx=clamp(S.morIdx-1,0,7);
+   }
    if(win===3){
     await say('黑马逆袭！族老当场收你为记名弟子！','gold');
-    S.lv=Math.max(S.lv,3);S.wormIdx=Math.min(S.wormIdx,3);dhStep();
+    if(S.eraIdx===10&&S.fyLife===2){S.lv=Math.max(S.lv,2);if(R(0.4))idDhStep();}
+    else{S.lv=Math.max(S.lv,3);S.wormIdx=Math.min(S.wormIdx,3);idDhStep();}
    }
    chr('家族大比'+(win===3?'夺魁':'止步'+win+'轮'));
   }}
@@ -11787,7 +11962,7 @@ var ID_EVENTS={
     await say('道心通明处，宗主残存的一缕神念醒来——触发【残念授业】！','gold');
     learnXian(mainSchool().name);
     S.deducX=clamp((S.deducX==null?S.deduc:S.deducX)+1,1,6);
-    dhStep();
+    idDhStep();
    }
    chr('受宗主衣钵灌顶');
   }},
@@ -11797,8 +11972,8 @@ var ID_EVENTS={
    if(b===1)await say('你以一手漂亮解法折服满堂长老。','good');
    if(b===2)await battleRound(80,'宗门·挑衅者',async function(){await say('当众击退挑衅者！','good');});
    if(R(0.25))S.lv=Math.max(S.lv,5);
-   await wormUp(1);
-   if(dhStep())await say('道心+1。','good');
+   await idWormUp(1);
+   if(idDhStep())await say('道心+1。','good');
    if(b===2&&R(0.5)){S.lv=Math.max(S.lv,5);S.morIdx=Math.min(7,S.morIdx+1);await say('一战立威——等级+1、道德+1，门中再无异言。','gold');}
    chr('代师传道');
   }},
@@ -11810,8 +11985,8 @@ var ID_EVENTS={
     for(var g=0;g<3;g++){if(await rollW(50,'擂台·第'+(g+1)+'位天骄盘')){win3++;await say('第'+(g+1)+'位天骄落败！','good');}else break;}
     if(win3===3){
      await say('三战三胜，名动五域！','gold');
-     S.tIdx=Math.min(8,S.tIdx+1);dhStep();
-     if(R(0.15)){await say('盛会彩头——特殊蛊虫一只！','gold');await wormUp(1);}
+     S.tIdx=Math.min(8,S.tIdx+1);idDhStep();
+     if(R(0.15)){await say('盛会彩头——特殊蛊虫一只！','gold');await idWormUp(1);}
      extendLife(10);await say('宗门奖励寿蛊——寿元上限+10。','gold');
     }
    }else if(b===1){
@@ -11819,10 +11994,10 @@ var ID_EVENTS={
     if(c===1)S.morIdx=Math.min(7,S.morIdx+1);else if(c===0)S.morIdx=Math.max(0,S.morIdx-1);
     await say('密函风波，就此揭过。');
    }else{
-    await wormUp(1);await say('残页参悟——蛊虫完善度+1。','good');
+    await idWormUp(1);await say('残页参悟——蛊虫完善度+1。','good');
    }
    if(R(0.35))S.lv=5;
-   await wormUp(1);
+   await idWormUp(1);
    if(R(0.34))S.morIdx=clamp(S.morIdx+1,0,7);else S.morIdx=clamp(S.morIdx-1,0,7);
    chr('出席五域盛会');
   }}
@@ -11839,7 +12014,7 @@ var ID_EVENTS={
     await say('多位长老竞相争抢你——触发【价高者得】！','gold');
     var c=await optW('长老加码',[['额外凡道杀招',50],['完善度再+1',30],['道德-1（择优不择德）',20]]);
     if(c===0)var _eventMove=pickFanNamed(mainSchool().name);if(_eventMove)learnFanNamed(_eventMove,mainSchool().name,mainSchool().dir);
-    else if(c===1)await wormUp(1);
+    else if(c===1)await idWormUp(1);
     else S.morIdx=Math.max(0,S.morIdx-1);
    }
    chr('得长老传承');
@@ -11851,13 +12026,13 @@ var ID_EVENTS={
    else if(t===3){
     await say('禁地边缘灵机涌动——触发【禁地奇遇】！','gold');
     var c=await optW('禁地转盘',[['特殊蛊虫',40],['普通仙道杀招',30],['道心+1',20],['重伤',10]]);
-    if(c===0){await say('特殊蛊虫入手！','gold');await wormUp(1);}
+    if(c===0){await say('特殊蛊虫入手！','gold');await idWormUp(1);}
     else if(c===1)learnXian(mainSchool().name);
-    else if(c===2)dhStep();
+    else if(c===2)idDhStep();
     else{S.pctMods-=0.10;spendLife(3);await say('重伤脱出——寿元-3、战权-10%。','bad');}
    }else await say('任务达成，全身而退。');
-   if(R(0.45)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-   await wormUp(1);
+   idLvUp(0.45);
+   await idWormUp(1);
    if(R(0.5))S.morIdx=clamp(S.morIdx+1,0,7);else S.morIdx=clamp(S.morIdx-1,0,7);
    chr('执行机密任务');
   }},
@@ -11866,17 +12041,17 @@ var ID_EVENTS={
    var a=await rollW(50,'炼蛊比试盘');await say(a?'炼蛊比试——胜！':'炼蛊比试——惜败。',a?'good':'bad');
    var b=await rollW(40,'擂台赛盘');await say(b?'擂台赛——胜！敌对宗门核心弟子缴械。':'擂台赛——败下阵来。',b?'good':'bad');
    var c=await rollW(70,'兽潮防御盘');await say(c?'兽潮防御演习——完美防守！':'演习有惊无险。',c?'good':'');
-   if(a&&R(0.5))await wormUp(1);
-   if(b)await wormUp(1);
-   if(R(0.5)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
+   if(a&&R(0.5))await idWormUp(1);
+   if(b)await idWormUp(1);
+   idLvUp(0.50);
    if(R(0.2)){S.tIdx=Math.min(8,S.tIdx+1);await say('才情+1！','good');}
    if(a&&b&&c){
     await say('三项全胜——【区域第一人】！联盟向你抛出橄榄枝。','gold');
     var t=await optW('联盟馈赠',[['特殊蛊虫（联盟秘藏）',30],['道德-1（骄狂渐生）',30],['道心+1',20],['完善度+1',20]]);
-    if(t===0){await say('特殊蛊虫入手！','gold');await wormUp(1);}
+    if(t===0){await say('特殊蛊虫入手！','gold');await idWormUp(1);}
     else if(t===1)S.morIdx=Math.max(0,S.morIdx-1);
-    else if(t===2)dhStep();
-    else await wormUp(1);
+    else if(t===2)idDhStep();
+    else await idWormUp(1);
    }
    chr('区域比试'+(a&&b&&c?'全胜':'参战'));
   }}
@@ -11892,7 +12067,7 @@ var ID_EVENTS={
    if(clean){S.morIdx=Math.min(7,S.morIdx+1);}else S.morIdx=clamp(S.morIdx-1,0,7);
    if(clean){
     await say('全程无污点——触发【长老另眼】：私人蛊房使用权归你！','gold');
-    await wormUp(1);dhStep();
+    await idWormUp(1);idDhStep();
    }
    chr('内门试炼通过');
   }},
@@ -11901,17 +12076,17 @@ var ID_EVENTS={
    await say('初入师门：熟悉门规，认领本命蛊。');
    var conflict=R(0.4);
    if(conflict)S.morIdx=clamp(S.morIdx+(R(0.5)?1:-1),0,7);
-   if(await optW('师兄考验：他要把脏活推给你',[['接下',50],['婉拒',50]])===0){if(R(0.35))await wormUp(1);await say('脏活干得漂亮，师兄欠你个人情。','good');}
+   if(await optW('师兄考验：他要把脏活推给你',[['接下',50],['婉拒',50]])===0){if(R(0.35))await idWormUp(1);await say('脏活干得漂亮，师兄欠你个人情。','good');}
    else await say('婉拒后师兄脸色不太好看。');
-   if(R(0.25)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-   await wormUp(1);
+   idLvUp(0.25);
+   await idWormUp(1);
    if(R(0.45)){S.lv=Math.min(5,S.lv+1);log('师尊考核通过——等级+1 → '+lvName(),'good');}
    S.wormIdx=Math.min(S.wormIdx,2);
    await say('师尊考核通过——完善度提升至A。','good');
    if(!conflict&&R(0.3)){
     await say('四阶段无一失误、考核名列前三——触发【师尊青眼】！','gold');
     var _eventMove=pickFanNamed(mainSchool().name);if(_eventMove)learnFanNamed(_eventMove,mainSchool().name,mainSchool().dir);
-    dhStep();
+    idDhStep();
    }
    chr('师门系列任务历练');
   }}
@@ -11919,12 +12094,12 @@ var ID_EVENTS={
  '外门弟子':[
   {n:'外门日常任务',f:async function(){
    await say('看灵田、喂蛊兽、清蛊巢、搬蛊材、扫蛊房——外门岁月，琐碎而漫长。');
-   if(R(0.45)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
+   idLvUp(0.45);
    if(R(0.15)){
     await say('清扫蛊房时，灵田地底传来阵阵蛊鸣——触发【墙角异响】！','gold');
     var t=await optW('墙角异响',[['挖出野生蛊虫',20],['灵田余泽滋养本命蛊',40],['私吞收获（道德-1）',10],['无事发生',30]]);
-    if(t===0)await wormUp(1);
-    else if(t===1)await wormUp(1);
+    if(t===0)await idWormUp(1);
+    else if(t===1)await idWormUp(1);
     else if(t===2)S.morIdx=Math.max(0,S.morIdx-1);
     else await say('刨了半天，什么都没有。');
    }
@@ -11939,10 +12114,10 @@ var ID_EVENTS={
     if(await battleRound(35,'巡逻·探子',async function(){await say('探子被擒！','good');})){
      await say('审出他宗布防情报——触发【边关首功】！','gold');
      if(R(0.3)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
-     await wormUp(1);dhStep();
+     await idWormUp(1);idDhStep();
     }
    }
-   if(R(0.40)){S.lv=Math.min(5,S.lv+1);log('等级+1 → '+lvName(),'good');}
+   idLvUp(0.40);
    if(R(0.5))S.morIdx=clamp(S.morIdx+1,0,7);else S.morIdx=clamp(S.morIdx-1,0,7);
    chr('边境巡逻');
   }}
@@ -13445,7 +13620,7 @@ async function doTravail(n,force){
    if(_mr&&_mr.realm>=7){await say('蒙面人看了看你的道，摇头：「你的主修已至尽头，这一句点不破什么。」他没要你的寿元。','');}
    else if(S.life>5){
     spendLife(5);
-    S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');
+    if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}
     var _m=mainRealmUp(1);
     await say('你让出五年寿元，换他一句点破迷津——等级微晋，'+realmGainMsg(_m)+'（寿元-5）。','gold');
    }else await say('蒙面人看了看你的气色，摇头：「你的寿元，不够换。」','bad');
@@ -13883,7 +14058,7 @@ function combatMoveDir(m){
  return (d==='攻'||d==='防'||d==='控'||d==='增')?d:'攻';
 }
 function combatMoveDirName(m){var d=combatMoveDir(m);return d==='攻'?'攻击':(d==='防'?'防御':(d==='控'?'控制':'增益'));}
-function combatMoveLabel(m){return '【'+combatMoveDirName(m)+'】'+(m&&m.name?m.name:'无名招式');}
+function combatMoveLabel(m){var nm=(m&&m.name)?m.name:'无名招式';if(m&&(m.t==='fan'||(m.t==='xian'&&m.origin==='original')))nm=originalMoveBaseName(nm);return '【'+combatMoveDirName(m)+'】'+nm;}
 /* v2.19：特殊招式效果登记表。普通招式不自动继承；新增特殊效果只需登记招式与效果参数。 */
 var COMBAT_SPECIAL_FX={
  '无相手':{steal:0.35,desc:'截取敌方本回合总权重的35%，转入我方'},
@@ -14088,6 +14263,11 @@ function wheelWeight(m){
  /* 批量杀招 onceN 是终身限次；耗尽后应在抽取前禁用，不能占掉一次出手机会。 */
  var fx=batchFx(m.name);
  if(fx&&fx.once>0&&(Number(S.flags['oc_'+m.name])||0)>=fx.once)return 0;
+ /* v3.00：凡人期杀招盘权重跟招式倍率走，不再全是 1 */
+ if(m.t==='fan'||(m.t==='xian'&&m.origin==='original')){
+  var mw=(typeof m.mul==='number'&&m.mul>0)?m.mul:1;
+  return Math.max(1,Math.round(mw*100));
+ }
  return 1;
 }
 /* ---- v1.1.5 血神子：被动加成 ---- */
@@ -14285,14 +14465,16 @@ async function duel(eT,label,opts){
    if(opts.playerElbow!=null)enemySpecs=enemySpecs.map(function(m){return {name:'肘击',val:m.val,dir:'攻'};});
    emi=await bw(enemyWheelName+(j2+1)+'式'+enemyWheelTail,label,enemySpecs.map(function(m,j){return [combatMoveLabel(m),m.weight];}),{small:true});
    efx={name:enemySpecs[emi].name,val:enemySpecs[emi].val,dir:enemySpecs[emi].dir};
-  }else if(S.lv<6){ /* v2.10：凡人期按敌方流派显示具名招式；未标流派时回退旧通用池 */
-   var mortalPool=genericEnemyMoves(opts.enemySchool,false);
-   emi=await bw('通用杀招盘二·第'+(j2+1)+'式',label,mortalPool.map(function(m,j){return [combatMoveLabel({name:m,dir:genericEnemyMoveDir(m,j,opts.enemySchool)}),1];}),{small:true});
-   efx={name:mortalPool[emi],val:Math.round((opts.perMove||enemyMoveVal(eT))*nf),dir:genericEnemyMoveDir(mortalPool[emi],emi,opts.enemySchool)};
+  }else if(S.lv<6){ /* v3.00：凡人期通用敌招按规格抽，权重与数值随 mul 变化 */
+   var mortalSpecs=genericEnemyMoveSpecs(opts.enemySchool,false);
+   var _baseMv=opts.perMove||enemyMoveVal(eT);
+   emi=await bw('敌方杀招盘·第'+(j2+1)+'式',label,mortalSpecs.map(function(m){return [combatMoveLabel({name:m.name,dir:m.dir}),m.weight];}),{small:true});
+   efx={name:mortalSpecs[emi].name,val:Math.round(_baseMv*(mortalSpecs[emi].mul||1)*nf),dir:mortalSpecs[emi].dir||'攻'};
   }else{
-   var immortalPool=genericEnemyMoves(opts.enemySchool,true);
-   emi=await bw('敌方杀招轮·第'+(j2+1)+'式',label,immortalPool.map(function(m,j){return [combatMoveLabel({name:m,dir:genericEnemyMoveDir(m,j,opts.enemySchool)}),1];}),{small:true});
-   efx={name:immortalPool[emi],val:Math.round((opts.perMove||enemyMoveVal(eT))*nf),dir:genericEnemyMoveDir(immortalPool[emi],emi,opts.enemySchool)};
+   var immortalSpecs=genericEnemyMoveSpecs(opts.enemySchool,true);
+   var _baseIm=opts.perMove||enemyMoveVal(eT);
+   emi=await bw('敌方杀招轮·第'+(j2+1)+'式',label,immortalSpecs.map(function(m){return [combatMoveLabel({name:m.name,dir:m.dir}),m.weight];}),{small:true});
+   efx={name:immortalSpecs[emi].name,val:Math.round(_baseIm*(immortalSpecs[emi].mul||1)*nf),dir:immortalSpecs[emi].dir||'攻'};
   }
   if(efx.name==='打爽了，再抽两次'){ /* v1.2.6：凤九歌专属——命中追加两次抽取（每场限一次·防链） */
    if(!opts._redrawDone){opts._redrawDone=true;nE+=2;j2--;await say('凤九歌打得兴起——『打爽了，再抽两次』！','gold');}
@@ -15341,7 +15523,9 @@ async function runRegionTravelEvent(name){
  }
  if(ok){
   /* v2.50：凡人期游历事件补修为推进——原表只有道心/才情/蛊虫/道缘/寿元，凡身全程几乎不涨修为。 */
-  if(e.lg)await mortalLvGain(e.lg,'游历·'+e.n);
+  /* v3.00：炼天第二世游历：lg/道心降权；growth 走 mortalGrowthReward 的第二世门控 */
+  var _lt2m=S&&S.eraIdx===10&&S.fyLife===2;
+  if(e.lg&&(!_lt2m||R(0.35)))await mortalLvGain(e.lg,'游历·'+e.n);
   if(e.it){
    ensureWorldAssetState();
    var _assetSource='凡人期游历·'+(S.region||''),_assetBasis='原创游历事件（按出生地域分层），不涉原著专有地名';
@@ -15349,9 +15533,9 @@ async function runRegionTravelEvent(name){
    S.flags.worldAssets[e.it[0]]=_assetRecord;
    S.flags.worldAssetOwners[e.it[0]]={id:e.it[0],owner:'玩家',source:_assetSource,basis:_assetBasis,age:S.age};
   }
-  if(e.g==='dh')dhStep();
-  else if(e.g==='t')S.tIdx=Math.min(8,S.tIdx+1);
-  else if(e.g==='num')await wormUp(1);
+  if(e.g==='dh'){if(!_lt2m||R(0.35))dhStep();else{S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('游历所得记作道缘+1（未动道心）。','sys');}}
+  else if(e.g==='t'){if(!_lt2m||R(0.4))S.tIdx=Math.min(8,S.tIdx+1);}
+  else if(e.g==='num'){if(!_lt2m||R(0.4))await wormUp(1);else gainGuCai(1);}
   else if(e.g==='dao')S.flags.daoYuan=(S.flags.daoYuan||0)+1;
   else if(e.g==='life')gainLife(2);
   else if(e.g==='growth')await mortalGrowthReward(e.gs||'','游历·'+e.n);
@@ -17743,7 +17927,7 @@ async function hunI1(){
  if(c===0){if(await rollW(70,'潜行盘'))await sayS('你把自己压成一粒尘埃——潮水从你身上流了过去。','good');else{S.dhIdx=Math.max(0,S.dhIdx-1);await sayS('潮里伸出一只手抓住了你的脚踝——你挣脱了，魂气却蚀了心神（道心-1）。','bad');}}
  else{
   var won=await backRound(180,'魂潮·潮头厉魄',async function(){await sayS('你劈开了潮头——后面的魂流绕着你走了。','gold');},{});
-  if(won){await wormUp(1);S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');var _rh=mainRealmUp(1);await sayS('碎魂凝成的魂珠落了一地（完善度+1）——魂潮过身，等级微晋，'+realmGainMsg(_rh),'good');}
+  if(won){await wormUp(1);if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}var _rh=mainRealmUp(1);await sayS('碎魂凝成的魂珠落了一地（完善度+1）——魂潮过身，等级微晋，'+realmGainMsg(_rh),'good');}
  }
  chr('魂潮夜行');
 }
@@ -17856,7 +18040,7 @@ async function ylL6(){
  if(c===0){
   if(!hasMark('元莲画意'))S.marks.push('元莲画意');
   S.flags.ylLotus=(S.flags.ylLotus||0)+2;var m=mainRealmUp(1);
-  S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');
+  if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}
   await say('故人点头，化作一笔融进你的道——得【元莲画意】，等级微晋，'+realmGainMsg(m)+'印记+2。','gold');
  }else if(c===1){S.tIdx=Math.min(8,S.tIdx+2);S.flags.ylLotus=(S.flags.ylLotus||0)+1;await say('你另铺一卷新纸——才情+2，元莲印记+1。','gold');}
  else{if(dhStep())await say('你封了卷。山里的风替你续了半笔——道心+1。','good');}
@@ -17906,7 +18090,7 @@ async function ltL4(){
 async function ltL5(){
  await say('净土深处的钟自己响了。钟声过处，有人放下刀，有人哭出声。','gold');
  var c=await optW('乐土钟鸣',[['听钟入定',40],['敲钟三下',35],['掩耳离开',25]]);
- if(c===0){S.flags.ltParadise=(S.flags.ltParadise||0)+1;dhStep();var _rd=mainRealmUp(1);S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');await say('钟声落进仙窍——等级微晋，'+realmGainMsg(_rd)+'道心+1，印记+1。','gold');}
+ if(c===0){S.flags.ltParadise=(S.flags.ltParadise||0)+1;dhStep();var _rd=mainRealmUp(1);if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}await say('钟声落进仙窍——等级微晋，'+realmGainMsg(_rd)+'道心+1，印记+1。','gold');}
  else if(c===1){setRealm('土道',Math.min(7,Math.max(1,rlm('土道')+1)));S.flags.ltParadise=(S.flags.ltParadise||0)+1;await say('你敲了三下，土里的根都应了——土道精进，印记+1。','gold');}
  else{S.tIdx=Math.min(8,S.tIdx+1);await say('你捂住耳朵走远。钟声却跟了你一路——才情+1。','good');}
  chr('乐土钟鸣');
@@ -17992,14 +18176,20 @@ async function doKeyTrial(n,force){
    await say('你已是狐仙福地之主。','sys');
    if(!hasMark('狐仙福地·完整认主'))S.marks.push('狐仙福地·完整认主');chr('狐仙福地·完整认主');return;
   }
-  await say('三叉山余波未平，中洲天梯山深处的狐仙福地门户却忽然松动。旧主白狐仙子已死，地灵仍在；仙鹤门的探子在云层外盘旋，另有魔道散修闻风而至。','gold');
-  await say('更危险的是时间：与你几乎同时，有人借定仙游的便利，也在赶往此处。完整认主只有一次窗口——抢到地灵认可并守住压境，福地才记在你名下；迟一步，便是他人的成仙资粮。','sys');
+  /* v3.00：正文对齐原著时间线——方源亦是升仙后借定仙游抢入；若义天山已过仍未认主，窗口应已极窄 */
+  if(hasMark('义天山大战')||hasMark('义天山大战·完成')||hasMark('至尊仙胎·玩家')){
+   await say('义天山的余波尚未散尽。中洲天梯山的狐仙遗窍本该在你升仙后的那一程窗口里定归属——如今再闯，门户虽在，先机已失大半。','sys');
+  }else{
+   await say('中洲天梯山深处，白狐仙子遗留的六转福地门户松动。旧主已死，地灵仍在；仙鹤门探子在云外盘旋，另有人借定仙游赶来。','gold');
+   await say('原著里方源也是升仙之后才抢这一处。完整认主只有一次窗口——抢到地灵认可并守住压境，福地才记在你名下；迟一步，便是他人的成仙资粮。','sys');
+  }
   /* 1 门户 */
   var hx1=await optW('狐仙福地·门户',[['正面撕开兽群与禁制',40],['借魂道顺荡魂山外缘潜入',32],['以奴道气息诱地脉开门',28]]);
   var hxOk=await backRound(Math.max(S.lv>=6?170:95,Math.round(anchor()*(hx1===0?1.14:(hx1===1?1.06:1.10)))),'狐仙福地·门户兽潮',async function(){
+   /* v3.00：完整认主不是「只留地缘」——此处已冲开门户，进入地灵三问；地缘标记仅作曾至此地的记录 */
    if(!hasMark('狐仙地缘'))S.marks.push('狐仙地缘');
    S.flags.daoYuan=(S.flags.daoYuan||0)+1;
-   await say('兽潮被你压住，门户裂开一道缝。获【狐仙地缘】，道缘+1。','gold');
+   await say('兽潮被你压住，门户裂开一道缝。你踏入天梯山遗窍内缘，地灵的淡金轮廓开始凝聚——道缘+1。','gold');
   },{enemySchool:'奴道'});
   if(!hxOk){S.flags.huxianClaimFailed=true;await say('你被掀出山外。窗口还在，但地灵已记下你的狼狈。','bad');S.marks.push('狐仙福地·完整认主');chr('狐仙福地·完整认主·败于门户');return;}
   /* 2 三问 */
@@ -22375,7 +22565,7 @@ async function ysL4(){
  if(ok){
   S.flags.ysQi=(S.flags.ysQi||0)+2;
   if(!hasMark('元始残火'))S.marks.push('元始残火');
-  S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');
+  if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}
   var _re=mainRealmUp(1);
   await say('你得【元始残火】——三气感悟+2，等级微晋，'+realmGainMsg(_re),'gold');
  }
@@ -22386,7 +22576,7 @@ async function ysL5(){
  if(await rollW(45+rlm('炼道')*5+S.tIdx*3,'炼道论榜盘')){
   setRealm('炼道',Math.min(7,Math.max(1,rlm('炼道')+1)));S.flags.ysQi=(S.flags.ysQi||0)+1;
   if(!hasMark('论榜留名'))S.marks.push('论榜留名');
-  S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');
+  if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}
   await say('你的方被抄走了三条街——炼道境界精进，等级微晋，三气感悟+1，【论榜留名】。','gold');
  }else await say('你的方被指出两处硬伤。脸有点热。','');
  chr('炼道论榜');
@@ -22507,7 +22697,7 @@ async function hlL6(){
   S.flags.hlTime=(S.flags.hlTime||0)+2;
   if(!hasMove('前有古人')&&R(0.3))learnSpec('前有古人','宙道');
   if(!hasMove('后有来者')&&R(0.3))learnSpec('后有来者','宙道');
-  S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');
+  if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}
   var _rg=mainRealmUp(1);
   await say('雨停了。有些错轻了一点。光阴印记+2，等级微晋，'+realmGainMsg(_rg),'gold');
  }else if(c===1){if(dhStep())await say('你拒绝改写。道心+1。','good');}
@@ -22600,7 +22790,7 @@ async function jyL2(){
  var c=await optW('血脉祭台',[['血运双献',40],['只献运',35],['掀台',25]]);
  if(c===0){
   S.pctMods-=0.05;S.flags.luck=(S.flags.luck||0)+1;S.flags.jyBlood=(S.flags.jyBlood||0)+1;
-  await wormUp(1);S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');var _rj=mainRealmUp(1);await say('台亮了。你弱了一点，也厚了一点——等级微晋，'+realmGainMsg(_rj),'gold');
+  await wormUp(1);if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}var _rj=mainRealmUp(1);await say('台亮了。你弱了一点，也厚了一点——等级微晋，'+realmGainMsg(_rj),'gold');
  }else if(c===1){
   if(await rollW(40+(S.flags.luck||0)*10,'只献运盘')){S.flags.luck=(S.flags.luck||0)+1;await say('台微亮。运道气息+1。','good');}
   else await say('台不亮。风把你的赌注吹走了。','bad');
@@ -22777,7 +22967,7 @@ async function kmL6(){
   await say('真传与回响相撞。你看见自己可以变成的无数种形状。','gold');
   S.flags.kmBeast=(S.flags.kmBeast||0)+2;
   if(!hasMove('自由残缺变'))learnSpec('自由残缺变','变化道');
-  S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');
+  if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}
   var _rk=mainRealmUp(1);
   await say('回响过后，你仍是人。也可以不是——等级微晋，'+realmGainMsg(_rk),'gold');
  }else{
@@ -22785,7 +22975,7 @@ async function kmL6(){
   if(ok){
    if(!hasMark('狂蛮真传')){await say('回响留下一枚印——可寻狂蛮真传之线索。','gold');S.flags.link=true;}
    S.flags.kmBeast=(S.flags.kmBeast||0)+1;
-   S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');
+   if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}
    var _rk2=mainRealmUp(1);await say('回响撞开一处旧关——等级微晋，'+realmGainMsg(_rk2),'gold');
   }else{S.pctMods-=0.05;await say('意志扫过，你跪了一息（权重-5%）。','bad');}
  }
