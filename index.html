@@ -879,7 +879,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
 
 <div data-page-node-id="06MTSHCl9lMlhPRJB4sDDG" aria-hidden="true" id="bg"></div>
 <div data-page-node-id="q1OWYMl8C4Ivh3yFb5luMb" id="app">
-  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.03</span></div>
+  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.14</span></div>
   <div data-page-node-id="zA4TCOj4tPyemP5tqiqLWv" id="hud"></div>
 <div data-page-node-id="VezGIic3BKOD9HGorTILJx" id="tyRow"><span data-page-node-id="LWCgYCasIDqlVTD1AKoA5A" class="hudLabel"><!--pnid:3osUvEDpzj1CT9pc6L7eT1-->天意</span><span data-page-node-id="nh5ce8RaGqzS8UaAzbu6HU" id="tyNow">—</span></div>
   <div data-page-node-id="NE7Yz09BPRBUh4meKBxH15" id="sayBox" class=""></div>
@@ -1169,7 +1169,7 @@ var $=function(id){
 function $invalidate(id){if(id)delete _domCache[id];else _domCache=Object.create(null);}
 var RNG=Math.random; /* v1.1.2：种子机制已删除，随机源恢复为原生随机 */
 /* 版本号与更新日志（玩家可见）：标题、分享游戏文件、分享战报统一读取此值。 */
-var APP_VER='v3.03'; /* v3.03：升仙后触发盘不占抽取次数，晚期触发补扫 */
+var APP_VER='v3.14'; /* v3.14：发现真传重做；方源招式时序校正 */
 /* v2.45 更新：从十个时代池移除25条重复/空泛遭遇；移除11条时代余烬纯旁白入口；同步清理 ERA_MORTAL_EVENTS、ERA_MORTAL_EXTRA 与 DEX_ERA_EVENTS。 */
 /* v2.47 修正：恢复误删的尊者时代事件；本分支只保留炼天时期凡人事件删减。 */
 /* v2.50 全量归位：炼天时期专属事件全部恢复可玩。
@@ -1201,7 +1201,41 @@ function isReworkEvent(n){
 }
 /* CHANGELOG 结构：{v:版本号, items:[[tag, text], ...]}
    tag：new 新增 / fix 修复 / bal 平衡；v1.92 起累计补齐重构阶段日志。 */
-var CHANGELOG=[ {v:'v3.03',items:[
+var CHANGELOG=[ {v:'v3.14',items:[
+   ['new','「发现真传」重做：普通档只发已有流派的随机杀招；知名/尊者先用「传承盘」抽属主，尊者再过考验（幽魂分魂夺舍在考验之后，失败即终局；盗天对天外之魔必过）；知名真传不再设取舍与考验，固定给对应流派+1、人物招牌杀招与一份小奖励。'],
+   ['fix','修正「发现真传」游历/历练双入口、血神子重复投放与习得文案兜底；方源招式按各时点获得时间校正。']
+  ]}, {v:'v3.13',items:[
+   ['new','影宗线落地：影宗交易→影宗新主→可选影宗正统；仇九用海誓蛊做契约陷阱，帮紫山打龙公、帮龙公打紫山、正统打黑楼兰，全部具名对手与原著招式。'],
+   ['fix','宿命大战与龙宫的龙公招式盘补入原著招式：乱龙拳、气盖山河、一气大手爆、撼世龙锤、气流剪、龙气、回旋龙牙、逆反虫龙、澄龙澈瞳、自转游龙气墙、紫金龙形气劲等。']
+  ]}, {v:'v3.12',items:[
+   ['fix','准定改为加权引导，命运盘失败率上调；战斗盘禁准定，春秋蝉仅战败后逆流一次，关键战禁逆流；春秋必成耗 3 蝉。']
+  ]}, {v:'v3.11',items:[
+   ['new','梦境探索按原著重做：选梦、顶替梦中角色，可借梦修别道境界、采梦道蛊材、取古梦杀招；加入入情迷障与魂魄风险，删去固定三层。']
+  ]}, {v:'v3.10',items:[
+   ['new','龙宫改为龙人专属认主并补入龙人经历盘：宫灵三问决定正统继承，另可取核心梦道仙蛊或把血裔情报卖给龙公；删去梦境令牌、吴帅旧谋、帝藏生封印。']
+  ]}, {v:'v3.09',items:[
+   ['new','仙元产出：按福地品阶每年产十/二十/三十/五十余颗，六转青提、七转红枣、八转白荔，每十年结算；本世面板显示。']
+  ]}, {v:'v3.08',items:[
+   ['new','本命蛊盘移到全部流派抽完之后：列出所修各道的低转蛊候选，每道总权重相同，道内各蛊再等分。'],
+   ['doc','版本升至 v3.08。']
+  ]}, {v:'v3.07',items:[
+   ['fix','本命蛊改为开局按玩家所修流派等概率抽取：一道必中该道，两道各 1/2，三道各 1/3，四道各 1/4；同流派池内再等概率抽一只。'],
+   ['fix','本命蛊池改用原著一/二转蛊名；原著无低转具名的流派改用三/四转或流派通称，不再自创。'],
+   ['fix','升仙后只在本命蛊名后加「仙蛊」，不再另起具体仙蛊名。'],
+   ['doc','版本升至 v3.07。']
+  ]}, {v:'v3.06',items:[
+   ['fix','本命蛊改为凡人期择派时认领，此后不再更换；升仙只做升仙蛊判定，不再在升仙时覆盖。'],
+   ['fix','本命蛊名目改用原著蛊名（力气蛊、血颅蛊、火蛊、剑气蛊、扇风蛊等）；原著无具名者用流派通称，不再自创。'],
+   ['doc','版本升至 v3.06。']
+  ]}, {v:'v3.05',items:[
+   ['new','升仙结算：三交感成功后判仙窍品阶（下/中/上/特等），按品阶发放仙材，并确定本命蛊；上等/特等可借余气将本命蛊炼为仙蛊，失败只酿小灾劫。'],
+   ['new','本命蛊覆盖全部 44 个流派，每派一套「凡蛊 → 仙蛊」名目（原著有据者沿用，其余为游戏原创命名）；本世总览显示本命蛊状态。'],
+   ['doc','升仙不加寿元，依据原著「蛊道修仙，整个过程都不增长寿元」。'],
+   ['doc','版本升至 v3.05。']
+  ]}, {v:'v3.04',items:[
+   ['del','升仙后清理：琅琊·毛民炼道、紫山真君·影宗遗谋、黑楼兰·霸仙之志、北原兽灾、兽灾洞天·百兽化身不再进入抽取/触发盘；旧时代残留三条一并列入清理名单。'],
+   ['doc','版本升至 v3.04。']
+  ]}, {v:'v3.03',items:[
    ['fix','升仙后触发盘改为每次抽取前都检查，不再占用经历次数与抽取槽位；循环结束后补扫一次，龙宫、兽灾等晚期触发不再抽不到。'],
    ['doc','版本升至 v3.03。']
   ]}, {v:'v3.02',items:[
@@ -2218,6 +2252,22 @@ function weightedPickIndex(ws){
  for(i=ws.length-1;i>=0;i--)if(ws[i]>0)return i;
  return 0;
 }
+function biasedPickIndex(ws,target,share){
+ var n=ws.length;if(!n)return 0;
+ target=Math.max(0,Math.min(n-1,Number(target)|0));
+ share=Number(share);if(!isFinite(share))share=0.65;share=Math.max(0,Math.min(0.9,share));
+ var total=0,i,w;
+ for(i=0;i<n;i++){w=Number(ws[i]);if(!isFinite(w)||w<0)w=0;total+=w;}
+ if(!(total>0))return target;
+ var tw=Number(ws[target]);if(!isFinite(tw)||tw<0)tw=0;
+ var rest=total-tw,bw=[];
+ for(i=0;i<n;i++){
+  if(i===target){bw.push(share);continue;}
+  w=Number(ws[i]);if(!isFinite(w)||w<0)w=0;
+  bw.push(rest>0?(1-share)*w/rest:((1-share)/Math.max(1,n-1)));
+ }
+ return weightedPickIndex(bw);
+}
 /* ══ 02 REROLL · 重抽系统 ══════════════════════════════════════════
    v1.2.9 重抽系统 —— 扇区好感度评分
    用途：仅判定「该扇区是否为好结果」，供重抽时抬高权重。
@@ -2366,7 +2416,7 @@ function syncRigBtn(){
  var b=$('rigBtn');if(!b)return;
  var has=chanTier()>0;
  b.disabled=!has;
- b.title=has?(S.flags.springAutumnSure?'春秋必成：命运盘指定成功率100%，仍消耗蝉力并损耗气运；与 AUTO 互斥':'以春秋蝉锁定落点（过程盘 1 次／命运盘 2 次；与 AUTO 互斥）'):'未得春秋蝉，定不得落点';
+ b.title=has?(S.flags.springAutumnSure?'春秋必成：命运盘必中，消耗 3 次蝉力；与 AUTO 互斥':'以春秋蝉引导落点（过程盘 1 次／命运盘 2 次，仍可能被天意挪开；战斗盘不可用）'):'未得春秋蝉，定不得落点';
 }
 /* 旧接口别名：保持既有调用点可用 */
 function rerollLeft(){return chanLeft();}
@@ -2521,6 +2571,19 @@ var SCHOOLS=[
  ['炼道','增',23],['运道','增',18],['人道','增',17],['信道','增',16],['气道','增',16],['食道','增',11],['律道','增',8],['光道','增',8],['丹道','增',3],['天道','增',2.2],['魅情道','增',2],
  ['智道','控',28],['宙道','控',21],['魂道','控',16],['奴道','控',15],['梦道','控',16],['宇道','控',10],['音道','控',9],['偷道','控',9],['画道','控',5],['阴阳道','控',2],['幻道','控',2]
 ];
+/* v3.07：本命蛊池——每流派一组原著低转蛊名（优先一/二转，无低转具名者用三/四转或流派通称）。
+   开局按玩家流派等概率选一道，再在该道池中等概率抽一只；升仙后只加「仙蛊」后缀，不再另起名。 */
+var BENMING_POOL={
+ '力道':['熊力蛊','蛮力天牛蛊','十斤之力蛊'],'血道':['血瑰蛊','血气蛊'],'炎道':['火衣蛊','火油蛊','火炉蛊'],'剑道':['剑影蛊','飞剑传书蛊','剑气蛊'],'风道':['旋风蛊','狂风蛊'],'毒道':['臭屁蛊','毒针蛊','爱生离'],'金道':['铜皮蛊','铁皮蛊','生铁蛊'],'雷道':['焦雷土豆蛊','电浆蛊','电矛蛊'],'刀道':['冰刀蛊'],'骨道':['骨枪蛊','骨竹蛊','螺旋骨枪蛊'],'杀道':['杀道蛊'],
+ '变化道':['兽皮蛊','背甲蛊','鳞甲蛊'],'土道':['泥蛊','石皮蛊','磐石蛊'],'阵道':['阵心蛊','痕石蛊'],'水道':['溪流蛊','水箭蛊','水罩蛊'],'木道':['青丝蛊','生息草','九叶生机草'],'冰雪道':['冰锥蛊','冰刀蛊'],'星道':['星镖蛊','星箭蛊','一星半点蛊'],'暗道':['匿息蛊','幽影随行蛊','隐鳞蛊'],'虚道':['虚道蛊'],'云道':['阴阳两云蛊','腾云蛊'],'禁道':['禁道蛊'],
+ '炼道':['火炉蛊','双窍火炉蛊'],'运道':['运道蛊'],'人道':['积德蛊'],'信道':['信号蛊','书虫','纸鹤蛊'],'气道':['一气金光虫'],'食道':['酒囊花蛊','饭袋草蛊','四味酒虫'],'律道':['律道蛊'],'光道':['月光蛊','小光蛊','月芒蛊'],'丹道':['清热蛊'],'天道':['天道蛊'],'魅情道':['魅情道蛊'],
+ '智道':['书虫','铭心蛊'],'宙道':['过得去'],'魂道':['小魂蛊','大魂虫'],'奴道':['驭犬蛊','驭熊蛊','狗胆蛊'],'梦道':['梦道蛊'],'宇道':['宇道蛊'],'音道':['心音蛊','和声蛊'],'偷道':['偷袭蛊'],'画道':['画道蛊'],'阴阳道':['一胎蛊','二胎蛊'],'幻道':['幻影月蛊']
+};
+function benmingXianName(bm){
+ if(!bm||!bm.xian)return '';
+ if(typeof bm.xian==='string')return bm.xian;
+ return String(bm.fan||'本命蛊').replace(/蛊$/,'')+'仙蛊';
+}
 var GROUP_N={'攻':'攻击','防':'防御','增':'增益','控':'控制'};
 var BIRTHS={
  /* v1.25：有专属剧情的出生地上调（青茅山/商家城/白骨山/义天山/三叉山/狐仙/琅琊等），薄剧情与纯背景板压低 */
@@ -2563,7 +2626,7 @@ var CNT_W=[
  [[1,50],[2,40],[3,10]],[[1,40],[2,40],[3,20]],[[1,30],[2,38],[3,32]],[[1,25],[2,35],[3,28],[4,12]],[[1,20],[2,32],[3,30],[4,18]],
  [[1,15],[2,28],[3,30],[4,20],[5,7]],[[2,20],[3,30],[4,28],[5,15],[6,7]],[[2,15],[3,25],[4,30],[5,20],[6,7],[7,3]],[[3,10],[4,20],[5,30],[6,25],[7,15]]];
 /* v2.11：龙公招式统一为 [名称,实际战力,抽取权重]；默认等权，数值效果只读取第二列。 */
-var DRAGON_MOVES=[['乱龙拳',250,1],['撼世龙锤',200,1],['龙爪击',190,1],['气呼山',180,1],['龙啸波',160,1],['随身闪',50,1],['九龙纹护身',0,1],['龙御上宾',0,1]];
+var DRAGON_MOVES=[['乱龙拳',250,1],['气盖山河',230,1],['一气大手爆',210,1],['撼世龙锤',200,1],['气流剪',195,1],['龙爪击',190,1],['龙气',185,1],['气呼山',180,1],['龙子龙孙',175,1],['回旋龙牙',170,1],['龙啸波',160,1],['逆反虫龙',150,1],['龙门',60,1],['随身闪',50,1],['澄龙澈瞳',0,1],['九龙纹护身',0,1],['自转游龙气墙',0,1],['紫金龙形气劲',0,1],['龙御上宾',0,1]];
 var KMW_RATE=50; /* v1.2.9 增补【狂蛮意志】：出手判定成功率（单点常量，便于调整） */
 /* ===== v1.1.7 凤九歌（音道）专属敌人数据 =====
    · 音道仙道杀招专属杀招盘：七转 6 招；八转额外掌握【命运歌】（七转杀招全部保留）。
@@ -2649,7 +2712,7 @@ function namedMoveWheel(def,base){
  return def.map(function(m){var se=specEntry(m.name);return {name:m.name,val:Math.max(1,base+(m.offset||0)),weight:m.weight,dir:m.dir||(se&&se.dir)||'攻'};});
 }
 var KILL_POOL=['阮丹','张飞照','顾六如','万紫红','青夜','从严','朱雀儿','旋空童子','赵山河','吴双','煞狴九十五','玉珠','君神光','苍玄子','紫薇仙子','古月方正','陈衣','白苍水','正元老人','秦鼎菱'];
-var SAGES=[['薄青','剑道'],['血海老祖','血道'],['白相','冰雪道'],['万寿娘子','炼道'],['秦百胜','魂道'],['黑凡','宙道']];
+var SAGES=[['薄青','剑道'],['血海老祖','血道'],['白相','冰雪道'],['万寿娘子','炼道'],['秦百胜','魂道'],['黑凡','宙道'],['太白云生','宙道'],['东方长凡','智道']];
 var SPEC_EXTRA=['自由残缺变','白日梦','五禁玄光气']; /* v1.0.20：五禁玄光气正式列入特殊仙道杀招表（可入杀招盘，每场限一次） */
 
 /* ── 03 DATA · SPEC_LIB 特殊仙道杀招表（v1.1.8 单表统一） ───────────
@@ -2760,7 +2823,7 @@ var SPEC_LIB = {
  {id:'long_yu_shang_bin',name:'龙御上宾',school:'气道',type:'spec',grade:'特殊仙道·气道',dir:'攻',effectKey:'cut',cutF:0.9,trigger:'气道传承 / 研习特殊杀招',effect:'龙公气道杀招：压制敌方权重 ×0.9',limit:'龙公杀招',holder:'玩家',source:'原著',status:'live',dex:true,batch:true},
  ],
  /* 敌方专属（龙公）——不与玩家库混装 */
- enemyEntries: ['乱龙拳','撼世龙锤','龙爪击','气呼山','龙啸波','随身闪','九龙纹护身','龙御上宾'],
+ enemyEntries: ['乱龙拳','气盖山河','一气大手爆','撼世龙锤','气流剪','龙爪击','龙气','气呼山','龙子龙孙','回旋龙牙','龙啸波','逆反虫龙','龙门','随身闪','澄龙澈瞳','九龙纹护身','自转游龙气墙','紫金龙形气劲','龙御上宾'],
  /* 非杀招 flag（阵法 / 保命 / 叙事）——不入本库 */
  nonMoveFlags: ['五界大限阵','无极转身','命败'],
  /* ===== v1.1.6【接线】批量杀招的落账接口（数据驱动，数值克制） =====
@@ -2871,6 +2934,29 @@ SPEC_LIB.entries.push(
   effect:'算尽敌手：敌方本回合权重 ×0.82', limit:'—',
   holder:'玩家', source:'原著·星宿「算无遗策」之评', status:'live'}
 );
+/* ===== v3.15 知名真传专属杀招 ===== */
+SPEC_LIB.entries.push(
+ {id:'baixiang_move', name:'白相', school:'冰雪道', type:'spec', grade:'六转·冰雪道杀招',
+  dir:'防', effectKey:'save', saveOnce:true, trigger:'白相真传',
+  effect:'化身冰甲巨人，抵消一次败局（每场一次）', limit:'每场一次',
+  holder:'玩家', source:'原著·白相真传', status:'live'},
+ {id:'dianlian', name:'电炼', school:'炼道', type:'spec', grade:'炼道仙道杀招',
+  dir:'增', effectKey:'amp', mulF:1.25, trigger:'万寿娘子真传',
+  effect:'电火炼身：本式 ×1.25', limit:'—',
+  holder:'玩家', source:'原著·万寿娘子电炼', status:'live'},
+ {id:'durujunian', name:'度日如年', school:'宙道', type:'spec', grade:'宙道仙道杀招',
+  dir:'控', effectKey:'cut', cutF:0.85, trigger:'黑凡真传',
+  effect:'洞天时流放缓：敌方本回合权重 ×0.85', limit:'—',
+  holder:'玩家', source:'原著·黑凡真传', status:'live'},
+ {id:'wanxingyinghuo', name:'万星萤火', school:'智道', type:'spec', grade:'智道仙道杀招',
+  dir:'攻', effectKey:'amp', mulF:1.3, trigger:'东方长凡真传',
+  effect:'万星萤火：本式 ×1.3', limit:'—',
+  holder:'玩家', source:'原著·东方长凡', status:'live'},
+ {id:'renrugu', name:'人如故', school:'宙道', type:'spec', grade:'宙道仙道杀招',
+  dir:'防', effectKey:'save', saveOnce:true, trigger:'太白云生真传',
+  effect:'宙道复原：抵消一次败局（每场一次）', limit:'每场一次',
+  holder:'玩家', source:'原著·太白云生', status:'live'}
+);
 /* v1.35：在全部 entries.push 完成后做全量 id 唯一性检查。 */
 (function(){
  try{
@@ -2939,9 +3025,10 @@ var LEGACY_GATE = [
  {name:'狐仙',       inPool:false, gate:function(){return hasMark('狐仙真传')||S.flags.huxianSeen;},   note:'狐仙真传：狐仙福地地灵认主/升仙重鉴专属（奴道向）'},
  {name:'无极',       inPool:false, gate:function(){return hasMark('无极真传')||S.flags.wujiSeen;},      note:'无极·无中生有：疯魔窟无极道场参悟专属'},
  {name:'陶铸',       inPool:false, gate:function(){return hasMark('陶铸真传')||S.flags.taozhuSeen;},    note:'陶铸真传：五界山脉混战专属'},
- {name:'盗天',       inPool:false, gate:function(){return hasMark('盗天真传');},                       note:'盗天真传：仙蛊拍卖会→落魄谷存活专属（归类：偷道一脉·盗天魔尊传承，落点偷道/宇道，招牌【鬼不觉】）'},
+ {name:'盗天',       inPool:false, gate:function(){return hasMark('盗天真传')||isTM();},          note:'盗天真传：仙蛊拍卖会→落魄谷存活专属；天外之魔也可在「发现真传·尊者档」撞见其残念（考验必过）'},
  {name:'红莲',       inPool:false, gate:function(){return hasMark('红莲真意')||hasMark('光阴长河');},   note:'红莲真传：光阴长河·石莲岛专属'},
- {name:'幽魂',       inPool:false, gate:function(){return hasMark('幽魂真传');},                       note:'幽魂真传：尊者残念传承专属'}
+ {name:'幽魂',       inPool:false, gate:function(){return true;},                                    note:'幽魂真传：发现真传·尊者档；残念会直接夺舍，须以魂道与道心抗衡'}
+ ,{name:'东方长凡',   inPool:false, gate:function(){return hasMark('东方长凡夺舍');},                 note:'东方长凡·智道真传：夺舍局了结后残传入池'}
  /* v1.2.9：薄青条目移除——原门控「须持有薄青真传」为自循环死门控（0 获取），现由 boqingTrue() 重制承接 */
 ];
 var isFirstLife=function(){return !!(S&&S.eraIdx===10&&S.fyLife===1);};
@@ -2989,6 +3076,14 @@ var LT2_ERA_DEFER={
  '观星台':1,'星象福地外围':1,'天庭招贤榜':1,
  '北原兽灾':1
 };
+/* v3.04：升仙后清理名单。只从抽取盘与触发盘移除，处理器和标记保留，
+   避免琅琊/影宗/战后等其他事件断链。 */
+var LT2_DELETED_EVENTS={
+ '琅琊·毛民炼道':1,
+ '紫山真君·影宗遗谋':1,'黑楼兰·霸仙之志':1,
+ '北原兽灾':1,'兽灾洞天·百兽化身':1,
+ '逆流河·渡口':1,'三尊并立·说书人':1,'影宗残部·暗市':1
+};
 /* v2.77：触发盘规则。只接管原「延后表」中的升仙后唯一事件；
    规则命中后由 runGame 优先执行，不再让这些事件回到随机池碰运气。 */
 var LT2_TRIGGER_RULES=[
@@ -2998,7 +3093,7 @@ var LT2_TRIGGER_RULES=[
  {n:'紫薇仙子·星算追踪',when:function(){return S.lv>=6&&!hasMark('紫薇推算·脱身');}},
  {n:'冰塞川·劫运坛',when:function(){return (S.region==='北原'||S.lv>=6)&&!hasMark('劫运坛·冰塞川');}},
  {n:'黑楼兰·霸仙之志',when:function(){return hasMark('影宗之主')&&!hasMark('黑楼兰·再会');}},
- {n:'龙宫仙蛊屋·梦境暗潮',when:function(){return S.lv>=8&&rlm('梦道')>=4&&!S.flags.fateWarComplete&&!S.flags.dragonPalaceClaimed&&!hasMark('龙宫仙蛊屋·梦境暗潮已探');}},
+ {n:'龙宫仙蛊屋·梦境暗潮',when:function(){return S.race==='龙人'&&S.lv>=8&&!S.flags.fateWarComplete&&!S.flags.dragonPalaceClaimed&&!hasMark('龙宫仙蛊屋·梦境暗潮已探');}},
  {n:'兽灾洞天·百兽化身',when:function(){return S.flags.fateWarComplete&&S.lv>=7&&!hasMark('兽灾洞天·百兽化身已历');}},
  {n:'观星台',when:function(){return hasZhiXing()&&!hasMark('观星台');}},
  {n:'星象福地外围',when:function(){return hasZhiXing()&&!hasMark('星象福地外围');}},
@@ -3113,6 +3208,9 @@ function ensureLT2State(){
  if(st.tribulationScars===undefined)st.tribulationScars=0;
  if(st.lastDizaiAge===undefined)st.lastDizaiAge=null;
  if(st.xiancai===undefined)st.xiancai=0;
+ if(st.xyQing===undefined)st.xyQing=0;
+ if(st.xyHong===undefined)st.xyHong=0;
+ if(st.xyBai===undefined)st.xyBai=0;
  if(st.lastProduceAge===undefined)st.lastProduceAge=null;
  if(st.jiangshanUsed===undefined)st.jiangshanUsed=false;
  /* v2.78 道痕：护体一次性、获取记录、一次性奖励表、深修次数。 */
@@ -4920,6 +5018,7 @@ function auditPathLineBranch(){
   for(k=0;k<dirs.length;k++){d=dirs[k];if(!t[d]||t[d].length<2)miss.push(n+'·'+d);else tot+=t[d].length;}
  }
  check('每个流派的四种方向各自成套具名招式',miss.length===0&&SCHOOLS.length>=40,'流派 '+SCHOOLS.length+' 个 · 方向招式名 '+tot+' 条'+(miss.length?('｜缺：'+miss.slice(0,4).join('/')):''));
+ check('每个流派都有本命蛊池',SCHOOLS.every(function(x){return !!(BENMING_POOL[x[0]]&&BENMING_POOL[x[0]].length);}),'本命蛊池 '+Object.keys(BENMING_POOL).length+' 条');
  var fx=String(moveFxKind),dd=String(duel);
  check('四种方向的效果类型互不相同',/dmg/.test(fx)&&/armor/.test(fx)&&/block/.test(fx)&&/ctrlTop/.test(fx)&&/ctrlAct/.test(fx)&&/amp/.test(fx)&&/charge/.test(fx)&&/idx===1\?'charge':'amp'/.test(fx)&&/moveFxKind\(mv\)/.test(dd));
  check('伤害系数按方向分明（攻击最高、护身与蓄势明显低）',FAN_DIR_MUL['攻']>FAN_DIR_MUL['控']&&FAN_DIR_MUL['控']>FAN_DIR_MUL['防']&&FAN_DIR_MUL['防']>FAN_DIR_MUL['增']&&/FAN_DIR_MUL\['攻'\]/.test(dd)&&/FAN_DIR_MUL\['增'\]/.test(dd)&&/v=0;myBuffMul\*=1\.5/.test(dd));
@@ -4934,6 +5033,7 @@ function buildImmortalDecks(travPool,keyPool){
  var era=[],travel=[],rework=[],seen=Object.create(null),i,j,x,n;
  function add(arr,x,mech,cost){
   n=String(x.n||'');if(!n)return;
+  if(LT2_DELETED_EVENTS[n])return; /* v3.04：升仙后清理名单，不进入任何可玩盘 */
   if(isLiantianRetired(n))return; /* v2.36.1：炼天专属事件不进入任何一副可玩盘 */
   if(isReworkEvent(n))return; /* v2.36.3：重制事件只进入重制盘，避免重复 */
   if(seen[n])return;
@@ -6025,6 +6125,7 @@ function auditImmortalHouses(){
    stP.lastProduceAge=0;stP.xiancai=0;S.age=10;
    var produced=maybeLT2HouseProduce();
    check('福地产元每十年结算',produced===true&&Number(stP.xiancai)===3,String(stP.xiancai));
+   check('福地仙元按品阶产出',Number(stP.xyBai)===120,String(stP.xyBai));
    check('福地产元不重复结算',maybeLT2HouseProduce()===false,String(stP.xiancai));
   }catch(e5){
    check('福地产元运行时样例',false,String(e5&&e5.message?e5.message:e5));
@@ -6189,9 +6290,9 @@ function auditDragonPalaceDream(){
   check('梦境支援接入战斗盘与基础值',String(moveWheelList).indexOf('usableLonggongDreamMoves')>=0&&String(moveBase).indexOf("m.t==='dream'")>=0,'');
   check('龙宫梦道被动接入终值',String(trueBuff).indexOf('dragonPalaceOwned')>=0&&String(trueBuff).indexOf('梦道')>=0,'');
   var srcTravail=String(doTravail)+'\n'+String(doCanonImmortalTravel),srcTrial=String(doKeyTrial);
-  check('龙宫改为三重夺取',srcTravail.indexOf('第一重·梦境暗潮')>=0&&srcTravail.indexOf('第二重·回廊抉择')>=0&&srcTravail.indexOf('第三重·核心')>=0,'');
-  check('龙宫第二重单独判定并可关闭',srcTravail.indexOf('dragonPalaceLayer2')>=0&&srcTravail.indexOf('回廊通行盘')>=0,'');
-  check('龙宫核心同时发放梦境令牌',srcTravail.indexOf('dragonPalaceDreamToken')>=0&&srcTravail.indexOf('龙宫·梦道遗产')>=0,'');
+  check('龙宫改为龙人专属认主',srcTravail.indexOf("S.race!=='龙人'")>=0&&srcTravail.indexOf('宫灵')>=0,'');
+  check('龙宫宫灵三问影响结局',srcTravail.indexOf('宫灵第一问')>=0&&srcTravail.indexOf('宫灵第二问')>=0&&srcTravail.indexOf('宫灵第三问')>=0,'');
+  check('龙宫正统继承与夺蛊分支',srcTravail.indexOf('dragonPalaceOwned')>=0&&srcTravail.indexOf('dragonPalaceCoreGu')>=0,'');
   check('梦境探索按三重梦境重写',srcTrial.indexOf('第一重·旧忆')>=0&&srcTrial.indexOf('第二重·梦魇')>=0&&srcTrial.indexOf('第三重·古梦')>=0,'');
   check('梦境探索接入古梦杀招库与梦道倍率',srcTrial.indexOf('grantDreamSpec')>=0&&srcTrial.indexOf('mengMul()')>=0,'');
   check('梦魇失败有代价',srcTrial.indexOf('梦魇反扑')>=0&&srcTrial.indexOf('spendLife(2)')>=0,'');
@@ -6713,6 +6814,7 @@ function panelHTML(){
   +(Number(S.lv)<6?row('蛊材',guCaiCount()+' 份'+(guCaiCount()>=MORTAL_GUCAI_PER_TEMPER&&guCaiTemperUsed()<MORTAL_GUCAI_TEMPER_MAX&&Number(S.lv)<5.5?' <button type="button" id="guCaiTemperBtn" style="margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid #D9C77A;background:#FFFDF3;color:#8A6D1F;font-size:12px;font-weight:700;cursor:pointer">淬境</button>':'（满3份可淬境）')):'')
   +row('杀招推演','凡'+S.deduc+' / 仙'+dx)
   +(isLT2()?row('仙材',lt2Xiancai()+'（升炼耗材 2/4/6，琅琊炉减1）'):'')
+  +(isLT2()&&Number(S.lv)>=6?row('仙元',lt2XianyuanPanelText()):'')
   +(isLT2()&&Number(S.lv)>=6?row('道痕',lt2DaoPanelText()+'（「图鉴·道痕」查看）'):'')
   +(isLT2()?row('因果',lt2ReadyTriggers().length+' 条可推进（「本世」查看）'):'')
   +row('身份',(S.identity||'—')+(S.stance?' · '+S.stance:''))
@@ -7140,24 +7242,25 @@ async function W(title,sub,secs,opt){
     点击处理器每个盘都挂（开关判定在点击时读 RIG_ON），保证「盘已渲染后才开指定」也即时生效。 ===== */
  /* v1.5.1：命运盘判定 —— 可显式 opt.fate，否则按标题关键词命中 */
  sp._isFate=(opt.fate!==undefined)?!!opt.fate:(function(){for(var fi=0;fi<_FATE_KW.length;fi++){if(title.indexOf(_FATE_KW[fi])>=0)return true;}return false;})();
- sp._rig=null;sp._rigCost=1;sp._locked=false;CUR_SP=sp;
+ sp._noRig=(opt&&(opt.noRig===true||opt.cls==='battle'));sp._rig=null;sp._rigCost=1;sp._locked=false;CUR_SP=sp;
  var _wwb=$('wheelWrap');
  sp.secs.forEach(function(s0,i0){
   if(!s0._el)return;
-  if(RIG_ON)s0._el.classList.add('rigAble');
+  if(RIG_ON&&!sp._noRig)s0._el.classList.add('rigAble');
   s0._el.addEventListener('click',function(e){
    if(e&&e.stopPropagation)e.stopPropagation();
    if(!RIG_ON||sp._locked)return;
+   if(sp._noRig){log('战斗盘不可准定——胜负只看招式与 build');return;}
    if(chanTier()<=0){log('未得春秋蝉，定不得落点');return;}
-   var cost=sp._isFate?2:1;
+   var cost=sp._isFate?((S.flags&&S.flags.springAutumnSure)?3:2):1;
    if(chanLeft()<cost){log('蝉力不足——此盘需 '+cost+' 次逆流（余 '+chanLeft()+'）');return;}
    sp._rig=i0;sp._rigCost=cost;
    for(var k=0;k<sp.secs.length;k++){if(sp.secs[k]._el)sp.secs[k]._el.classList.remove('rigSel');}
    s0._el.classList.add('rigSel');
-   var rm1=$('resMain');if(rm1)rm1.textContent=(sp._isFate?'准定·逆天命 → ':'准定 → ')+s0.l;
+   var rm1=$('resMain');if(rm1)rm1.textContent=(sp._isFate?'准定·逆天命 → ':'准定·引导 → ')+s0.l;
   });
  });
- if(RIG_ON){var rm0=$('resMain');if(rm0)rm0.textContent=chanTier()>0?('点盘面扇区，指定落点'+(sp._isFate?'（命运盘 · 消耗2次）':'')):'未得春秋蝉，定不得落点';}
+ if(RIG_ON){var rm0=$('resMain');if(rm0)rm0.textContent=sp._noRig?'战斗盘不可准定':(chanTier()>0?('点盘面扇区，引导落点'+(sp._isFate?'（命运盘 · 消耗'+((S.flags&&S.flags.springAutumnSure)?3:2)+'次）':'（过程盘 · 消耗1次）')):'未得春秋蝉，定不得落点');}
  await fire();
  if(_wwb)_wwb.classList.add('spinning'); /* v2.50：只在真正转动期间锁点击（开转前仍可点盘面指定落点） */
  sp._locked=true;
@@ -7165,7 +7268,7 @@ async function W(title,sub,secs,opt){
  var rigged=(RIG_ON&&sp._rig!==null);
  var idx,_rigFail=false;
  if(rigged&&sp._isFate){
-  var fr=(chanTier()===1)?0.50:((chanTier()===2)?0.25:0); /* 残蝉50% / 完蝉25% / 清天意0%；春秋必成另行覆盖失败判定 */
+  var fr=(chanTier()===1)?0.50:((chanTier()===2)?0.35:0.20); /* 残蝉50% / 完蝉35% / 清天意20%；春秋必成另行覆盖失败判定 */
   if(S.flags.springAutumnSure){
    idx=sp._rig;chanUse(sp._rigCost);
    await say('春秋必成杀招催动，指定落点必成；蝉力与气运代价仍照常结算。','gold');
@@ -7180,8 +7283,9 @@ async function W(title,sub,secs,opt){
    await say('蝉蜕一层，天命为你让开半步。','gold');
   }
  }else if(rigged){
-  idx=sp._rig;
+  idx=biasedPickIndex(ws,sp._rig,0.65);
   chanUse(1);
+  await say('蝉蜕一层，天意没有全从——落点被往你指的方向偏了偏。','gold');
  }else{
   idx=weightedPickIndex(ws);
  }
@@ -7195,11 +7299,21 @@ async function W(title,sub,secs,opt){
  await wait(660);
  /* ===== v1.2.9：重抽循环（v1.4.12：已指定落点的盘跳过重抽，结果即玩家所选） ===== */
  rerollInit();
- if(!rigged&&rerollLeft()>0&&rerollAllowed(title)){
+ var _battleReroll=!!sp._noRig;
+ var _keyBattle=/义天山|宿命大战|龙宫/.test(String(title||''));
+ var _lostLabel=/敌方获胜|方源压制|龙公反扑|落败|战败|失利|失败/.test(String(s.l||''));
+ var _allowReroll=rerollAllowed(title);
+ if(_battleReroll)_allowReroll=_lostLabel&&!_keyBattle&&!sp._battleRerolled;
+ if(!rigged&&rerollLeft()>0&&_allowReroll){
   while(true){
    /* 重抽按钮亮起，等待玩家决定「重抽」或「继续」 */
    var act=await fire2();
    if(act!=='reroll')break;
+   if(_battleReroll){
+    if(sp._battleRerolled)break;
+    sp._battleRerolled=true;
+    spendLife(1);
+   }
    rerollUse();
    await say('蝉鸣一响，光阴倒流——此转未落。','gold');
    /* 重抽＝重新转动转盘：清旧高亮 → 重抽 → 重转 */
@@ -7213,6 +7327,7 @@ async function W(title,sub,secs,opt){
    log('▸ '+title+' →【'+s.l+'】（逆流，蝉余 '+chanLeft()+'）',opt.cls);
    btn(false,'· · ·');
    await wait(660);
+   if(_battleReroll)break;
    if(rerollLeft()<=0)break;
   }
  }
@@ -8649,10 +8764,16 @@ function applyFateWarHistoricalBranches(){
   setWorldPersonState('方源','不败福地与完整成功道痕已归玩家·须另寻炼道资源','宿命大战·炼道机缘归属偏移','游戏原创历史偏移');
   lines.push('不败福地及其中完整成功道痕已归你所有，方源与天庭不能再按原本归属调用这份资源。');
  }
- if(owned('梦境令牌','dragonPalaceDreamToken')){
-  setWorldPersonState('吴帅','梦境令牌本体已归玩家·龙宫仙蛊屋整体归属仍独立判定','宿命大战·龙宫机缘归属偏移','游戏原创历史偏移；单件仙蛊不等于整座龙宫');
-  setWorldFactionState('东海超级势力','梦境令牌归属已改变·龙宫仙蛊屋整体归属未自动改变','宿命大战·龙宫机缘归属偏移','游戏原创历史偏移；单件仙蛊不等于整座龙宫');
-  lines.push('梦境令牌本体已归你所有，但龙宫仙蛊屋的整体归属并未因此自动改变；东海各方仍会围绕龙宫本体继续行动。');
+ if(owned('龙宫核心·梦道仙蛊','dragonPalaceCoreGu')){
+  if(S.flags.dragonPalaceOwned){
+   setWorldPersonState('龙公','龙宫已由玩家以龙人血裔认主·天庭未能收取','宿命大战·龙宫机缘归属偏移','游戏原创分支；玩家为龙人并完成宫灵认主');
+   setWorldFactionState('东海超级势力','龙宫整体归属已改变·东海争夺转入新局','宿命大战·龙宫机缘归属偏移','游戏原创分支；整座龙宫归玩家');
+   lines.push('龙宫已由你以龙人血裔认主，整座八转仙蛊屋连同核心的梦道仙蛊归你；龙公与东海各方未能按原本轨迹收取龙宫。');
+  }else{
+   setWorldPersonState('龙公','龙宫核心梦道仙蛊被玩家截取·整体归属仍按龙人认主判定','宿命大战·龙宫机缘归属偏移','游戏原创分支；核心仙蛊不等于整座龙宫');
+   setWorldFactionState('东海超级势力','龙宫核心梦道仙蛊归属改变·整座龙宫归属未自动改变','宿命大战·龙宫机缘归属偏移','游戏原创分支；核心仙蛊不等于整座龙宫');
+   lines.push('龙宫核心的梦道仙蛊已归你所有，但整座龙宫并未因此自动归你；东海各方仍围绕龙宫本体行动。');
+  }
  }
  f.fateWarBranchesResolved=true;
  return lines;
@@ -8669,11 +8790,11 @@ function auditFateWarHistoricalBranches(){
   check('历史分支结算生成回响文本',lines.length===3);
   first=applyFateWarHistoricalBranches();
   check('战后分支重复调用不会重复结算',first.length===0);
-  S={flags:{supreme:true,zhenyangTowerOwned:true,undefeatedBlessedLandOwned:true,dragonPalaceDreamToken:true,worldAssets:{},worldAssetOwners:{}},age:100,eraIdx:10};
+  S={flags:{supreme:true,zhenyangTowerOwned:true,undefeatedBlessedLandOwned:true,dragonPalaceCoreGu:true,worldAssets:{},worldAssetOwners:{}},age:100,eraIdx:10};
   lines=applyFateWarHistoricalBranches();
   check('至尊仙胎归属改变影宗与方源状态',getWorldPersonState('方源').history.join('|').indexOf('至尊仙胎蛊已由玩家持有')>=0&&getWorldFactionState('影宗').status.indexOf('核心目标已被玩家截取')>=0);
   check('真阳楼与不败福地分别写入势力分支',getWorldFactionState('北原超级势力')&&getWorldFactionState('天庭炼道大会防线'));
-  check('梦境令牌不扩大为整座龙宫归属',getWorldPersonState('吴帅').status.indexOf('整体归属仍独立判定')>=0&&getWorldFactionState('东海超级势力').status.indexOf('未自动改变')>=0);
+  check('龙宫核心仙蛊不扩大为整座龙宫归属',getWorldPersonState('龙公').status.indexOf('整体归属仍按龙人认主判定')>=0&&getWorldFactionState('东海超级势力').status.indexOf('未自动改变')>=0);
  }catch(e){check('审计执行异常：'+String(e&&e.message?e.message:e),false);}
  finally{S=prior;}
  return {ok:checks.every(function(x){return x.ok;}),checks:checks,errors:checks.filter(function(x){return !x.ok;}).map(function(x){return x.name;})};
@@ -9408,6 +9529,23 @@ async function lt2RefineAfterTribulation(){
  await say('仙材不足，炉火只得熄下。','bad');
  return false;
 }
+/* v3.09：仙元——按原著福地品阶每年产十/二十/三十/五十余颗；六转青提、七转红枣、八转白荔。 */
+function lt2XianyuanGrade(){
+ var lv=Number(S.lv)||6;
+ return lv>=8?'白荔':(lv>=7?'红枣':'青提');
+}
+function lt2XianyuanPerYear(){
+ var t=String((S.flags&&S.flags.fudiTier)||'下等');
+ return t==='特等'?54:(t==='上等'?36:(t==='中等'?24:12));
+}
+function lt2XianyuanAdd(grade,amt){
+ var st=ensureLT2State();amt=Math.max(0,Math.floor(Number(amt)||0));
+ if(grade==='白荔')st.xyBai+=amt;else if(grade==='红枣')st.xyHong+=amt;else st.xyQing+=amt;
+}
+function lt2XianyuanPanelText(){
+ var st=ensureLT2State();
+ return '青提 '+st.xyQing+' / 红枣 '+st.xyHong+' / 白荔 '+st.xyBai+'（当前年产 '+lt2XianyuanGrade()+' '+lt2XianyuanPerYear()+' 颗）';
+}
 /* v2.76：福地产元——每 10 年按本体等级产出仙材，八转以上每座 2，其余每座 1。 */
 function maybeLT2HouseProduce(){
  if(!isLT2())return false;
@@ -9415,6 +9553,11 @@ function maybeLT2HouseProduce(){
  if(st.lastProduceAge===null){st.lastProduceAge=age;return false;}
  if(age-st.lastProduceAge<10)return false;
  st.lastProduceAge=age;
+ var produced=false;
+ if(Number(S.lv)>=6){
+  var xyGrade=lt2XianyuanGrade(),xyAmt=lt2XianyuanPerYear()*10;
+  if(xyAmt>0){lt2XianyuanAdd(xyGrade,xyAmt);produced=true;try{log('福地产元·仙元 +'+xyAmt+'（'+xyGrade+'）','good');}catch(e){}}
+ }
  var total=0,names=[],id;
  for(id in st.houseOwned){
   if(!Object.prototype.hasOwnProperty.call(st.houseOwned,id))continue;
@@ -9422,9 +9565,8 @@ function maybeLT2HouseProduce(){
   total+=Number(g.grade)>=8?2:1;
   names.push(g.name);
  }
- if(total<=0)return false;
- lt2GainXiancai(total,'福地产元·'+names.join('、'));
- return true;
+ if(total>0){lt2GainXiancai(total,'福地产元·'+names.join('、'));produced=true;}
+ return produced;
 }
 function lt2StoryLineText(lineId){
  var st=S.flags&&S.flags.lt2;
@@ -9450,8 +9592,13 @@ function lt2RenderOverview(){
  if(S.lv>=6&&st.lastDizaiAge!=null)nextDizai=Math.max(0,10-(age-st.lastDizaiAge))+' 年后';
  var attempts=[];
  ['6','7','8','8.5','9','dizai'].forEach(function(k){var n=Number(st.tribulationAttempts[k]||0);if(n)attempts.push(k+'：'+n+'/3');});
+ var bm=S.flags&&S.flags.benmingGu;
+ var bmX=benmingXianName(bm);
+ var bmLine=r('本命蛊',bm?('本命蛊·'+bm.fan+'（'+bm.school+'）'+(bmX?'　→　本命仙蛊·'+bmX:'')):'未定');
  sec('资源与天劫',
   r('仙材',lt2Xiancai()+'　（升炼耗材 2/4/6'+(lt2RefineryAssist()?'，琅琊炉已减1':'')+'）')+
+  r('仙元',lt2XianyuanPanelText())+
+  bmLine+
   r('下次地灾',nextDizai)+
   r('劫痕',String(Number(st.tribulationScars)||0))+
   r('渡劫记录',attempts.length?attempts.join('　'):'尚无'));
@@ -9493,6 +9640,11 @@ function lt2RenderOverview(){
   guRows.push(r(String(g.name||id),lv+'转　'+core));
  }
  sec('仙蛊（槽位 '+lt2GuSlots(S.lv)+'）',guRows.join('')||'<div class="lt2None">尚未取得仙蛊。</div>');
+ if(S.flags.dragonPalaceCoreGu){
+  sec('龙宫',
+   r('核心梦道仙蛊','已取得（原著未具名）')+
+   r('龙宫本体',S.flags.dragonPalaceOwned?'已由龙人血裔认主':'归龙公/天庭'));
+ }
  if(lt2HasGu('江山如故')){
   var jsBest=lt2JiangshanBestHouse();
   sec('江山如故·回溯',
@@ -9755,7 +9907,47 @@ async function ascendTrialLoop(){
    else{await say('第'+att+'轮渡劫失败——重伤坠地！宗门以天材地宝吊命，耗十年再度冲击。','bad');spendLife(10);}
   }else ascended=true;
  }
+ if(ascended)await ascensionSettlement();
  achv('ascend');
+}
+/* v3.05：升仙结算——仙窍品阶、仙材、本命蛊。
+   原著：三气炸开仙窍，福地分下/中/上/特等；上等福地残留天地二气，可把本命凡蛊炼成仙蛊。
+   寿元不增（原著明确「蛊道修仙，整个过程都不增长寿元」）。 */
+async function ascensionSettlement(){
+ if(!S.flags)S.flags={};
+ var ms=mainSchool();
+ var score=(S.flags.fudi?1:0)+(S.aptIdx===0?1:0)+((ms&&ms.realm>=5)?1:0)-(S.aptIdx>=4?1:0);
+ var tier=score>=3?'特等':(score>=2?'上等':(score>=1?'中等':'下等'));
+ S.flags.fudiTier=tier;
+ var tierDesc={'下等':'小脉，仙元稀薄，资源贫瘠。','中等':'中脉，物产渐丰。','上等':'大脉，天地二气残留充足。','特等':'十绝之资，福地超越上等。'};
+ await say('三气炸开仙窍——'+tier+'福地成形。'+tierDesc[tier],'gold');
+ var grant={'下等':1,'中等':2,'上等':3,'特等':4}[tier];
+ if(isLT2()){var st=ensureLT2State();st.xiancai=(Number(st.xiancai)||0)+grant;await say('福地初开，得仙材 '+grant+'。','good');}
+ var school=ms?ms.name:'力道';
+ var bm=S.flags.benmingGu;
+ if(!bm){
+  var _bs=S.schools.map(function(x){return x.name;});
+  school=_bs[Math.floor(Math.random()*_bs.length)]||school;
+  var _bp=BENMING_POOL[school]||[school+'蛊'];
+  bm=S.flags.benmingGu={school:school,fan:_bp[Math.floor(Math.random()*_bp.length)],tier:tier,xian:false};
+ }
+ bm.tier=tier;
+ await say('你的本命蛊·'+bm.fan+'随仙窍一同蜕变。','good');
+ if(tier==='上等'||tier==='特等'){
+  var p=tier==='特等'?85:60;
+  var r=await W('本命蛊·升仙蛊','仙窍余气尚存，可借天地二气将本命蛊炼为仙蛊',[['借余气升炼',p],['稳妥收手',100-p]],{small:true});
+  if(r===0){
+   bm.xian=true;
+   gainRealm(bm.school,realmNeed(rlm(bm.school)));
+   await say('本命仙蛊·'+benmingXianName(bm)+'炼成——'+bm.school+'境界随之精进！','gold');
+  }else{
+   if(isLT2()){var st2=ensureLT2State();st2.xiancai=Math.max(0,(Number(st2.xiancai)||0)-1);}
+   await say('余气反噬，本命蛊升炼失败，福地略受损。','bad');
+  }
+ }else{
+  gainRealm(bm.school,Math.max(1,Math.ceil(realmNeed(rlm(bm.school))*0.5)));
+  await say('福地品阶不足，本命蛊只完成凡蛊蜕变。','sys');
+ }
 }
 /* ══ 六转后·天劫晋升轮（v1.4.15① 抽出为 tribulationPromote，所有时代共用） ═══════════
    历史 bug：此轮原写在各时代收束分支（ysFinale/xxFinale/dtFinale…均 return）之后，
@@ -10659,6 +10851,23 @@ else{ var gIdx=await W('性别盘','',[['男',45],['女',45],['中性',10,'#8C8C
   }
   var mi=0;S.schools.forEach(function(s,i){if(s.realm>S.schools[mi].realm)mi=i;});
   S.mainIdx=mi;
+  /* v3.06：本命蛊在凡人期择派时认领，此后不再更换；升仙只做升仙蛊判定。 */
+  if(!S.flags)S.flags={};
+  /* v3.08：本命蛊盘——抽完全部流派后开启；每道各取一只候选，等概率落盘。 */
+  var _bmSchools=[];
+  S.schools.forEach(function(x){if(_bmSchools.indexOf(x.name)<0)_bmSchools.push(x.name);});
+  var _bmOpts=[];
+  _bmSchools.forEach(function(sch){
+   var pool=BENMING_POOL[sch]||[sch+'蛊'];
+   var w=1/(pool.length*_bmSchools.length); /* 每道总权重相同，道内各蛊再等分 */
+   pool.forEach(function(n){_bmOpts.push([sch+'·'+n,w]);});
+  });
+  var _bmIdx=await W('本命蛊盘','你身兼 '+_bmSchools.length+' 道，各道机缘均等；同道光环内等概率',_bmOpts,{small:true});
+  var _bmPick=_bmOpts[_bmIdx]||_bmOpts[0];
+  var _bmParts=String(_bmPick[0]).split('·');
+  var _bmSchool=_bmParts[0],_bmFan=_bmParts.slice(1).join('·');
+  S.flags.benmingGu={school:_bmSchool,fan:_bmFan,tier:'',xian:false};
+  await say('本命蛊盘落定——本命蛊·'+_bmFan+'（'+_bmSchool+'）。','gold');
   if(isJianMain()){S.flags.jianXin=S.flags.jianXin||0;await say('你以剑道为主修——从此一步一剑，剑心之路自脚下展开。','gold');}
   if(isZhiMain()||isXingMain()){S.flags.xingNian=S.flags.xingNian||0;await say('你以'+(isZhiMain()?'智道':'星道')+'为主修——星轨未展，推演已在念头里起了一线。','gold');}
   chr('修'+S.schools.map(function(s){return s.name;}).join('、'));
@@ -10872,7 +11081,8 @@ else{ var gIdx=await W('性别盘','',[['男',45],['女',45],['中性',10,'#8C8C
   async function buildImmortalRunDecks(){
   var travN=3; /* v2.50 修订：经历盘次数固定 3 次（不再随机 2~4，「经历次数盘」已撤） */
    var travPool=[
-   /* 本轮：保留仙道淬炼；移除道痕共鸣/仙窍内视/仙友论道等重复奖励扇区。 */{n:'发现真传',w:12},
+   /* 本轮：保留仙道淬炼；移除道痕共鸣/仙窍内视/仙友论道等重复奖励扇区。
+      「发现真传」只保留关键历练入口，避免游历/历练双挂同一事件。 */
    {n:'仙道淬炼',w:10},
    {n:'研习特殊杀招',w:10},{n:'异人交易',w:7},{n:'道缘机缘',w:6}];
   travPool=travPool.filter(function(x){return !isRetiredTravelEvent(x.n);});
@@ -10901,6 +11111,9 @@ else{ var gIdx=await W('性别盘','',[['男',45],['女',45],['中性',10,'#8C8C
    if(!hasMark('繁星洞天·梦境残层已探')&&!S.flags.fateWarComplete)travPool.push({n:'繁星洞天·梦境残层',w:9});
    if(hasMark('琅琊炼道·相识')&&!hasMark('琅琊福地·炼炉已探')&&!S.flags.fateWarComplete)travPool.push({n:'琅琊福地·炼炉',w:10});
    if(hasMark('义天山大战')&&!hasMark('黑凡洞天·岁月遗藏已探')&&!S.flags.fateWarComplete)travPool.push({n:'黑凡洞天·岁月遗藏',w:9});
+   if(S.race==='龙人'&&S.lv>=8&&!S.flags.fateWarComplete&&!S.flags.dragonPalaceClaimed&&!hasMark('龙宫仙蛊屋·梦境暗潮已探'))travPool.push({n:'龙宫仙蛊屋·梦境暗潮',w:12});
+   if(S.lv>=7&&!S.flags.fateWarComplete&&!hasMark('影宗线·了结')&&(hasMark('义天山大战')||hasMark('义天山大战·完成')||hasMark('天庭追剿')||hasMark('超级蛊阵争夺战')||hasMark('影宗之主')))travPool.push({n:'影宗交易',w:11});
+   if(hasMark('影宗之主')&&S.flags.fateWarComplete&&!hasMark('影宗正统·了结'))travPool.push({n:'影宗正统',w:8});
    if(S.flags.fateWarComplete&&!hasMark('龙鲸洞天·功德方尖碑已行'))travPool.push({n:'龙鲸洞天·功德方尖碑',w:11});
    if(S.flags.fateWarComplete&&S.lv>=7&&!hasMark('兽灾洞天·百兽化身已历'))travPool.push({n:'兽灾洞天·百兽化身',w:9});
   }
@@ -10977,7 +11190,7 @@ else{ var gIdx=await W('性别盘','',[['男',45],['女',45],['中性',10,'#8C8C
    {n:'善念试炼',w:12,g:function(){return (S.flags.ltParadise||0)>=1||rlm('土道')>=3||rlm('人道')>=3;}}
   ]:[
    {n:'东方长凡夺舍',w:10,g:function(){return S.dhIdx>=2&&!hasMark('东方长凡夺舍');}},
-   {n:'梦境探索',w:10,g:function(){return true;}},
+   {n:'梦境探索',w:10,g:function(){return !hasMark('梦境探索·已探')&&(hasSchool('梦道')||rlm('梦道')>=1||hasSchool('魂道')||hasSchool('智道'));}},
    {n:'天意垂青',w:8,g:function(){return (S.flags.tyTier||0)>0;}},
    {n:'逆流河历练',w:8,g:function(){return true;}},
    {n:'仙蛊拍卖会',w:8,g:function(){return true;}},
@@ -13459,65 +13672,132 @@ async function doCanonImmortalTravel(n){
   }else{S.flags.heifanTimeRecord=true;if(dhStep())await say('你将外围刻录带走，未进入洞天。记录里明确写着：此处只是一段旧仓边界，不是黑凡真传本身。道心+1。','good');}
   if(!hasMark('黑凡洞天·岁月遗藏已探'))S.marks.push('黑凡洞天·岁月遗藏已探');chr('黑凡洞天·岁月遗藏');return true;
  }
- if(n==='龙宫仙蛊屋·梦境暗潮'){
-  await say('东海海面下，龙宫仙蛊屋的气息一闪即逝。此屋是八转仙蛊屋，核心牵连梦道蛊虫；其争夺背后有古代龙人吴帅的旧谋，也牵动龙公与东海蛊仙的交锋。你赶到时，真正的强者已在海底交手，梦境烟雾却向外围扩散。龙宫分三重：外潮、回廊、核心，越往里越接近那座真正的宫阙。','sys');
-  /* 第一重：梦境暗潮（外围） */
-  c=await optW('龙宫·第一重·梦境暗潮',[['救出被梦境困住的海商',40],['追踪梦境烟雾的源头',35],['趁战局混乱收集海底蛊材',25]]);
-  if(c===0){
-   await say('几名海商被梦境烟雾拖入幻境，口中反复喊着不同身份。你必须先判断他们的梦境是否互相勾连，再决定救援顺序。','sys');
-   d=await optW('梦境救援',[['逐一唤醒，先救神智最弱者',45],['以阵道隔开彼此梦境',35],['只救能提供龙宫情报者',20]]);
-   if(d===0){if(await rollW(48+rlm('梦道')*4+rlm('智道')*3,'龙宫梦境救援盘')){S.morIdx=Math.min(7,S.morIdx+1);S.flags.dragonPalaceRescue=true;await say('你先救回神智最弱的海商，再逐一拆开梦境。几人保住性命，却没人能说清龙宫核心发生了什么。道德+1。','good');}else{S.pctMods-=0.03;await say('梦境反噬，你只救回一人，其余人被海流带走（权重-3%）。','bad');}}
-   else if(d===1){if(await rollW(45+rlm('阵道')*5,'龙宫梦境隔离盘')){S.flags.dragonPalaceTrace=true;S.tIdx=Math.min(8,S.tIdx+1);await say('你以阵纹隔断梦境牵连，救援队得以撤离。才情+1。','gold');}else{await say('阵纹未能完全闭合，你只能带着伤者退到安全海域。','bad');}}
-   else{S.flags.dragonPalaceTrace=true;S.morIdx=Math.max(0,S.morIdx-1);S.tIdx=Math.min(8,S.tIdx+1);await say('你只救出一名知情者，换来龙宫外围战局的片段消息；其余海商被留在梦境中。道德-1，才情+1。','bad');}
-  }else if(c===1){
-   await say('梦境烟雾在海底凝成宫阙轮廓，下一刻又化作一条龙影。你看见梦境令牌的气息，却无法确定龙宫究竟受谁控制。','sys');
-   d=await optW('梦境源头',[['用智道拆解幻象',45],['以梦道感知令牌气息',35],['留下标记后撤离',20]]);
-   if(d===0){if(await rollW(48+rlm('智道')*5,'龙宫幻象拆解盘')){S.flags.dragonPalaceTrace=true;S.tIdx=Math.min(8,S.tIdx+1);await say('你辨出幻象中重复出现的宫门与回廊，确认那是梦境杀招而非真实宫殿。才情+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('幻象反复改写空间方位，你及时斩断推演，道心-1。','bad');}}
-   else if(d===1){if(await rollW(45+rlm('梦道')*6,'梦境令牌感知盘')){S.flags.dragonPalaceTrace=true;S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你捕捉到梦境令牌的气息变化，但没有触及核心仙蛊。道缘+1。','good');}else{S.pctMods-=0.04;await say('梦境把你的感知引向假目标，权重-4%。','bad');}}
-   else{if(dhStep())await say('你没有追逐龙宫影像，保住了自己的神智。道心+1。','good');}
-  }else{if(await rollW(48+rlm('水道')*4+S.lv*2,'龙宫海底蛊材盘')){await wormUp(1);S.flags.dragonPalaceMaterial=true;await say('你只取到外围海沟中的蛊材，未靠近仙蛊屋本体。完善度+1。','gold');}else{damageLife(2);await say('海底禁制震荡，你被迫绕行，耗去两年才脱身（寿元-2）。','bad');}}
-  /* 第二重：龙宫回廊（梦道宗师方可显形） */
-  if(!S.flags.dragonPalaceOwned&&!S.flags.dragonPalaceClaimed&&S.lv>=8&&rlm('梦道')>=4){
-   await say('外潮退去，梦境在你脚下铺出一条向内的回廊。回廊两侧悬着帝藏生的封印裂痕与吴帅留下的龙气旧痕，尽头才是龙宫核心。','gold');
-   var lg2=await optW('龙宫·第二重·回廊抉择',[['循帝藏生封印的裂痕潜入',40],['借吴帅旧谋的龙气直行',34],['以梦境令牌强行叩门',26]]);
-   var lg2P=lg2===0?(46+rlm('梦道')*4+rlm('阵道')*3):(lg2===1?(44+rlm('智道')*4+rlm('梦道')*4):(S.flags.dragonPalaceDreamToken?(72+rlm('梦道')*4):(38+rlm('梦道')*4)));
-   if(await rollW(Math.min(88,lg2P),'龙宫·回廊通行盘')){
-    S.flags.dragonPalaceLayer2=true;
-    if(lg2===0){if(isLT2())lt2DaoGain('梦道',2000,'龙宫·回廊·帝藏生封印');else dhStep();await say('你沿着封印裂痕穿过回廊，梦道残痕被你收拢——梦道道痕+2,000。','gold');}
-    else if(lg2===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;S.tIdx=Math.min(8,S.tIdx+1);await say('吴帅的龙气旧痕替你标出正确宫门，你没有走错一步——道缘+1，才情+1。','gold');}
-    else{if(isLT2())await lt2GainXiancai(1,'龙宫·回廊·令牌叩门');else await wormUp(1);await say('梦境令牌撞开回廊尽头，门后传来整座龙宫的低鸣——仙材+1。','gold');}
-   }else{
-    S.flags.dragonPalaceClaimed=true;
-    await say('回廊在你面前层层折叠，你被送回外潮；龙宫争夺就此关闭——本局不可再抢。','bad');
-   }
+ if(n==='影宗交易'){
+  await say('中洲一处废弃据点，影宗执事仇九把一只封着生死门残图的匣子推到你面前。影宗要的不是仙材，是你手里天庭追剿的路线；作为交换，他们可以给出影宗豢养的生蛊与死蛊。','sys');
+  var yc=await optW('影宗·交易',[['以两份仙材换生蛊死蛊',40],['以天庭追剿的情报换影宗信物',35],['拒绝交易，掀桌',25]]);
+  if(yc===2){
+   if(typeof damageLife==='function')damageLife(2);
+   await say('你掀桌的瞬间，仇九捏碎了海誓蛊的誓约。六转信道仙蛊反噬，你的寿元被削去一截（寿元-2）。影宗线就此断绝。','bad');
+   if(!hasMark('影宗线·了结'))S.marks.push('影宗线·了结');
+   chr('影宗交易');return true;
   }
-  /* 第三重：龙宫核心 */
-  if(S.lv>=8&&rlm('梦道')>=4&&!S.flags.dragonPalaceOwned&&!S.flags.dragonPalaceClaimed){
-   var dc=await optW('龙宫·第三重·核心',[['借回廊余势直取整座龙宫',64],['只保令牌，不再深入',36]]);
-   if(dc===0){
-    if(await backRound(290,'龙宫·核心守卫（吴帅旧谋）',async function(){await say('核心守卫的梦境被你的令牌与回廊同时撕开——龙宫易主！','gold');},{noFlee:true})){
-     S.flags.dragonPalaceOwned=true;
-     if(typeof lt2OwnHouse==='function')lt2OwnHouse('longgong','龙宫核心战');
-     if(!S.flags.dragonPalaceDreamToken&&!hasMark('梦境令牌')){
-      S.flags.dragonPalaceDreamToken=true;
-      setWorldAssetOwner('梦境令牌','玩家',n,'原著：梦境令牌为龙宫核心梦道仙蛊；玩家在本局历史分支中随整座龙宫一并取得');
-      if(!hasMark('梦境令牌'))S.marks.push('梦境令牌');
-      if(typeof dexAdd==='function')dexAdd('gu','梦境令牌');
-     }
-     await say('你没有停在梦境外围：龙宫核心认下令牌，整座仙蛊屋归你所有，梦境令牌也随之到手。','gold');
-     var lg3=await optW('龙宫·梦道遗产',[['借龙宫梦境参悟梦道',40],['收拢龙宫仙材与蛊方',34],['只取令牌，不再贪多',26]]);
-     if(lg3===0){setRealm('梦道',Math.min(7,Math.max(1,rlm('梦道')+1)));if(isLT2())lt2DaoGain('梦道',3000,'龙宫·梦境参悟');S.flags.dragonPalaceDreamGain=true;await say('你在龙宫梦境里坐了一夜，梦道境界精进，梦道道痕+3,000。','gold');}
-     else if(lg3===1){if(isLT2())await lt2GainXiancai(2,'龙宫·仙材与蛊方');else await wormUp(2);await say('你把龙宫库存的仙材与蛊方一并收拢——仙材+2。','gold');}
-     else{S.flags.daoYuan=(S.flags.daoYuan||0)+1;dhStep();await say('你只取了令牌便退出龙宫，没有多拿一件东西——道缘+1，道心+1。','good');}
-     chr('夺取龙宫');
-    }else{
-     S.flags.dragonPalaceClaimed=true;
-     await say('核心守卫将你逐出梦境，龙宫争夺就此关闭——本局不可再抢。','bad');
-    }
+  if(yc===0){
+   var yst=ensureLT2State();
+   if((yst.xiancai||0)<2){await say('你拿不出两份仙材，仇九收起匣子，交易作废。','bad');if(!hasMark('影宗线·了结'))S.marks.push('影宗线·了结');chr('影宗交易');return true;}
+   yst.xiancai-=2;S.flags.shengSiGu=true;
+   await say('你以两份仙材换下生蛊死蛊。仇九把匣子推过来时补了一句：这两只蛊只保一次，别指望影宗替你收尸。','gold');
+  }else{
+   S.flags.daoYuan=(S.flags.daoYuan||0)+1;
+   await say('你把天庭追剿的路线与兵力布置写给影宗。仇九收下情报，给你一枚影宗信物（道缘+1）。','good');
+  }
+  if(!hasMark('影宗·交易'))S.marks.push('影宗·交易');
+  await say('交易刚了，义天山外忽然腾起紫气。紫山真君与龙公已经交上手，影宗群龙无首。','sys');
+  var yn=await optW('影宗·新主',[['帮紫山，挡住龙公',40],['帮龙公，拿下紫山',35],['抽身，谁也不帮',25]]);
+  if(yn===0){
+   var yWin=false;
+   await battleRound(foeAnchor(0,2),'龙公·乱龙拳',async function(){yWin=true;},{enemyFixed:2,enemyMoves:DRAGON_MOVES.slice(0,10).map(function(m){return [m[0],m[1]];}),enemySchool:'气道',nonLethal:true,fatalAsHurt:true});
+   if(yWin){
+    if(!hasMark('影宗之主'))S.marks.push('影宗之主');
+    if(!hasMark('紫山真君·存活'))S.marks.push('紫山真君·存活');
+    await say('你替紫山挡下龙公两式，乱龙拳的气劲擦着仙窍过去。紫山真君活了下来，影宗残部认你为新主。此局已改写原著。','gold');
+   }else{
+    if(S.flags.shengSiGu){S.flags.shengSiGu=false;await say('匣中的生蛊死蛊自行飞出，替你挡下龙公这一击。蛊碎，人活。','gold');}
+    if(!hasMark('紫山真君·战死'))S.marks.push('紫山真君·战死');
+    if(!hasMark('影宗残部'))S.marks.push('影宗残部');
+    await say('龙公的乱龙拳震散你的护身气墙。紫山真君战死，你只收拢一支影宗残部。','bad');
+   }
+  }else if(yn===1){
+   var zWin=false;
+   await battleRound(foeAnchor(0,2),'紫山·紫血先河阵',async function(){zWin=true;},{enemyFixed:2,enemyMoves:[['紫血先河阵',200],['智道杀招',170],['紫色星芒',180]],enemySchool:'智道',nonLethal:true,fatalAsHurt:true});
+   if(zWin){S.flags.longgongFavor=true;await say('你替龙公拖住紫山。紫血先河阵反卷时，龙公的龙爪已经到了。龙公记下这份人情。','gold');}
+   else{if(S.flags.shengSiGu){S.flags.shengSiGu=false;await say('匣中的生蛊死蛊自行飞出，替你挡下紫血先河阵的反噬。蛊碎，人活。','gold');}await say('紫血先河阵把你的气机卷进阵眼，你负伤退出。龙公仍拿下了紫山。','bad');}
+  }else{
+   await say('你抽身退出义天山。紫山与龙公两败俱伤，影宗自此散落，谁也没能收拢。','sys');
+  }
+  if(!hasMark('影宗线·了结'))S.marks.push('影宗线·了结');
+  chr('影宗交易');return true;
+ }
+ if(n==='影宗正统'){
+  if(!hasMark('影宗之主'))return true;
+  await say('宿命大战后，影宗旧部、黑楼兰与天庭三方同时找上门。你手里的影宗之主名号，已经不能再拖。','sys');
+  var zo=await optW('影宗·正统',[['以影宗之主身份清洗旧部',40],['留下黑楼兰，共掌影宗',35],['把影宗并入天庭',25]]);
+  if(zo===0){
+   var oWin=false;
+   await battleRound(foeAnchor(0,2),'黑楼兰·暗漩',async function(){oWin=true;},{enemyFixed:2,enemyMoves:[['暗漩',200],['崩山拳',190],['大力真武体',180]],enemySchool:'力道',nonLethal:true,fatalAsHurt:true});
+   if(oWin){await lt2GainXiancai(2,'影宗正统·清洗');await say('你压下黑楼兰，影宗旧部归于一统（仙材+2）。','gold');}
+   else{if(S.flags.shengSiGu){S.flags.shengSiGu=false;await say('匣中的生蛊死蛊自行飞出，替你挡下暗漩。蛊碎，人活。','gold');}await say('暗漩把你卷出据点，清洗未成，影宗仍是一盘散沙。','bad');}
+  }else if(zo===1){
+   S.flags.heiLouLanAlly=true;S.flags.daoYuan=(S.flags.daoYuan||0)+1;
+   await say('你留下黑楼兰，影宗分成两脉共掌。她没有谢你，只把暗漩收起（道缘+1）。','good');
+  }else{
+   S.flags.longgongFavor=true;await lt2GainXiancai(1,'影宗正统·并入天庭');
+   await say('你把影宗名册交给天庭。龙公收下名册，记下这份人情（仙材+1）。','gold');
+  }
+  if(!hasMark('影宗正统·了结'))S.marks.push('影宗正统·了结');
+  chr('影宗正统');return true;
+ }
+ if(n==='龙宫仙蛊屋·梦境暗潮'){
+  /* v3.10：龙人专属认主。原著里龙宫只认龙人血裔；梦境遮护由龙公以纯梦求真变处理，玩家争的是“认主”，不是三层打怪。 */
+  if(S.race!=='龙人'){
+   S.flags.dragonPalaceClaimed=true;
+   await say('龙宫只认龙人血裔。你在宫外看了许久，梦境与龙气都不为你开门；龙公的纯梦求真变已把外围梦境一层层剥开。','sys');
+   if(!hasMark('龙宫仙蛊屋·梦境暗潮已探'))S.marks.push('龙宫仙蛊屋·梦境暗潮已探');
+   return true;
+  }
+  await say('东海海底，八转仙蛊屋龙宫被一层不断自生的梦境裹住。天庭龙公以纯梦求真变剥梦，凤金煌在侧，石淼、宋启元、青岳安、阳骏在外围互相牵制，陈衣压阵，冰塞川远远观望。你是龙人——宫墙内的宫灵在梦中睁眼，认出了你的血裔。','sys');
+  var q1=await optW('龙宫·宫灵第一问：此宫为谁而建',[['为龙人一族留一条退路',34],['为龙公统御东海',33],['为天庭镇守梦道',33]]);
+  var hit=(q1===0?1:0);
+  var q2=await optW('龙宫·宫灵第二问：龙人从何而来',[['自古天生的异人',33],['从龙宫梦境中化生',33],['龙公以人人如龙炼蛊法，从人族炼成',34]]);
+  if(q2===2)hit++;
+  var q3=await optW('龙宫·宫灵第三问：宫灵认主，认的是什么',[['认血裔为钥，认道为继',34],['只听血裔，不问对错',33],['听更强的蛊仙',33]]);
+  if(q3===0)hit++;
+  if(hit>=3)await say('三问皆中。宫灵沉默片刻，龙宫正门在你面前一层层打开。','gold');
+  else if(hit===2)await say('三问答中两问。宫灵仍存疑虑，只把正门开了一线。','sys');
+  else await say('宫灵没有认你。正门紧闭，龙公的纯梦求真变已经逼到宫墙。','bad');
+  var canOpen=hit>=2;
+  var fc=await optW('龙宫·认主抉择',[
+   [canOpen?'以龙人血裔入正门，承龙人旧统':'宫灵不认，强闯正门',canOpen?50:35],
+   ['趁龙公破梦，取核心梦道仙蛊',30],
+   ['不认宫，把血裔情报卖给龙公',20]
+  ]);
+  if(fc===0){
+   var openP=(canOpen?45:28)+hit*10+rlm('奴道')*4+Math.floor(Number(S.lv)||0)*2;
+   if(await rollW(Math.min(92,openP),'龙宫·认主盘')){
+    S.flags.dragonPalaceOwned=true;S.flags.dragonPalaceCoreGu=true;
+    if(typeof lt2OwnHouse==='function')lt2OwnHouse('longgong','龙宫·龙人认主');
+    if(typeof setWorldAssetOwner==='function')setWorldAssetOwner('龙宫核心·梦道仙蛊','玩家',n,'原著：龙宫核心有一只未具名梦道仙蛊；龙人认主后随整座龙宫一并取得');
+    if(!hasMark('龙宫核心·梦道仙蛊'))S.marks.push('龙宫核心·梦道仙蛊');
+    if(typeof dexAdd==='function')dexAdd('gu','龙宫核心·梦道仙蛊');
+    if(isLT2())lt2DaoGain('奴道',3000,'龙宫·龙人认主');
+    await say('宫灵俯首。龙宫认下你的龙人血裔，整座八转仙蛊屋连同核心的梦道仙蛊一并归你；龙公在宫外收手，凤金煌与东海八转只能看着宫门合拢。','gold');
+    chr('夺取龙宫');
    }else{
     S.flags.dragonPalaceClaimed=true;
-    await say('你只保住梦境令牌，没有踏入核心；龙宫仍不属于你。','sys');
+    if(isLT2())await lt2GainXiancai(1,'龙宫·认主失败');
+    S.flags.daoYuan=(S.flags.daoYuan||0)+1;
+    await say('最后一问你没有撑住。宫灵闭门，龙公的龙爪先一步扣住龙宫；你只从门缝里带出一块残片（仙材+1，道缘+1）。','bad');
    }
+  }else if(fc===1){
+   var lgWin=false;
+   await battleRound(foeAnchor(0,2),'龙公·乱龙拳',async function(){
+    lgWin=true;
+    S.flags.dragonPalaceCoreGu=true;S.flags.dragonPalaceClaimed=true;
+    if(typeof setWorldAssetOwner==='function')setWorldAssetOwner('龙宫核心·梦道仙蛊','玩家',n,'原著：龙宫核心有一只未具名梦道仙蛊；玩家趁龙公破梦时截取');
+    if(!hasMark('龙宫核心·梦道仙蛊'))S.marks.push('龙宫核心·梦道仙蛊');
+    if(typeof dexAdd==='function')dexAdd('gu','龙宫核心·梦道仙蛊');
+    if(isLT2())await lt2GainXiancai(2,'龙宫·夺蛊');
+    await say('你趁纯梦求真变撕开梦隙，抢在龙公之前取走核心的梦道仙蛊。龙宫本体随后被龙公收走，东海只留下一场没打完的争夺。','gold');
+   },{enemyFixed:2,enemyMoves:DRAGON_MOVES.slice(0,10).map(function(m){return [m[0],m[1]];}),enemySchool:'气道',nonLethal:true,fatalAsHurt:true});
+   if(!lgWin){
+    S.flags.dragonPalaceClaimed=true;
+    S.flags.daoYuan=(S.flags.daoYuan||0)+1;
+    await say('梦隙在最后一刻合拢。龙公收走龙宫，你只记下了宫灵三问的答案（道缘+1）。','bad');
+   }
+  }else{
+   S.flags.dragonPalaceClaimed=true;S.flags.longgongFavor=true;
+   if(isLT2())await lt2GainXiancai(2,'龙宫·血裔情报');
+   S.flags.daoYuan=(S.flags.daoYuan||0)+1;
+   await say('你把龙人血裔的认宫路径卖给龙公。龙公收下情报，给你两份仙材，并记下这份人情；龙宫归天庭，你没有再踏进正门。','gold');
   }
   if(!hasMark('龙宫仙蛊屋·梦境暗潮已探'))S.marks.push('龙宫仙蛊屋·梦境暗潮已探');chr('龙宫仙蛊屋·梦境暗潮');return true;
  }
@@ -14279,7 +14559,7 @@ function ensureWorldAssetState(){
  migrateLegacyFull('guwu13|kuangmanTrueInheritance','kuangman_remnant','kuangman_true_inheritance','狂蛮真传','完整传承','v2.32旧版狂蛮遗藏完整传承补全',TRUE_INHERITANCE_META.kuangman.basis,'kuangmanTrueInheritance','狂蛮真传|狂蛮遗藏·八转仙蛊屋残件','inheritance');
  migrateLegacyFull('zhenyangOuterFragment|zhenyangTowerOwned','zhenyang_outer_fragment','八十八角真阳楼','八十八角真阳楼','完整八转运道仙蛊屋','v2.32旧版真阳楼机缘补全','原著完整八转运道仙蛊屋；旧版已取得记录补全','zhenyangTowerOwned','八十八角真阳楼·核心夺取','house');
  migrateLegacyFull('successDaoTraceFragment|undefeatedBlessedLandOwned','success_dao_trace_fragment','不败福地','不败福地','完整福地及成功道痕','v2.32旧版不败福地机缘补全','原著完整不败福地及成功道痕；旧版已取得记录补全','undefeatedBlessedLandOwned','不败福地·成功道痕争夺','realm');
- migrateLegacyFull('dragonPalaceTokenShard|dragonPalaceDreamToken','龙宫梦境令牌残片','梦境令牌','梦境令牌','完整梦道仙蛊','v2.32旧版梦境令牌机缘补全','原著龙宫核心梦道仙蛊；旧版已取得记录补全','dragonPalaceDreamToken','梦境令牌|龙宫梦境令牌残片','gu');
+ migrateLegacyFull('dragonPalaceTokenShard|dragonPalaceDreamToken','梦境令牌','龙宫核心·梦道仙蛊','龙宫核心·梦道仙蛊','完整梦道仙蛊','v2.32旧版梦境令牌机缘补全','原著龙宫核心有一只未具名梦道仙蛊；旧版已取得记录按新名补全','dragonPalaceCoreGu','龙宫核心·梦道仙蛊|梦境令牌|龙宫梦境令牌残片','gu');
  migrateLegacyFull('wangtingOuterClaim|wangtingBlessedLandOwned','wangting_outer_supply','王庭福地','王庭福地','完整王庭福地','v2.32旧版王庭福地机缘补全','原著完整王庭福地；旧版已取得记录补全','wangtingBlessedLandOwned','王庭福地·完整争夺','realm');
  /* 已经由 v2.31 迁移成完整狂蛮真传的存档继续保留，不再降回残件。 */
  if(S.flags.worldAssets.kuangman_true_inheritance&&S.flags.worldAssets.kuangman_true_inheritance.owner==='玩家'){
@@ -14290,7 +14570,7 @@ function ensureWorldAssetState(){
  if(S.flags.worldAssets['王庭福地']&&S.flags.worldAssets['王庭福地'].owner==='玩家'){S.flags.wangtingBlessedLandOwned=true;if(typeof dexAdd==='function'&&typeof DEX_TABS!=='undefined')dexAdd('realm','王庭福地');}
  if(S.flags.worldAssets['不败福地']&&S.flags.worldAssets['不败福地'].owner==='玩家'){S.flags.undefeatedBlessedLandOwned=true;if(typeof dexAdd==='function'&&typeof DEX_TABS!=='undefined')dexAdd('realm','不败福地');}
  if(S.flags.worldAssets['八十八角真阳楼']&&S.flags.worldAssets['八十八角真阳楼'].owner==='玩家'){S.flags.zhenyangTowerOwned=true;if(typeof dexAdd==='function'&&typeof DEX_TABS!=='undefined')dexAdd('house','八十八角真阳楼');}
- if(S.flags.worldAssets['梦境令牌']&&S.flags.worldAssets['梦境令牌'].owner==='玩家'){S.flags.dragonPalaceDreamToken=true;if(typeof dexAdd==='function'&&typeof DEX_TABS!=='undefined')dexAdd('gu','梦境令牌');}
+ if(S.flags.worldAssets['龙宫核心·梦道仙蛊']&&S.flags.worldAssets['龙宫核心·梦道仙蛊'].owner==='玩家'){S.flags.dragonPalaceCoreGu=true;if(typeof dexAdd==='function'&&typeof DEX_TABS!=='undefined')dexAdd('gu','龙宫核心·梦道仙蛊');}
  if(S.flags.worldAssets['红莲真传']&&S.flags.worldAssets['红莲真传'].owner==='玩家'){S.flags.redLotusInheritanceOwned=true;S.flags.springAutumnSure=true;S.flags.redLotusFutureBodyFormula=true;if(typeof dexAdd==='function'&&typeof DEX_TABS!=='undefined'){dexAdd('inheritance','红莲真传');dexAdd('spec','春秋必成');}}
  if(S.flags.worldAssets['悔蛊']&&S.flags.worldAssets['悔蛊'].owner==='玩家'){S.flags.regretGuOwned=true;if(typeof dexAdd==='function'&&typeof DEX_TABS!=='undefined')dexAdd('gu','悔蛊');}
  /* v2.32：旧存档中「红莲真意」「悔蛊」标记补全为完整资产，并同步图鉴。 */
@@ -18985,7 +19265,7 @@ async function doKeyTrial(n,force){
    gate=await backRound(wtScale(w2),'王庭福地·狼群侧门｜对手：方源·常山阴（五转·奴道/血道）',async function(){
     S.flags.wangtingFang=true;S.flags.wangtingEdge=(S.flags.wangtingEdge||0)+1;S.tIdx=Math.min(8,S.tIdx+1);
     await say('你从万狼阵里杀出，方源收拢狼群退入圣宫（争夺加成+1，才情+1）。','gold');
-   },{enemyMoves:[['万狼阵',we2+10],['狼王令',we2+8],['血影',we2+7],['血手印',we2+6],['万我',we2+9],['春秋蝉·逆流',we2+4]],enemySchool:'奴道',deathName:'王庭福地·方源'});
+   },{enemyMoves:[['万狼阵',we2+10],['狼王令',we2+8],['血影',we2+7],['血手印',we2+6],['全力以赴',we2+9],['春秋蝉·逆流',we2+4]],enemySchool:'奴道',deathName:'王庭福地·方源'});
   }else{
    await say('你独自去破圣宫八层禁制。太白云生从云气里落下，人如故蛊把破碎的禁制一遍遍复原——他要先看清你值不值得放进去。','sys');
    gate=await backRound(wtScale(w2),'王庭福地·圣宫禁制｜对手：太白云生（五转·人道）',async function(){
@@ -19010,7 +19290,7 @@ async function doKeyTrial(n,force){
    tower=await backRound(wtScale(w3),'王庭福地·真阳楼五十四轮｜对手：方源·常山阴（血道/奴道/力道）',async function(){
     S.flags.wangtingFang=true;S.flags.wangtingEdge=(S.flags.wangtingEdge||0)+1;S.tIdx=Math.min(8,S.tIdx+1);
     await say('你击退方源，owner token认你为主（争夺加成+1，才情+1）。','gold');
-   },{enemyMoves:[['万狼阵',we3+10],['万我',we3+9],['血影',we3+8],['血手印',we3+7],['定仙游',we3+6],['春秋蝉·逆流',we3+4]],enemySchool:'血道',deathName:'王庭福地·方源'});
+   },{enemyMoves:[['万狼阵',we3+10],['全力以赴',we3+9],['血影',we3+8],['血手印',we3+7],['定仙游',we3+6],['春秋蝉·逆流',we3+4]],enemySchool:'血道',deathName:'王庭福地·方源'});
   }else{
    await say('马鸿运背着受伤的赵怜云往楼上跑。黑楼兰从暗涡里追出——巨阳意志说赵怜云是天外之魔，必须先杀。','bad');
    tower=await backRound(wtScale(w3),'王庭福地·护马鸿运与赵怜云｜对手：黑楼兰（力道·大力真武体）',async function(){
@@ -19027,7 +19307,7 @@ async function doKeyTrial(n,force){
   var will=await backRound(wtScale(w4),'王庭福地·圣宫第八层｜对手：巨阳意志（运道·奴道蛊/转灾蛊/定仙游）',async function(){
    S.flags.wangtingWill=true;S.flags.wangtingEdge=(S.flags.wangtingEdge||0)+1;
    S.pctMods+=ww===1?0.10:0.06;S.flags.daoYuan=(S.flags.daoYuan||0)+1;
-   await say(ww===1?'你独自打散巨阳意志的金念，转灾蛊的反噬被你硬接下来（权重+10%，争夺加成+1，道缘+1）。':'巨阳意志被三方合击打散，方源以万我压住金念，黑楼兰趁隙夺下它悬着的仙蛊（权重+6%，争夺加成+1，道缘+1）。','gold');
+   await say(ww===1?'你独自打散巨阳意志的金念，转灾蛊的反噬被你硬接下来（权重+10%，争夺加成+1，道缘+1）。':'巨阳意志被三方合击打散，方源以万狼阵压住金念，黑楼兰趁隙夺下它悬着的仙蛊（权重+6%，争夺加成+1，道缘+1）。','gold');
   },{enemyMoves:[['奴道蛊',we4+12],['转灾蛊',we4+10],['定仙游',we4+9],['万运金光',we4+8],['黄金血裔',we4+6],['意志自爆',we4+5]],enemySchool:'运道',deathName:'王庭福地·巨阳意志'});
   if(!will){await wtLose('王庭福地·圣宫第八层失败','巨阳意志自爆前把你震出圣宫，王庭归属再次悬空。');return;}
   if(ww===2)S.flags.wangtingCouple=true;
@@ -19061,8 +19341,8 @@ async function doKeyTrial(n,force){
   }else{
    var wtGu=await optW('王庭福地·最后仙蛊争夺',[['趁乱夺取定仙游蛊',55],['趁乱夺取九转智慧蛊',45]]);
    var wtGuName=wtGu===0?'定仙游':'九转智慧蛊';
-   await say('你放弃霜玉孔雀与王庭归属，转而直扑真阳楼顶。方源的万我已化作一片人影，黑楼兰的暗涡从侧面压来；你必须在混战中只夺下一件核心仙蛊。目标：'+wtGuName+'。','bad');
-   var fy=await backRound(wtScale(235),'王庭福地·最后争夺·'+wtGuName+'｜对手：方源（血道/奴道/力道·万我）',async function(){
+   await say('你放弃霜玉孔雀与王庭归属，转而直扑真阳楼顶。方源的血影与狼群已铺开，黑楼兰的暗涡从侧面压来；你必须在混战中只夺下一件核心仙蛊。目标：'+wtGuName+'。','bad');
+   var fy=await backRound(wtScale(235),'王庭福地·最后争夺·'+wtGuName+'｜对手：方源（血道/奴道/力道）',async function(){
     S.flags.wangtingFang=true;
     S.pctMods+=0.10;S.tIdx=Math.min(8,S.tIdx+1);S.dhIdx=Math.min(8,S.dhIdx+2);await wormUp(2);
     if(wtGu===0){
@@ -19071,16 +19351,16 @@ async function doKeyTrial(n,force){
      if(typeof lt2OwnGu==='function')lt2OwnGu('定仙游','王庭福地·最后仙蛊争夺');
      setWorldAssetOwner('定仙游蛊','玩家','王庭福地·最后仙蛊争夺','游戏原创历史分支；玩家在王庭混战中夺得定仙游蛊');
      S.flags.worldAssets['定仙游蛊']={id:'定仙游蛊',name:'定仙游蛊',state:'完整仙蛊',owner:'玩家',source:'王庭福地·最后仙蛊争夺',acquiredAge:S.age,basis:'玩家在王庭混战中夺得定仙游蛊'};
-     await say('你从万我的人影里穿出，定仙游蛊落入手中。你夺得了仙蛊，却放弃王庭福地本体与霜玉孔雀（权重+10%，才情+1，道心+2，完善度+2）。','gold');
+     await say('你从血影与狼群之间穿出，定仙游蛊落入手中。你夺得了仙蛊，却放弃王庭福地本体与霜玉孔雀（权重+10%，才情+1，道心+2，完善度+2）。','gold');
     }else{
      S.flags.wangtingWisdom=true;
      if(!hasMark('九转智慧蛊'))S.marks.push('九转智慧蛊');
      if(typeof lt2OwnGu==='function')lt2OwnGu('九转智慧蛊','王庭福地·最后仙蛊争夺');
      setWorldAssetOwner('九转智慧蛊','玩家','王庭福地·最后仙蛊争夺','游戏原创历史分支；玩家在王庭混战中夺得九转智慧蛊');
      S.flags.worldAssets['九转智慧蛊']={id:'九转智慧蛊',name:'九转智慧蛊',state:'完整九转仙蛊',owner:'玩家',source:'王庭福地·最后仙蛊争夺',acquiredAge:S.age,basis:'玩家在王庭混战中夺得九转智慧蛊'};
-     await say('你从万我的人影里穿出，九转智慧蛊落入手中。你夺得了九转智慧蛊，却放弃王庭福地本体与定仙游蛊（权重+10%，才情+1，道心+2，完善度+2）。','gold');
+     await say('你从血影与狼群之间穿出，九转智慧蛊落入手中。你夺得了九转智慧蛊，却放弃王庭福地本体与定仙游蛊（权重+10%，才情+1，道心+2，完善度+2）。','gold');
     }
-   },{enemyMoves:[['万我',we4+12],['万狼阵',we4+10],['血影',we4+8],['血手印',we4+7],['定仙游',we4+9],['春秋蝉·逆流',we4+4]],enemySchool:'血道',deathName:'王庭福地·方源'});
+   },{enemyMoves:[['万狼阵',we4+12],['血影',we4+10],['血手印',we4+8],['全力以赴',we4+7],['定仙游',we4+9],['春秋蝉·逆流',we4+4]],enemySchool:'血道',deathName:'王庭福地·方源'});
    if(!fy){if(typeof lt2CloseGuContest==='function')lt2CloseGuContest(wtGuName,'王庭福地·最后仙蛊争夺');await wtLose('王庭福地·最后争夺失败','你未能从方源与黑楼兰的混战中夺得目标仙蛊；王庭福地、定仙游与九转智慧蛊均未归你。');return;}
   }
   /* 成功结算：只有霜玉孔雀认主路线取得完整王庭福地；夺蛊路线只登记所选仙蛊。 */
@@ -19219,8 +19499,8 @@ async function doKeyTrial(n,force){
   S.marks.push('方源足迹·炼道大会与琅琊');chr('追索方源足迹·炼道大会与琅琊');return;
  }
  if(n==='方源足迹·影宗与东海'){
-  await say(S.flags.supreme?'义天山大战后，影宗的至尊仙胎计划被你截走。方源未能炼成至尊仙胎仙窍，却仍以谋略与分身周旋东海：龙宫现世、吴帅布局、两天联盟与异人洞天的利益纠缠并未消失，只是他少了一具最强容器，多走了许多险棋。':'义天山大战后，影宗的至尊仙胎计划改变了方源的处境；他夺得至尊仙胎蛊，炼成至尊仙胎仙窍，却也因此成为天庭与各方势力追杀的目标。其后东海龙宫现世，方源以身份伪装、谋略与盟友周旋；他还以龙人分身吴帅统领两天联盟，使龙宫、帝藏生、异人洞天与东海超级势力的利益纠缠在一起。','gold');
-  var fyd=await optW('方源足迹·影宗与东海',[['拆解影宗十绝大阵与仙胎计划',38],['追踪吴帅、龙宫与帝藏生线索',36],['研究方源如何隐匿身份避追杀',26]]);
+  await say(S.flags.supreme?'义天山大战后，影宗的至尊仙胎计划被你截走。方源未能炼成至尊仙胎仙窍，却仍以谋略与分身周旋东海：龙宫现世、两天联盟与异人洞天的利益纠缠并未消失，只是他少了一具最强容器，多走了许多险棋。':'义天山大战后，影宗的至尊仙胎计划改变了方源的处境；他夺得至尊仙胎蛊，炼成至尊仙胎仙窍，却也因此成为天庭与各方势力追杀的目标。其后东海龙宫现世，方源以身份伪装、谋略与盟友周旋；他还以龙人分身吴帅统领两天联盟，使龙宫、两天联盟、异人洞天与东海超级势力的利益纠缠在一起。','gold');
+  var fyd=await optW('方源足迹·影宗与东海',[['拆解影宗十绝大阵与仙胎计划',38],['追踪吴帅、龙宫与两天联盟线索',36],['研究方源如何隐匿身份避追杀',26]]);
   if(fyd===0){if(await rollW(45+rlm('阵道')*5+rlm('魂道')*3,'影宗大阵推演盘')){setRealm('阵道',Math.min(7,Math.max(1,rlm('阵道')+1)));S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你只推演出十绝大阵的一部分，却看清影宗为炼成至尊仙胎蛊所付出的布局——阵道+1，道缘+1。','gold');}else{S.pctMods-=0.03;await say('大阵残留杀机反噬，你带着伤势退出（权重-3%）。','bad');}}
   else if(fyd===1){if(await rollW(50+rlm('智道')*4+S.tIdx*2,'龙宫线索盘')){S.tIdx=Math.min(8,S.tIdx+1);await say('你从吴帅、龙宫与东海诸家的争夺中辨出各方真实利益，未把阶段性合作误判成永久盟约——才情+1。','good');}else{await say('龙宫核心仍被重重遮蔽，你只带回外围情报。','sys');}}
   else{if(await rollW(48+rlm('变化道')*4+S.dhIdx*2,'身份隐匿盘')){S.pctMods+=0.04;await say('你学会将身份、气息与行踪分层遮掩——权重+4%。','gold');}else{S.pctMods-=0.02;await say('天庭追踪的余波扫过你的行踪（权重-2%）。','bad');}}
@@ -19927,7 +20207,7 @@ async function doKeyTrial(n,force){
    S.flags.yiTianCoreReached=true;S.flags.yiTianCoreWon=true;S.flags.yiTianBattleFailed=false;
    S.flags.yiTianFangBeaten=true;S.flags.yiTianEdge=(S.flags.yiTianEdge||0)+1;
    await say('你击穿血神子，踏进核心阵眼——至尊仙胎蛊就在眼前！','gold');
-  },{enemyMoves:[['血神子',ev4+12],['血染征袍',ev4+8],['血手印',ev4+8],['血影',ev4+6],['血战',ev4+10],['万我大手印',ev4+12],['痛心泣血',ev4+7],['春秋蝉·逆流',ev4+4]],enemySchool:'血道',deathName:'义天山·方源'});
+  },{enemyMoves:[['血神子',ev4+12],['血脉',ev4+10],['血气',ev4+8],['血颅',ev4+6],['万我大手印',ev4+12],['龙力',ev4+8],['我力',ev4+7],['春秋蝉·逆流',ev4+4]],enemySchool:'血道',deathName:'义天山·方源'});
   if(!all){S.flags.yiTianBattleFailed=true;chr('义天山·核心阵眼失利');await say('方源以血神子贯穿你的防线，抢进核心。你未能抵达至尊仙胎蛊所在，更不具备争夺资格。','bad');return;}
   S.flags.yiTianCoreReached=true;S.flags.yiTianCoreWon=true;S.flags.yiTianBattleFailed=false;
   if(!hasMark('义天山·抵达至尊仙胎核心'))S.marks.push('义天山·抵达至尊仙胎核心');
@@ -20598,37 +20878,86 @@ async function doKeyTrial(n,force){
   return;
 }
 if(n==='梦境探索'){
-  await say('你循着一缕梦气入梦。按原著，梦境分重：第一重是别人的旧忆，第二重藏着梦魇，第三重古梦才会显出仙道杀招与古老传承。梦越深，所得越大，被梦吞掉的风险也越大。','sys');
-  var dmIn=await optW('梦境探索·入梦方式',[['以梦道引路，主动深入',42],['以智道推演梦境结构',34],['以魂道硬闯梦魇',24]]);
-  var dmBonus=dmIn===0?10:(dmIn===1?6:2),dmDeep=1;
-  var dm1=await optW('第一重·旧忆',[['翻看旧忆里的蛊方残页',40],['取走梦中散落的蛊材',34],['只记住梦的走向',26]]);
-  if(await rollW(Math.min(92,50+rlm('梦道')*5+(mengMul()-1)*8+dmBonus),'第一重·旧忆盘')){
-   if(dm1===0){S.tIdx=Math.min(8,S.tIdx+1);await say('旧忆里的蛊方残页还能拼出半式——才情+1。','gold');}
-   else if(dm1===1){await wormUp(1);await say('你在梦的边角捡到一只尚算完整的蛊虫——完善度+1。','good');}
-   else{S.dhIdx=Math.min(8,S.dhIdx+1);await say('你没有取物，只把梦的走向记下——道心+1。','good');}
-  }else{S.pctMods-=0.02;await say('第一重旧忆碎得太快，你只抓到一点残影（权重-2%）。','bad');}
-  if(S.dhIdx>=2||rlm('梦道')>=3){
-   var dm2=await optW('第二重·梦魇',[['正面斩断梦魇',40],['以梦道把梦魇化为己用',34],['退出第二重，不再深入',26]]);
-   if(dm2===2){await say('你止步于第二重，没有去碰第三重古梦——梦中的东西，未必都该拿走。','sys');}
-   else if(await rollW(Math.min(90,(dm2===0?44:40)+rlm('梦道')*5+(mengMul()-1)*8+dmBonus),'第二重·梦魇盘')){
-    dmDeep=2;
-    if(dm2===0){if(isLT2())lt2DaoGain('梦道',2000,'梦境探索·斩梦魇');else dhStep();await say('梦魇被你正面斩断，梦道残痕散在掌心——梦道道痕+2,000。','gold');}
-    else{S.dhIdx=Math.min(8,S.dhIdx+1);S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你把梦魇收作梦的一部分，道心与道缘各+1。','good');}
-   }else{S.dhIdx=Math.max(0,S.dhIdx-1);spendLife(2);await say('梦魇反扑，你从第二重跌回第一重——道心-1，寿元-2。','bad');}
-  }else{await say('你的道心还撑不住第二重，梦气在半途便散了。','bad');}
-  if(dmDeep>=2&&(S.dhIdx>=4||rlm('梦道')>=4)){
-   var dm3=await optW('第三重·古梦',[['深入古梦，取一式仙道杀招',58],['只观古梦，不取传承',42]]);
-   if(dm3===0){
-    if(await rollW(Math.min(88,38+rlm('梦道')*6+(mengMul()-1)*10+dmBonus),'第三重·古梦盘')){
-     await say('古梦在你面前展开——那是前人留下的仙道杀招库。','gold');
-     await grantDreamSpec();
-     if(isLT2())lt2DaoGain('梦道',3000,'梦境探索·第三重古梦');
-    }else{S.dhIdx=Math.max(0,S.dhIdx-1);spendLife(3);await say('古梦太重，你被压回现实——道心-1，寿元-3。','bad');}
-   }else{dhStep();S.tIdx=Math.min(8,S.tIdx+1);await say('你只观古梦不取物，把那段旧事记进心里——道心+1，才情+1。','good');}
-  }else if(dmDeep>=2){
-   await say('第三重古梦的门槛更高：道心或梦道境界不足，古梦没有为你打开。','sys');
-  }
+ var canDream=(hasSchool('梦道')||rlm('梦道')>=1);
+ var passive=(!canDream&&(hasSchool('魂道')||hasSchool('智道')));
+ if(!canDream&&!passive){
+  await say('你没有梦道手段，也没有魂道护持——梦气在你面前散开，什么也没留下。','bad');
   return;
+ }
+ await say('你循着一缕梦气入梦。'+(canDream?'梦道引路，你能选择进入哪一种梦。':'你没有梦道手段，只能被梦气卷进去。'),'sys');
+ var dreamType=1;
+ if(canDream){
+  dreamType=await optW('梦境探索·入梦',[['入自己的梦，稳妥采梦材',38],['入他人旧梦，顶替一个角色',37],['闯尊者古梦，求传承',25]]);
+ }
+ var roleSchool='梦道';
+ if(dreamType===1){
+  var roles=await optW('梦境·顶替角色',[['顶替一名剑客',28],['顶替一名丹师',26],['顶替一名阵师',24],['顶替一名巫祝',22]]);
+  roleSchool=['剑道','丹道','阵道','魂道'][roles];
+  await say('梦中本来没有你的位置。你顶替了'+['那名剑客','那名丹师','那名阵师','那名巫祝'][roles]+'，一举一动都要按他的身份来。','sys');
+ }else if(dreamType===2){
+  roleSchool=['宙道','魂道','星道'][ri(0,2)];
+  await say('古梦的主人是旧时代的蛊仙。你以旁观者的身份挤进他的梦，梦里能碰到'+roleSchool+'的旧传承。','sys');
+ }else{
+  roleSchool='梦道';
+  await say('你入自己的梦。梦里的一切都熟悉，梦材也最安全。','sys');
+ }
+ var risk=0,got=false;
+ var acts=dreamType===2
+  ?[['借梦修行，练'+roleSchool+'的境界',38],['取古梦里的仙道杀招',37],['采梦道蛊材',25]]
+  :[['借梦修行，练'+roleSchool+'的境界',40],['采梦道蛊材',35],['只记梦的走向，早点醒',25]];
+ var act=await optW('梦境·行动',acts);
+ if(act===0){
+  var trainP=Math.min(90,40+rlm('梦道')*5+rlm('魂道')*3+rlm('智道')*2+(mengMul()-1)*8);
+  if(await rollW(trainP,'梦境·借梦修行')){
+   var cap=Math.max(1,rlm(mainSchool().name)-1);
+   if(roleSchool!==mainSchool().name&&rlm(roleSchool)>=cap){
+    await say('梦里能练，但你的'+roleSchool+'已经贴近主修，再练也压不过主修——境界没有提升。','sys');
+   }else{
+    var gr=gainRealm(roleSchool,realmNeed(rlm(roleSchool)));
+    await say('你在梦里把'+roleSchool+'的路走了一遍——'+realmGainMsg(gr,''),'gold');
+    got=true;
+   }
+   if(isLT2()&&roleSchool==='梦道')lt2DaoGain('梦道',1500,'梦境探索·借梦修行');
+  }else{
+   risk+=2;
+   await say('梦里的身份开始排斥你——你练得越像，越会被梦吞进去。','bad');
+  }
+ }else if(act===1&&dreamType===2){
+  if(await rollW(Math.min(85,35+rlm('梦道')*6+(mengMul()-1)*10),'梦境·古梦传承')){
+   await grantDreamSpec();
+   if(isLT2())lt2DaoGain('梦道',3000,'梦境探索·古梦传承');
+   await say('古梦在你面前展开，前人留下的一式仙道杀招落到你手里。','gold');
+   got=true;
+  }else{
+   risk+=2;
+   await say('古梦太重，你被压回现实。','bad');
+  }
+ }else if((act===1&&dreamType!==2)||(act===2&&dreamType===2)){
+  if(await rollW(Math.min(90,50+rlm('梦道')*5+rlm('偷道')*2+(mengMul()-1)*8),'梦境·采梦道蛊材')){
+   var mc=dreamType===2?2:1;
+   if(isLT2())await lt2GainXiancai(mc,'梦境探索·梦道蛊材');
+   await say('你从梦的褶皱里采下'+mc+'份梦道蛊材（仙材+'+mc+'）。','gold');
+   got=true;
+  }else{
+   risk+=2;
+   await say('梦材一碰就散，梦气反卷上来。','bad');
+  }
+ }else{
+  await say('你没有取物，只把梦的走向记下。','sys');
+ }
+ if(risk>=2){
+  if(hasSchool('魂道')&&await rollW(55,'梦境·魂道抗迷障')){
+   S.dhIdx=Math.max(0,S.dhIdx-1);
+   await say('入情已深，好在魂道护住了你——你从迷障里挣脱，只损了一点心神（道心-1）。','good');
+  }else{
+   S.dhIdx=Math.max(0,S.dhIdx-1);
+   spendLife(2);
+   await say('你入情太深，梦境迷障合拢——道心-1，寿元-2。','bad');
+  }
+ }
+ if(!got&&risk<2)await say('梦醒时手里空空，只剩一点梦的余味。','sys');
+ if(!hasMark('梦境探索·已探'))S.marks.push('梦境探索·已探');
+ return;
 }
  if(n==='发现真传'){await findLegacy();return;}
 }
@@ -20773,67 +21102,142 @@ async function kuangmanTrue(){
  chr('获狂蛮真传');
 }
 async function findLegacy(){
- var _fyP=60+Math.min(15,(S.flags.daoYuan||0)*3); /* v1.3.4：道缘提高寻访成功率 */
- if(!(await rollW(_fyP,'寻访盘'+(S.flags.daoYuan?('（道缘加成 '+_fyP+'%）'):'')))){await say('传承线索断在半途，无功而返。','bad');return;}
- var zSecs=[['普通真传',70],['知名真传',25],['尊者真传',S.flags.yuanzhu?15:5]];
- var zi=await W('传承品阶盘','品阶由天',zSecs,{small:true});
+ var dao=(S.flags.daoYuan||0);
+ /* ══ v3.14 重做：寻访来路 → 传承品阶 → 传承取舍，三幕都有选择与代价 ══ */
+ /* 第一幕：来路 */
+ await say('真传从不摆在明处。古卷、旧闻、封禁遗府，三条路各有各的代价。','sys');
+ var way=await optW('发现真传·寻访来路',[
+  ['循古卷残页追索（稳）',45],
+  ['沿散仙旧闻打听（广）',35],
+  ['强探封禁遗府（险）',20]
+ ]);
+ var p=0,tierBias=0,wayName='';
+ if(way===0){p=72+Math.min(12,dao*2);wayName='古卷追索';}
+ else if(way===1){p=62+Math.min(14,dao*3);wayName='散仙旧闻';tierBias=1;}
+ else{p=52+Math.min(12,dao*2);wayName='强探遗府';tierBias=2;}
+ if(!(await rollW(p,'寻访盘·'+wayName+'（'+p+'%）'))){
+  if(way===2){damageLife(1);S.pctMods-=0.04;await say('禁制反噬，你带伤退出遗府，线索断在门前（寿元-1，权重-4%）。','bad');}
+  else if(way===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('旧闻零碎，拼不出完整路线；不过你在散仙之间留下了一分人情（道缘+1）。','bad');}
+  else{S.tIdx=Math.min(8,S.tIdx+1);await say('古卷只剩残页，你抄下一段行气心得便退了回来（才情+1）。','bad');}
+  return;
+ }
+ /* 第二幕：品阶 */
+ var wZun=10+(S.flags.yuanzhu?10:0)+(tierBias===2?12:0);
+ var wSage=30+(tierBias===1?10:0);
+ var wOrd=Math.max(10,100-wZun-wSage);
+ var zi=await W('传承品阶盘','品阶由天',[['普通真传',wOrd],['知名真传',wSage],['尊者真传',wZun]],{small:true});
  if(zi===0){
-  if(hasSchool('血道')&&!hasMove('血神子')&&R(0.25)){learnSpec('血神子','血道','被动');await say('遗府血池未干——血道蛊仙得【血神子】仙蛊与杀招！','gold');}
-  else if(R(0.30)){var be2=grantBatchSpec();if(be2)await say('遗府石壁留有秘传——习得【'+be2.name+'】（'+be2.school+'）！','gold');else learnXian(mainSchool().name);}
-  else if(R(0.5))learnXian(mainSchool().name);else mainSchool().realm=Math.min(7,mainSchool().realm+1);
-  await say('六七转蛊仙遗府——习得杀招一式或境界+1。','good');
+  await say('遗府里只余六七转蛊仙的散碎传承，值不得你停下太久。','sys');
+  var mySchs=(S.schools||[]).map(function(s){return s&&s.name;}).filter(Boolean);
+  if(!mySchs.length)mySchs=[mainSchool().name];
+  var gotP=false;
+  while(mySchs.length&&!gotP){
+   var spI=Math.floor(RNG()*mySchs.length),spSc=mySchs.splice(spI,1)[0];
+   if(learnXian(spSc)){gotP=true;await say('残篇里有一式'+spSc+'仙道杀招，你顺手收下。','good');}
+  }
+  if(!gotP){
+   var beP=grantBatchSpec();
+   if(beP)await say('石壁留有秘传——习得【'+beP.name+'】（'+beP.school+'）！','gold');
+   else{mainSchool().realm=Math.min(7,mainSchool().realm+1);await say('杀招已被你学尽，残篇只补全了一层境界。','good');}
+  }
+  chr('得普通真传');
  }else if(zi===1){
-  /* v1.1.5：知名真传须过具名前置表（未达剧情节点者不入池） */
+  /* 知名真传：具名前置与来源时代仍照旧过滤 */
   var sagePool=SAGES.filter(function(x){return legacyGatePass(x[0])&&legacySourceEraAllowed(x[0]);});
   if(!sagePool.length){
-   /* v1.69：时代内没有合资格知名真传时，不得回退到未过滤的未来人物名单。 */
-   learnXian(mainSchool().name);
-   await say('当前时代尚无可寻访的知名真传人物——你从遗府残篇中领悟了本流派的一式仙道杀招。','good');
+   if(learnXian(mainSchool().name))await say('当前时代没有合资格的知名真传；你从遗府残篇中悟出一式'+mainSchool().name+'仙道杀招。','good');
+   else{mainSchool().realm=Math.min(7,mainSchool().realm+1);await say('残篇无名无姓，只够补全你一层境界（境界+1）。','good');}
   }else{
-   var sage=pick(sagePool),sc=sage[1];
-   if(sage[0]==='薄青'){ await boqingTrue(); } /* v1.2.9：薄青真传重制（60% 判定 + 奖励库抽二） */
-   else{
-    if(!hasSchool(sc))S.schools.push({name:sc,g:'攻',dir:'攻',realm:1});
-    S.schools.forEach(function(s){if(s.name===sc)s.realm=Math.min(7,s.realm+1);});
-    learnXian(sc,sage[0]+'·'+sc+'诀');
-    if(sage[0]==='血海老祖'){if(!hasMark('血海真传'))S.marks.push('血海真传');await say('血道路径已开——此后血道相关事件权重将大幅上浮。','gold');log('路线权重：血海真传 → 血道线↑','sys');}
-    if(sage[0]==='血海老祖'&&hasSchool('血道')&&!hasMove('血神子')&&R(0.6)){learnSpec('血神子','血道','被动');await say('血海真传灌顶——血道蛊仙得【血神子】（六转·占格不被抽中，每场额外加一次普攻权重）！','gold');}
-    await say('知名真传【'+sage[0]+'】——境界+1，习得招牌杀招！','gold');chr('得'+sage[0]+'真传');
+   var sagePick=await W('传承盘','抽取真传归属',sagePool.map(function(x){return [x[0],1];}),{small:true});
+   var sage=sagePool[sagePick],sc=sage[1];
+   await say('传承盘落定——【'+sage[0]+'】的'+sc+'真传。','gold');
+   var SAGE_PACK={
+    '薄青':{move:'五指全心剑',dir:'攻',btxt:'道心+1',bonus:function(){S.dhIdx=Math.min(8,S.dhIdx+1);}},
+    '血海老祖':{move:'血神子',dir:'被动',btxt:'道心+1',bonus:function(){S.dhIdx=Math.min(8,S.dhIdx+1);}},
+    '白相':{move:'白相',dir:'防',btxt:'寿元+5',bonus:function(){extendLife(5);}},
+    '万寿娘子':{move:'电炼',dir:'增',btxt:'寿元+10',bonus:function(){extendLife(10);}},
+    '秦百胜':{move:'魂压',dir:'控',btxt:'道心+1',bonus:function(){S.dhIdx=Math.min(8,S.dhIdx+1);}},
+    '黑凡':{move:'度日如年',dir:'控',btxt:'完善度+1',bonus:function(){S.wormIdx=(S.wormIdx||0)+1;}},
+    '太白云生':{move:'人如故',dir:'防',btxt:'道心+1',bonus:function(){S.dhIdx=Math.min(8,S.dhIdx+1);}},
+    '东方长凡':{move:'万星萤火',dir:'攻',btxt:'才情+1',bonus:function(){S.tIdx=Math.min(8,S.tIdx+1);}}
+   };
+   var pk=SAGE_PACK[sage[0]]||null;
+   if(!hasSchool(sc)){var sMeta=(SCHOOLS.filter(function(z){return z[0]===sc;})[0]||['','攻']);S.schools.push({name:sc,g:sMeta[1],dir:sMeta[1],realm:1});}
+   S.schools.forEach(function(x){if(x.name===sc)x.realm=Math.min(7,x.realm+1);});
+   if(!hasMark(sage[0]+'真传'))S.marks.push(sage[0]+'真传');
+   await say('【'+sc+'】境界+1，真传印记落定。','gold');
+   if(pk){
+    if(pk.move==='五指全心剑'){
+     if(!hasMove('五指全心剑'))addMove({name:'五指全心剑',t:'wu',dir:'攻',school:'剑道',wu:0,origin:'canon'});
+     else if(!hasMove('剑痕索命'))learnSpec('剑痕索命','剑道');
+    }else if(pk.move==='血神子'){
+     if(!hasMove('血神子'))learnSpec('血神子','血道','被动');
+    }else if(!hasMove(pk.move)){
+     learnSpec(pk.move,sc,pk.dir);
+    }
+    await say('你承接【'+pk.move+'】——'+sage[0]+'的招牌杀招落在杀招盘上。','gold');
+    pk.bonus();
+    await say('另有一份真传余泽：'+pk.btxt+'。','good');
    }
+   chr('得'+sage[0]+'真传');
+   log('路线权重：'+sage[0]+'真传 → '+sc+'线↑','sys');
   }
  }else{
+  /* 尊者真传：只用此前时代的尊者遗产，且仍过专属门控；先过考验，再谈传承 */
   var pool=[];for(var i=0;i<S.eraIdx;i++)pool.push(ERAS[i]);
-  if(!pool.length){
-   await say('时代所限，尊者传承不可得，退而求知名真传。','bad');
-   var sp2=SAGES.filter(function(x){return legacyGatePass(x[0])&&legacySourceEraAllowed(x[0]);});
-   if(!sp2.length){
-    /* v1.69：最早时期没有已存在的知名真传人物，改给本流派普通传承。 */
-    learnXian(mainSchool().name);
-    await say('时代尚早，后世知名真传尚未出现。你只从眼前遗府中得到本流派的一式传承。','good');
-   }else{
-    var sage2=pick(sp2);
-    if(!hasSchool(sage2[1]))S.schools.push({name:sage2[1],g:'攻',dir:'攻',realm:1});
-    S.schools.forEach(function(s){if(s.name===sage2[1])s.realm=Math.min(7,s.realm+1);});
-    learnXian(sage2[1],sage2[0]+'·'+sage2[1]+'诀');
-   }
+  var pool2=pool.filter(function(z){return legacyGatePass(z)&&legacySourceEraAllowed(z);});
+  if(!pool2.length){
+   if(learnXian(mainSchool().name))await say('此前时代的尊者传承尚未满足前置；你从遗府残篇中悟出一式'+mainSchool().name+'仙道杀招。','good');
+   else{mainSchool().realm=Math.min(7,mainSchool().realm+1);await say('残念不肯现身，你只从残篇中补全一层境界（境界+1）。','good');}
   }else{
-   /* v1.1.8【彩蛋真传】：尊者真传子层 1% 命中 → 跳过考验直接发奖 */
-   if(R(EGG_TRUE_TOTAL/100)){await grantEggTrue();await swordCheck();return;}
-   /* v1.70：只检查此前时代的尊者遗产与其专属剧情门控；绝不在候选为空时回退到原始 pool。 */
-   var pool2=pool.filter(function(z){return legacyGatePass(z)&&legacySourceEraAllowed(z);});
-   if(!pool2.length){
-    learnXian(mainSchool().name);
-    await say('此前时代的尊者真传尚未满足传承前置。你从遗府残篇中领悟了本流派的一式仙道杀招。','good');
+   var zunPick=await W('传承盘','抽取真传归属',pool2.map(function(x){return [x,1];}),{small:true});
+   var zun=pool2[zunPick];
+   var zunSrc=(zun==='幽魂魔尊')?'分魂':'残念';
+   await say('传承盘落定——【'+zun+'】的尊者真传。','gold');
+   var zn=await optW('尊者真传·取舍',[
+    ['承接传承，受其考验',60],
+    ['只参残卷，不求完整传承',30],
+    ['退出，不沾尊者因果',10]
+   ]);
+   if(zn===2){S.dhIdx=Math.min(8,S.dhIdx+1);await say('你退了出去（道心+1）。','good');}
+   else if(zn===1){
+    if(mainSchool().realm<7)mainSchool().realm=Math.min(7,mainSchool().realm+1);
+    if(!learnXian(mainSchool().name))S.tIdx=Math.min(8,S.tIdx+1);
+    await say('你只参透残卷一层，'+mainSchool().name+'境界+1；完整'+zunSrc+'仍沉在深处。','good');
    }else{
-    var zun=pick(pool2);
-    if(zun==='狂蛮魔尊'){ await kuangmanTrue(); } /* v1.2.9：狂蛮真传重制（奖励库四项抽二·抽后移除） */
-    else{
-     mainSchool().realm=Math.min(7,mainSchool().realm+2);
-     var spList=ZUN_SPEC[zun];
-     if(spList){var got=null;spList.forEach(function(x){if(!got&&!hasMove(x))got=x;});if(got)learnSpec(got,mainSchool().name);}
-     else learnXian(mainSchool().name);
-     if(zun==='幽魂魔尊'&&!hasMark('幽魂真传')){S.marks.push('幽魂真传');await say('魂道路径已开——此后魂道相关事件权重将大幅上浮。','gold');log('路线权重：幽魂真传 → 魂道线↑','sys');}
-     await say('尊者残念传承【'+zun+'】——境界+2，特殊仙道杀招加身！','gold');chr('得'+zun+'真传');
+    var zOk=false;
+    if(zun==='盗天魔尊'&&isTM()){
+     zOk=true;
+     await say('传承考验——盗天残念认出同为天外之魔的你，此关直接放行。','gold');
+    }else{
+     var testP=Math.min(85,55+mainSchool().realm*3+S.dhIdx*2);
+     zOk=await rollW(testP,'传承考验（'+testP+'%）');
+     if(!zOk){S.pctMods-=0.05;S.dhIdx=Math.max(0,S.dhIdx-1);await say('考验未过，你被'+zunSrc+'推出传承之地（权重-5%，道心-1）。','bad');}
+    }
+    if(zOk&&zun==='幽魂魔尊'){
+     var posP=Math.min(88,40+rlm('魂道')*8+S.dhIdx*4);
+     await say('考验才过，幽魂分魂忽然反扑——它要夺舍。','bad');
+     if(!(await rollW(posP,'幽魂分魂·夺舍盘（'+posP+'%）'))){
+      await say('分魂钻进识海，你的意识被一寸寸挤灭……','bad');
+      await ending('幽魂分魂·夺舍','幽魂没有传人，只有下一具身体。');
+     }
+     await say('你稳住识海，把分魂碾碎——从溃散的魂念里，幽魂真传落到你手里。','gold');
+    }
+    if(zOk){
+     if(zun==='狂蛮魔尊'){await kuangmanTrue();}
+     else if(zun!=='幽魂魔尊'&&zun!=='盗天魔尊'&&R(EGG_TRUE_TOTAL/100)){await grantEggTrue();}
+     else{
+      mainSchool().realm=Math.min(7,mainSchool().realm+2);
+      var spList=ZUN_SPEC[zun],got=null;
+      if(spList){spList.forEach(function(x){if(!got&&!hasMove(x)&&specEraAllowed(x))got=x;});if(got){learnSpec(got,mainSchool().name);if(!hasMove(got))got=null;}}
+      if(!got){
+       if(!learnXian(mainSchool().name))S.tIdx=Math.min(8,S.tIdx+1);
+       await say('尊者'+zunSrc+'传承【'+zun+'】——不见招牌杀招，只余推演：'+mainSchool().name+'境界+2。','gold');
+      }else await say('尊者'+zunSrc+'传承【'+zun+'】——境界+2，特殊仙道杀招加身！','gold');
+      if(zun==='幽魂魔尊'&&!hasMark('幽魂真传')){S.marks.push('幽魂真传');await say('魂道路径已开——此后魂道相关事件权重将大幅上浮。','gold');log('路线权重：幽魂真传 → 魂道线↑','sys');}
+      if(zun==='盗天魔尊'&&!hasMark('盗天真传')){S.marks.push('盗天真传');await say('偷道路径已开——此后盗天相关事件权重将大幅上浮。','gold');log('路线权重：盗天真传 → 偷道线↑','sys');}
+      chr('得'+zun+'真传');
+     }
     }
    }
   }
@@ -21051,6 +21455,10 @@ async function dragonBattle(opts){
     if(dm[0]==='随身闪')st.P-=150;
     else if(dm[0]==='九龙纹护身')st.P-=180;
     else if(dm[0]==='龙御上宾')st.dragonX=true;
+    else if(dm[0]==='澄龙澈瞳')st.Dmult*=0.85;
+    else if(dm[0]==='自转游龙气墙')st.P-=200;
+    else if(dm[0]==='紫金龙形气劲')dragonAdds+=60;
+    else if(dm[0]==='龙门')st.P-=100;
    });
   }
   var cn=CNT_W[S.tIdx];
@@ -22805,11 +23213,11 @@ ensureRegionTravelRegistered(); /* v2.50：游历事件图鉴清单登记 */
 var DEX_EVENT_CROSS_KIND=['红莲残瓣','光阴渡口','元莲画意','断桥夜渡','专心修炼','完善蛊虫','外出游历','研习流派'];
 var DEX_HOUSES=['八十八角真阳楼','龙宫'];
 var DEX_REALMS=['王庭福地','狐仙福地','不败福地','南疆梦境资源点','红莲石莲岛'];
-var DEX_REALM_META={'王庭福地':{basis:'原著明确内容：巨阳仙尊留下的王庭福地',hint:'完整洞天福地。旧版外围争夺记录在 v2.32 补全为完整归属；新存档须通过核心争夺取得。'},'狐仙福地':{basis:'原著明确内容：白狐仙子遗留、坐落中洲天梯山的六转福地',hint:'完整六转福地。须在方源同阶段窗口开启时抢先完成地灵三问、认主与守地；方源足迹先至则窗口关闭。'},'不败福地':{basis:'原著明确内容：炼道大会相关的不败福地及成功道痕',hint:'完整福地及其中完整成功道痕。旧版已取得残印记录在 v2.32 补全为完整机缘；新存档须通过核心争夺取得。'},'南疆梦境资源点':{basis:'游戏原创分支：南疆梦境战场中的一处完整梦境资源点',hint:'完整梦境资源点控制权，不是原著具名洞天、仙蛊或仙蛊屋；需在南疆梦境战场连续赢下外围阵战与核心争夺。'},'红莲石莲岛':{basis:'原著明确内容：红莲魔尊留在光阴长河的石莲岛',hint:'完整红莲石莲岛。须完成石莲岛真传争夺；取得后作为福地本体进入战场支援，不把单件悔蛊或梦境令牌写成整座岛易主。'}};
+var DEX_REALM_META={'王庭福地':{basis:'原著明确内容：巨阳仙尊留下的王庭福地',hint:'完整洞天福地。旧版外围争夺记录在 v2.32 补全为完整归属；新存档须通过核心争夺取得。'},'狐仙福地':{basis:'原著明确内容：白狐仙子遗留、坐落中洲天梯山的六转福地',hint:'完整六转福地。须在方源同阶段窗口开启时抢先完成地灵三问、认主与守地；方源足迹先至则窗口关闭。'},'不败福地':{basis:'原著明确内容：炼道大会相关的不败福地及成功道痕',hint:'完整福地及其中完整成功道痕。旧版已取得残印记录在 v2.32 补全为完整机缘；新存档须通过核心争夺取得。'},'南疆梦境资源点':{basis:'游戏原创分支：南疆梦境战场中的一处完整梦境资源点',hint:'完整梦境资源点控制权，不是原著具名洞天、仙蛊或仙蛊屋；需在南疆梦境战场连续赢下外围阵战与核心争夺。'},'红莲石莲岛':{basis:'原著明确内容：红莲魔尊留在光阴长河的石莲岛',hint:'完整红莲石莲岛。须完成石莲岛真传争夺；取得后作为福地本体进入战场支援，不把单件悔蛊或龙宫核心仙蛊写成整座岛易主。'}};
 var DEX_INHERITANCES=['红莲真传','狂蛮真传'];
 var DEX_INHERITANCE_META={'红莲真传':{basis:'原著明确内容：红莲魔尊留在光阴长河石莲岛的完整真传',hint:'完整真传包含红莲真意、大量宙道仙材、以春秋蝉为核心的仙道杀招与蛊方、春秋必成杀招及未来身杀招；悔蛊原属红莲真传，后续在苍蓝龙鲸洞天镇魔悔哭海出现，须另行取得完整仙蛊本体。玩家必须成功登岛并赢得核心争夺。'},'狂蛮真传':{basis:'原著明确内容：狂蛮魔尊留下的多处真传；玩家取得路径为游戏原创分支',hint:'完整狂蛮真传记录。旧版已经取得的「狂蛮遗藏仙蛊屋残件」持有记录在 v2.32 补全为完整狂蛮真传；新存档需通过狂蛮真传事件取得，不再把仙蛊屋残件当作最终奖励。'}};
-var DEX_IMMORTAL_GU=['梦境令牌','悔蛊','定仙游','九转智慧蛊','慧剑蛊','扇风蛊','江山如故'];
-var DEX_IMMORTAL_GU_META={'梦境令牌':{basis:'原著明确内容：龙宫核心梦道仙蛊',hint:'完整梦道仙蛊，属于龙宫核心仙蛊之一。成功突破龙宫核心禁制并赢得争夺后，记录完整仙蛊本体归属；旧版已取得的令牌残片记录在 v2.32 补全为完整仙蛊；不自动等同获得整座龙宫仙蛊屋。'},'悔蛊':{basis:'原著明确内容＋合理推断：八转仙蛊悔蛊属于红莲真传；后续在苍蓝龙鲸洞天镇魔悔哭海出现',hint:'完整八转仙蛊本体。红莲真传原有内容包含悔蛊，但原著后续在苍蓝龙鲸洞天镇魔悔哭海中出现；本游戏通过独立路线取得完整仙蛊本体，不在石莲岛战斗中凭空发放。'},'定仙游':{basis:'原著明确内容：六转宇道仙蛊，王庭福地与三叉山均有争夺',hint:'完整六转宇道仙蛊。持有后解锁核心杀招「定仙游」；同一局只判一次争夺，失败即关闭。'},'九转智慧蛊':{basis:'原著明确内容：九转智道仙蛊，王庭福地最后争夺',hint:'完整九转智道仙蛊。原著效用为开智激发灵感（智慧光晕），没有具名战斗杀招；本版只登记本体与图鉴，不硬造战斗招式。'},'慧剑蛊':{basis:'原著明确内容：八转剑道仙蛊，薄青真传三宝之一',hint:'完整八转剑道仙蛊。持有后解锁核心杀招「慧剑斩情」，并保留原有剑道杀招+20%效果。'},'扇风蛊':{basis:'原著明确内容：八转风道仙蛊，武庸所有',hint:'完整八转风道仙蛊。武庸具名风道杀招（送友风、无穷风等）是否以扇风蛊为核心尚无确证；本版只登记本体，不硬造招式。'},'江山如故':{basis:'原著明确内容：六转宙道仙蛊，太白云生所有，可将风水福地恢复到一定时间以前',hint:'完整六转宙道仙蛊。原著用途为福地回溯，不作战斗复合杀招；本版只登记本体与图鉴，不硬造战斗招式。'}};
+var DEX_IMMORTAL_GU=['龙宫核心·梦道仙蛊','悔蛊','定仙游','九转智慧蛊','慧剑蛊','扇风蛊','江山如故'];
+var DEX_IMMORTAL_GU_META={'龙宫核心·梦道仙蛊':{basis:'原著明确内容：龙宫核心有一只未具名梦道仙蛊',hint:'完整梦道仙蛊。原著没有给它具名；取得龙宫核心或趁龙公破梦截取后登记本体。旧版梦境令牌记录在 v2.32 补全为本体；单件仙蛊不自动等同整座龙宫。'},'悔蛊':{basis:'原著明确内容＋合理推断：八转仙蛊悔蛊属于红莲真传；后续在苍蓝龙鲸洞天镇魔悔哭海出现',hint:'完整八转仙蛊本体。红莲真传原有内容包含悔蛊，但原著后续在苍蓝龙鲸洞天镇魔悔哭海中出现；本游戏通过独立路线取得完整仙蛊本体，不在石莲岛战斗中凭空发放。'},'定仙游':{basis:'原著明确内容：六转宇道仙蛊，王庭福地与三叉山均有争夺',hint:'完整六转宇道仙蛊。持有后解锁核心杀招「定仙游」；同一局只判一次争夺，失败即关闭。'},'九转智慧蛊':{basis:'原著明确内容：九转智道仙蛊，王庭福地最后争夺',hint:'完整九转智道仙蛊。原著效用为开智激发灵感（智慧光晕），没有具名战斗杀招；本版只登记本体与图鉴，不硬造战斗招式。'},'慧剑蛊':{basis:'原著明确内容：八转剑道仙蛊，薄青真传三宝之一',hint:'完整八转剑道仙蛊。持有后解锁核心杀招「慧剑斩情」，并保留原有剑道杀招+20%效果。'},'扇风蛊':{basis:'原著明确内容：八转风道仙蛊，武庸所有',hint:'完整八转风道仙蛊。武庸具名风道杀招（送友风、无穷风等）是否以扇风蛊为核心尚无确证；本版只登记本体，不硬造招式。'},'江山如故':{basis:'原著明确内容：六转宙道仙蛊，太白云生所有，可将风水福地恢复到一定时间以前',hint:'完整六转宙道仙蛊。原著用途为福地回溯，不作战斗复合杀招；本版只登记本体与图鉴，不硬造战斗招式。'}};
 var DEX_HOUSE_META={
  '八十八角真阳楼':{basis:'原著明确内容：巨阳仙尊布置、长毛老祖参与炼制的八转运道仙蛊屋',hint:'完整八转运道仙蛊屋。玩家必须完成王庭福地前置与核心禁制、运道试炼，胜利后才记录本体归属；旧版已经取得的真阳楼拓片记录在 v2.32 补全为完整本体。'}
 };
@@ -24273,8 +24681,8 @@ function on(id,ev,fn){var el=$(id);if(el)el.addEventListener(ev,fn);}
 function syncRig(){
  if(CUR_SP&&!CUR_SP._locked){
   CUR_SP._rig=null;
-  for(var k=0;k<CUR_SP.secs.length;k++){var el=CUR_SP.secs[k]._el;if(!el)continue;el.classList.remove('rigSel');if(RIG_ON)el.classList.add('rigAble');else el.classList.remove('rigAble');}
-  var rm=$('resMain');if(rm)rm.textContent=RIG_ON?'点盘面扇区，指定落点':'';
+  for(var k=0;k<CUR_SP.secs.length;k++){var el=CUR_SP.secs[k]._el;if(!el)continue;el.classList.remove('rigSel');if(RIG_ON&&!CUR_SP._noRig)el.classList.add('rigAble');else el.classList.remove('rigAble');}
+  var rm=$('resMain');if(rm)rm.textContent=RIG_ON?(CUR_SP._noRig?'战斗盘不可准定':'点盘面扇区，引导落点'):'';
  }
 }
 on('autoBtn','click',function(){AUTO=!AUTO;if(AUTO)RIG_ON=false;if(AUTO)log('AUTO 已开——春秋蝉暂不可用；需要逆流请先关 AUTO','sys');try{persistUxPrefs();}catch(e){}syncRig();syncToggles();}); /* v1.4.13：开 AUTO 强制关指定（互斥） */
