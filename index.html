@@ -100,8 +100,17 @@ html,body{max-width:100%;overflow-x:hidden}body{-webkit-tap-highlight-color:tran
 #logCard{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px}
 #logCard h3{font-size:15px;margin:14px 0 6px;color:#6B6455;letter-spacing:2px}
 #logCard .chronLine{font-size:13.5px;line-height:1.9;color:#4A4436}
-#achvOverlay,#dexOverlay,#chgOverlay{position:fixed;inset:0;background:rgba(245,241,232,.985);z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 16px 60px}
-#achvOverlay.hidden,#dexOverlay.hidden,#chgOverlay.hidden{display:none}
+/* v3.20：游戏手册浮层 */
+#manualCard{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+#manualCard h3{font-size:15px;margin:0 0 10px;color:#6B6455;letter-spacing:2px;text-align:center}
+#manualCard h4{font-size:13.5px;margin:16px 0 4px;color:#8A6D1F;letter-spacing:1px}
+#manualCard p{font-size:13px;line-height:1.9;color:#4A4436;margin:3px 0}
+#manualCard ul{padding-left:18px;margin:3px 0}
+#manualCard li{font-size:13px;line-height:1.85;color:#4A4436;margin:1px 0}
+#manualCard b{color:#161616}
+#manualClose{display:block;margin:18px auto 0;border:none;border-radius:999px;background:#3A3A3A;color:#fff;padding:10px 22px;font-size:14px}
+#achvOverlay,#dexOverlay,#chgOverlay,#manualOverlay{position:fixed;inset:0;background:rgba(245,241,232,.985);z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 16px 60px}
+#achvOverlay.hidden,#dexOverlay.hidden,#chgOverlay.hidden,#manualOverlay.hidden{display:none}
 /* v2.79 中途存档续玩：启动时若有未完成存档，先让玩家选择继续或新开 */
 #resumeOverlay{position:fixed;inset:0;background:rgba(245,241,232,.985);z-index:65;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:30px 16px 60px}
 #resumeOverlay.hidden{display:none}
@@ -624,8 +633,8 @@ html.perf-low #logCard{
 
 /* —— 浮层 / 卡片 —— */
 .theme-star #overlay{background:rgba(8,11,20,.84);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1)}
-.theme-star #logOverlay,.theme-star #achvOverlay,.theme-star #dexOverlay{background:rgba(8,11,20,.95)}
-.theme-star #endCard,.theme-star #logCard,.theme-star #achvCard,.theme-star #dexCard{
+.theme-star #logOverlay,.theme-star #achvOverlay,.theme-star #dexOverlay,.theme-star #manualOverlay{background:rgba(8,11,20,.95)}
+.theme-star #endCard,.theme-star #logCard,.theme-star #achvCard,.theme-star #dexCard,.theme-star #manualCard{
   background:linear-gradient(160deg,rgba(28,36,56,.96),rgba(15,21,35,.96));
   border-color:rgba(212,175,55,.34);
   box-shadow:0 28px 70px rgba(0,0,0,.62),var(--glass-inset);
@@ -642,7 +651,7 @@ html.perf-low #logCard{
 .theme-star #endSeed .seedLine{color:var(--ink)}
 .theme-star #endSeed .seedLine b{color:var(--gold-hi)}
 .theme-star #endSeed .seedHint{color:var(--faint)}
-.theme-star #logCard h3,.theme-star #achvCard h3,.theme-star #dexCard h3{color:var(--gold)}
+.theme-star #logCard h3,.theme-star #achvCard h3,.theme-star #dexCard h3,.theme-star #manualCard h3{color:var(--gold)}
 .theme-star #logCard .chronLine{color:#C9C1B1}
 .theme-star #logList{color:var(--faint)}
 .theme-star #achvCard .achvLine,.theme-star #dexCard .achvLine{color:var(--ink);border-bottom-color:rgba(212,175,55,.14)}
@@ -668,8 +677,11 @@ html.perf-low #logCard{
   box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 26px rgba(212,175,55,.16),inset 0 1px 0 rgba(255,255,255,.45);
 }
 .theme-star #shareStatus,.theme-star #endShareStatus{color:var(--faint)}
-.theme-star #logClose,.theme-star #achvClose,.theme-star #dexClose{background:linear-gradient(180deg,#E8C56A,#C79A2E) !important;color:#0B0F1A !important}
-.theme-star #logClose,.theme-star #achvClose,.theme-star #dexClose{font-weight:700}
+.theme-star #logClose,.theme-star #achvClose,.theme-star #dexClose,.theme-star #manualClose{background:linear-gradient(180deg,#E8C56A,#C79A2E) !important;color:#0B0F1A !important}
+.theme-star #logClose,.theme-star #achvClose,.theme-star #dexClose,.theme-star #manualClose{font-weight:700}
+.theme-star #manualCard h4{color:var(--gold)}
+.theme-star #manualCard p,.theme-star #manualCard li{color:#C9C1B1}
+.theme-star #manualCard b{color:var(--gold-hi)}
 
 /* —— 焦点 / 滚动条 —— */
 .theme-star button:focus-visible,.theme-star select:focus-visible,.theme-star input:focus-visible{outline-color:rgba(232,197,106,.62)}
@@ -879,7 +891,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
 
 <div data-page-node-id="06MTSHCl9lMlhPRJB4sDDG" aria-hidden="true" id="bg"></div>
 <div data-page-node-id="q1OWYMl8C4Ivh3yFb5luMb" id="app">
-  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.17</span></div>
+  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.19</span></div>
   <div data-page-node-id="zA4TCOj4tPyemP5tqiqLWv" id="hud"></div>
 <div data-page-node-id="VezGIic3BKOD9HGorTILJx" id="tyRow"><span data-page-node-id="LWCgYCasIDqlVTD1AKoA5A" class="hudLabel"><!--pnid:3osUvEDpzj1CT9pc6L7eT1-->天意</span><span data-page-node-id="nh5ce8RaGqzS8UaAzbu6HU" id="tyNow">—</span></div>
   <div data-page-node-id="NE7Yz09BPRBUh4meKBxH15" id="sayBox" class=""></div>
@@ -909,7 +921,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
     <button class="opSide" id="rigBtn" title="未得春秋蝉，定不得落点" disabled="">准定</button>
     <button data-page-node-id="i5bPhGSS9AYtg3x7kv27aI" class="opSide" id="chronBtn" title="查看履历"><!--pnid:llNnjnwe5knQnqzVuMRDfH-->履历</button>
     <button class="opSide" id="achvBtn" title="成就：查看已解锁/未解锁成就（跨局累计）">成就</button>
-    <button class="opSide" id="dexBtn" title="图鉴：杀招/结局/事件/时代收录进度（跨局累计）">图鉴</button> <button class="opSide" id="lt2Btn" title="本世总览：仙材/仙蛊/福地/天劫/人物线/可推进因果（仅炼天第二世）" style="display:none">本世</button> <button class="opSide" id="moreBtn" title="更多：分享游戏文件 / 操作提示 / AUTO 自动模式">更多</button>
+    <button class="opSide" id="dexBtn" title="图鉴：杀招/结局/事件/时代收录进度（跨局累计）">图鉴</button> <button class="opSide" id="manualBtn" title="手册：系统说明与新手提示">手册</button> <button class="opSide" id="lt2Btn" title="本世总览：仙材/仙蛊/福地/天劫/人物线/可推进因果（仅炼天第二世）" style="display:none">本世</button> <button class="opSide" id="moreBtn" title="更多：分享游戏文件 / 操作提示 / AUTO 自动模式">更多</button>
    
     <button class="opSide" id="life2Btn" title="直接以「炼天第二世」开局：跳过时代盘与方源世数盘，其余出身与属性照常抽取" style="width:auto;min-width:52px;border-radius:999px;padding:0 10px;font-size:12px">第二世</button>
     <button class="opSide on" id="voiceBtn" title="人声播报：开">播报</button>
@@ -926,6 +938,86 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
 <div class="hidden" id="lt2Overlay"><div id="lt2Card"><h3>本世总览 <span id="lt2Sub"></span></h3><div id="lt2Body"></div><button id="lt2Close" style="display:block; margin:18px auto 0; border:none; border-radius:999px; background:#3A3A3A; color:#fff; padding:10px 22px; font-size:14px">关 闭</button></div></div>
 <div class="hidden" id="chgOverlay"><div id="chgCard"><h3>更新日志 <span class="chgVer" id="chgVer"></span></h3><div id="chgList"></div><button id="chgClose" style="display:block; margin:18px auto 0; border:none; border-radius:999px; background:#3A3A3A; color:#fff; padding:10px 22px; font-size:14px">关 闭</button></div></div>
 <div class="hidden" id="dexOverlay"><div id="dexCard"><h3>图鉴 <span id="dexCnt"></span></h3><div id="dexTabs"></div><div id="dexList"></div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px"><button id="saveExportBtn2" class="opSide" style="width:auto;min-width:92px;height:40px;border-radius:999px;padding:0 14px" title="导出成就与图鉴存档（Base64）">导出存档</button><button id="saveImportBtn2" class="opSide" style="width:auto;min-width:92px;height:40px;border-radius:999px;padding:0 14px" title="导入成就与图鉴存档">导入存档</button></div><button id="dexClose" style="display:block; margin:18px auto 0; border:none; border-radius:999px; background:#3A3A3A; color:#fff; padding:10px 22px; font-size:14px">关 闭</button></div></div>
+<div class="hidden" id="manualOverlay"><div id="manualCard"><h3>游 戏 手 册</h3>
+<h4>一、这一局在玩什么</h4>
+<p>先抽时代、出身、资质、才情与流派，从凡人一路修到升仙、成尊。炼天第二世会沿原著时间线走；其他时代走各自的游历与历练。这页不讲设定，只讲怎么玩、哪里容易踩坑。</p>
+<h4>二、转盘、准定与春秋蝉</h4>
+<ul>
+<li><b>开转</b>：点按钮、点盘面、按回车或空格都行。抽完不想看慢动画，就点「跳过」，或者再按一次回车/空格。</li>
+<li><b>准定（指定落点）不是万能的</b>。战斗盘直接禁用，点盘面只会提示「战斗盘不可准定」；AUTO 开着时也不给用。普通过程盘的准定只是加权引导，会把你选的方向往 65% 偏，仍然可能歪，消耗 1 次蝉力。</li>
+<li><b>命运盘准定有失败率</b>：残蝉 50%、完蝉 35%、清天意 20% 会把落点挪走，失败只扣 1 次蝉力。红莲真传的「春秋必成」可以必中，但一次要吃 3 次蝉力。</li>
+<li><b>逆流</b>：普通盘抽完能重抽，按 R 同效。战斗盘只有摇出「落败」才给逆流，每场限一次，消耗 1 次蝉力并额外耗 1 年寿；义天山、宿命大战、龙宫这类关键战不给逆流。已经准定过的盘不再让你重抽。</li>
+<li><b>春秋蝉</b>：每局 3 次，拿到就补满。只有天外之魔出身或道缘显化能给。</li>
+<li><b>蝉分三阶</b>：残蝉 → 完蝉 → 清天意之蝉，命运盘准定失败率依次是 50% / 35% / 20%，清天意之后气运衰减还会减半。残蝉靠天外之魔出身或道缘显化；红莲石莲岛真传成功时，如果你已有残蝉，会把它补全成完蝉；完蝉再满足「红莲真意/光阴长河/悔蛊任一」且血道四境+阵道四境（或宙道六境），就会自动炼成清天意。</li>
+</ul>
+<h4>三、寿元</h4>
+<ul>
+<li>年龄 = 寿元上限 − 剩余寿元。延寿会同时抬高上限和剩余值，所以年龄不会倒退，只是你能活得更久。</li>
+<li>闭关、事件、渡劫都吃寿元。剩余 ≤20 时主流程会强制触发「找寻寿蛊」，不占经历盘次数，最多连触 3 次；寿元回到上限一半以上后次数重置。</li>
+<li>经历盘里的「找寻寿蛊」每局只出一次，分 5/10/20/30 年四档。年份越高基础成功率越低；运道、炼道、才情和以前找到过寿蛊都会加成功率。</li>
+<li>找寿蛊失败只是白费这次事件的那两年，不会额外倒扣寿元；低寿强制触发的那次也不扣。寿元归零就直接坐化。</li>
+</ul>
+<h4>四、境界与道痕</h4>
+<ul>
+<li>流派境界用「转」算，半转就是小段；闭关、事件、真传都能推。突破大境界要渡劫，失败会重伤并耗寿重来。</li>
+<li>道痕按流派累计，实际会加对应流派的权重或减伤；图鉴里的「道痕」页能看每条道痕的档位和来源。</li>
+</ul>
+<h4>五、战斗怎么算</h4>
+<ul>
+<li>一回合双方各抽出手次数，才情越高能出的式数越多（低才情 1~3 式，高才情能到 5~7 式），最后比总权重。</li>
+<li>每式权重＝基础值（推演、锚点、境界）＋仙道杀招加成，再乘方向倍率和各种增益。打不过先看自己是不是被削了权重。</li>
+<li>方向别只看名字：攻是纯高权重；防分「护身」和「挡一次」；控分「削式」和「削出手」；增分「积势」和「蓄势」。挡一次/削出手现在只抹掉对方半式，不再整式清零。</li>
+<li>敌方具名招式也有结算，日志会写明是削你权重、减伤还是直接打伤害，别只看数字大小。</li>
+<li>每场最多 2 项保命，普通保命招和批量保命共用上限；部分招式能让你重伤再战。关键战可能禁撤退、禁逆流。</li>
+<li>特殊杀招通常比普通仙道杀招强，但有限次、冷却或触发条件；普通仙道杀招胜在稳定。</li>
+</ul>
+<h4>六、仙元与淬境</h4>
+<ul>
+<li>福地产仙元，仙元能对耗、能兑仙材；八转对耗会扣白荔，这是正常代价。</li>
+<li>仙材淬境一次吃 3 份仙材：2/3 概率半转，1/3 概率一转。蛊材淬境是 90% 半转、10% 失败。</li>
+<li>淬境盘没走完，别从属性面板再开新盘；系统会提示并把你滚回当前盘面，避免把「开转/继续」的回调顶掉。</li>
+</ul>
+<h4>七、升仙与渡劫</h4>
+<ul>
+<li>升仙走三交感试炼，三盘三连成功才算过；失败重伤、耗十年，最多三轮。</li>
+<li>地灾只发生在六转，成功推到六转半；七转以后不会再重复渡地灾，别被旧日志里的「蛊仙7转」误导。</li>
+<li>劫关盘可以硬抗或化解，心魔段、道基归位段的结果都会写进履历。</li>
+</ul>
+<h4>八、道缘</h4>
+<ul>
+<li>道缘每累计 3 点触发一次「道缘显化」，3、6、9…都会触发，不是一次性。旧档会从已经触发过的 3 点继续算。</li>
+<li>显化三选一：领悟时砂倒流、完善度 +2、主修境界精进；还没有春秋蝉时，有小概率顺手捡到残躯。</li>
+</ul>
+<h4>九、原著时间线（炼天第二世）</h4>
+<ul>
+<li>凡人期不再抽旧经历盘，只保留开局和原著事件检查点。每个检查点都会问参不参与；不参与就结算固定成长。</li>
+<li>王庭、狐仙要五转后才出现；五转巅峰突破后会补一次检查点，不会漏掉这一段。</li>
+<li>升仙后分两副盘：游历盘偏原著剧情，经历盘偏个人修行。触发盘不占次数，条件满足会直接插进来。</li>
+</ul>
+<h4>十、杀招</h4>
+<ul>
+<li>杀招来源：自行领悟、真传、事件奖励、无极真传等。普通仙道杀招和特殊杀招都能在战斗里用，特殊杀招一般更强。</li>
+<li>五指拳心剑是五重判定，全成才有最高收益；断在哪一重就只拿对应档位，不是稳定输出。</li>
+<li>时砂倒流吃宙道境界和敌方最高单式；自由残缺变吃本回合出手次数；天命破、剑痕索命越打越强，但没有封顶。</li>
+<li>原创招式按流派方向套七种模板，同一流派里第二个具名招式通常是上位替代，选之前想清楚。</li>
+</ul>
+<h4>十一、界面与存档</h4>
+<ul>
+<li><b>履历</b>看编年史和播报；<b>成就/图鉴</b>跨局累计；<b>本世</b>看仙材、仙蛊、福地、天劫和人物线。</li>
+<li><b>更多</b>里能导出游戏文件、看操作提示；点顶部版本号看更新日志。</li>
+<li>存档导出/导入在成就或图鉴面板底部。</li>
+<li>中途存档会校验版本号：我升版本后，旧的中途存档会被判坏档。测试期尽量一局打完再换版本。</li>
+</ul>
+<h4>十二、常见问题</h4>
+<ul>
+<li>为什么准定点不动：战斗盘禁准定；AUTO 开着时准定和春秋蝉都不可用。</li>
+<li>为什么逆流按钮不亮：这盘已经准定过、蝉力用完，或者这场是义天山/宿命大战/龙宫这类关键战。</li>
+<li>为什么没有春秋蝉：只有天外之魔出身或道缘显化能拿到，每局最多 3 次。</li>
+<li>为什么寿蛊事件只出现一次：经历盘事件每局一次；寿元不足时会强制触发，不占次数。</li>
+<li>为什么突破后没升转：半转也是提升，继续积累即可。</li>
+<li>为什么敌人招式没伤害：有些具名招式是削权、减伤或控制，看日志说明，不是每次都要掉血。</li>
+</ul>
+<button id="manualClose">关 闭</button></div></div>
 <div class="hidden" id="resumeOverlay"><div id="resumeCard"><h3>发 现 未 完 成 的 一 局</h3><div id="resumeInfo"></div><button class="rsBtn" id="resumeGo" type="button">继 续 本 局</button><button class="rsBtn" id="resumeNew" type="button">新 开 一 局</button></div></div>
 
 
@@ -1044,7 +1136,7 @@ var __EXPORT_SOURCE_DOCTYPE=document.doctype?'<!DOCTYPE '+document.doctype.name+
            失败后可耗 5 年再冲，成功率按 0.85 递减，寿元≤10 时不再询问；
            ③ 成尊路线提示增加「尚未择派」保护，未选流派前不读取 realm。
    v1.14.26 剑道整合包：
-            ① 五指拳心剑 / 五指全心剑 五重判定重构——形·意·势·魂·心，
+            ① 五指拳心剑 五重判定重构——形·意·势·魂·心，
                成功率 90/70/50/30/15（剑心无我 +5pp），每重权重 30/60/100/150/220，全成 560；
             ② 薄青中程线《剑上旧影》——持真传后三幕：问剑 → 试锋 → 斩情，
                两结局标记：薄青合剑 / 薄青见剑；
@@ -1169,7 +1261,7 @@ var $=function(id){
 function $invalidate(id){if(id)delete _domCache[id];else _domCache=Object.create(null);}
 var RNG=Math.random; /* v1.1.2：种子机制已删除，随机源恢复为原生随机 */
 /* 版本号与更新日志（玩家可见）：标题、分享游戏文件、分享战报统一读取此值。 */
-var APP_VER='v3.17'; /* v3.17：仙元对耗、仙元兑仙材、仙材淬境；宿命大战总结句修正 */
+var APP_VER='v3.19'; /* v3.19：手册、寿蛊事件链、道缘重复触发、凡人时间线与春秋蝉阶位修复 */
 /* v2.45 更新：从十个时代池移除25条重复/空泛遭遇；移除11条时代余烬纯旁白入口；同步清理 ERA_MORTAL_EVENTS、ERA_MORTAL_EXTRA 与 DEX_ERA_EVENTS。 */
 /* v2.47 修正：恢复误删的尊者时代事件；本分支只保留炼天时期凡人事件删减。 */
 /* v2.50 全量归位：炼天时期专属事件全部恢复可玩。
@@ -1201,11 +1293,32 @@ function isReworkEvent(n){
 }
 /* CHANGELOG 结构：{v:版本号, items:[[tag, text], ...]}
    tag：new 新增 / fix 修复 / bal 平衡；v1.92 起累计补齐重构阶段日志。 */
-var CHANGELOG=[ {v:'v3.17',items:[
+var CHANGELOG=[ {v:'v3.19',items:[
+   ['new','游戏手册：操作栏新增「手册」，分十二节说明转盘/准定/逆流、寿元、境界道痕、战斗权重、仙元淬境、升仙渡劫、道缘、原著时间线、杀招、界面存档与常见问题。'],
+   ['new','找寻寿蛊：升仙后经历盘新增 5/10/20/30 年四档；剩余寿元 ≤20 时自动触发同一事件，不占经历盘次数，最多连触 3 次，寿元回到上限一半后重置。'],
+   ['new','八十八角真阳楼·寿蛊：原著九转寿蛊，需完整掌控真阳楼；成功寿元上限 +50，有寿蛊残须再 +10；失败寿元 -6、道心 -1。'],
+   ['new','敌方具名招式效果：黑烟、骨钉、摄魂、遁影、万狼阵、血影、血手印、定仙游、春秋蝉·逆流等补上实际结算与播报。'],
+   ['bal','春秋蝉每局上限改回 3 次；红莲石莲岛真传成功时，已有残蝉升为完蝉，并接入既有清天意判定（完蝉 + 红莲真意/光阴长河/悔蛊 + 血道四境阵道四境或宙道六境）。'],
+   ['fix','道缘显化改为每累计 3 点触发一次（3/6/9…），不再一次性；旧档从已触发的 3 点继续计算。'],
+   ['fix','炼天第二世凡人期只走时间线检查点，不再抽旧经历盘；不参与时只结算固定成长，不再额外开个人修行盘。王庭、狐仙回到五转后，并在五转巅峰补一次检查点。'],
+   ['fix','紫薇仙子与冰塞川劫运坛不再固定触发，回到普通游历池随机出现。'],
+   ['fix','地灾限定六转，成功只推进到六转半，七转后不再重复渡地灾。'],
+   ['fix','红莲石莲岛登岛改为判定，核心之争提供共鸣/潜入/正面争夺三种，只有主动选正面才进战斗。'],
+   ['fix','白骨山流程补 marks/worldAssets 兜底并修正三处时间线审计误报；场景与战斗未复现异常。'],
+   ['doc','版本升至 v3.19；APP_VER、标题版本标签与更新日志同步。']
+  ]}, {v:'v3.18',items:[
+   ['new','无极·无中生有实装：不再是一般 spec 落账的占位，改为按敌方最强单式权重结算（不低于当前仙道杀招基础）；普通战与方源战取上一轮敌方最强单式，龙公战取本回合。'],
+   ['fix','补齐此前只有文案、没有结算的招式：神不知令对方结算权重×0.85；赌博蛊每场一次随机×0.6~×1.8；空穴一线纳入每场保命判定；退一步下一式×1.6、每场最多2次；海阔天空下一式×1.8、压制敌方最高单式×0.9、每场1次。'],
+   ['fix','前有古人 +40、后有来者 ×1.3、光阴飞刃终身 +20/+40/+60 统一到普通战、方源战与龙公战；删除龙公战独立计数，修复同一招两套算法的差异。'],
+   ['bal','原创招式七模板统一为一份结算：伤害×1.25；护身×0.65且敌方总权重×0.8；挡一次×0.6并改为抹半式；削式×0.75且最高式×0.65；削出手×0.6并改为抹半式；积势×0.6且后续×1.2；蓄势×0.35且后续×1.5。挡一次/削出手不再整式清零，蓄势不再归零。'],
+   ['fix','方源战补上方向结算与 cutF 类削减：原创攻/防/控/增不再只剩裸权重，神不知、夜歌等削减招恢复生效；龙公战改用同一套模板，并补上五指五重全成×0.8、时砂×0.9。'],
+   ['doc','版本升至 v3.18；APP_VER、标题版本标签与更新日志同步。']
+  ]}, {v:'v3.17',items:[
    ['new','仙元对耗：龙公战开场可耗 3 年产量（下等 36、中等 72、上等 108、特等 162 颗当前品阶，八转扣白荔），本战龙公全程权重 -10%；每战一次，与「帝君城提前沦陷」叠乘后最低 ×0.80。'],
    ['new','仙元兑仙材：本世面板新增兑换，100 青提或 60 红枣换 1 份仙材，每 10 年最多 2 份；白荔不可兑，标注为游戏原创。'],
    ['new','仙材淬境：3 份仙材换半转（90% 成功 +0.5 级，10% 失败且仙材与本次机会照常消耗），本世一次，封顶八转巅峰 8.5；入口在本世总览仙材栏。成功且半转跨过天劫/浩劫门槛时，直接引动对应劫，渡劫成功才突破；对应劫已三次未过时按钮置灰；六转初需先经地灾，不可用淬境越阶。'],
    ['bal','蛊材淬境改为盘面结算：2/3 概率半转（+0.5），1/3 概率一转（+1），不再固定 +1；每次仍耗 3 份、每世最多 2 次。'],
+   ['bal','五指拳心剑五重加成提高并加保底：未断时至少为当前仙道杀招基础，五重全成额外压制敌方最高单式×0.8；时砂倒流改为 100+宙道×18 且保底仙道基础，附加敌方最高单式×0.9；自由残缺变改为 100+行动×30，三动以上×1.2 并保底 80% 仙道基础。'],
    ['fix','宿命大战所有路线与宿命蛊毁灭场景删去指定毁蛊者的总结句；图鉴、编年与旧日志中的同类资料性表述同步清理。'],
    ['fix','修复蛊材/仙材淬境在盘面未结束时从面板再次开盘导致主流程卡死；淬境前先滚到盘面，盘未落定时提示先点「继续」。'],
    ['doc','版本升至 v3.17；APP_VER、标题版本标签与更新日志同步。']
@@ -2376,7 +2489,7 @@ function rerollPick(secs,title){
 }
 /* —— 春秋蝉：每局共享的逆流资源（v1.5.1：替换旧重抽次数池） —— */
 var REROLL_MAX=3; /* 兼容旧调用点；春秋蝉上限由 CHAN_CAP 决定 */
-var CHAN_CAP=3; /* 春秋蝉使用次数：每局共 3 次（授予即补满） */
+var CHAN_CAP=3; /* 春秋蝉使用次数：每局 3 次（授予即补满） */
 var CHAN_N=['','残蝉','完蝉','清天意之蝉'];
 function chanTier(){try{return (S&&S.flags&&S.flags.chanTier)||0;}catch(e){return 0;}}
 function chanLeft(){try{return (S&&S.flags&&S.flags.chanLeft)||0;}catch(e){return 0;}}
@@ -2388,7 +2501,7 @@ function chanGrant(t){
   if(!S||!S.flags)return;
   chanInit();
   if(t<chanTier())t=chanTier(); /* 阶位只升不降 */
-  var cap=CHAN_CAP;                  /* 春秋蝉使用次数：每局共 3 次 */
+  var cap=CHAN_CAP;                  /* 春秋蝉使用次数：每局 3 次 */
   S.flags.chanTier=t;S.flags.chanMax=cap;S.flags.chanLeft=cap; /* 授予即补满 */
  }catch(e){}
  syncRerollBtn();syncRigBtn();
@@ -2746,7 +2859,7 @@ var SPEC_EXTRA=['自由残缺变','白日梦','五禁玄光气']; /* v1.0.20：�
    · 数值克制：批量杀招倍率一律落在 ×0.75~×2.0，不新增硬编码数值分支。
    · 新增杀招时：一律直接追加进 entries 一条即可（统计总表口径者带 batch:true）。 */
 var SPEC_LIB = {
- version: '1.11', /* v2.32：新增春秋必成杀招并接入春秋蝉指定落点；v1.2.9：亚仙尊后【未来身】自动替换为【未来已至】；「无极道」全文统一为【律道】；凡人期敌方杀招盘改为「通用杀招盘二」；薄青真传重制（60% 判定 + 六项奖励抽二）；狂蛮真传重制（四项奖励抽二）；新增【五指全心剑】【剑痕索命】【慧剑仙蛊】【八转仙蛊屋】【自由残缺变】 */
+ version: '1.11', /* v2.32：新增春秋必成杀招并接入春秋蝉指定落点；v1.2.9：亚仙尊后【未来身】自动替换为【未来已至】；「无极道」全文统一为【律道】；凡人期敌方杀招盘改为「通用杀招盘二」；薄青真传重制（60% 判定 + 六项奖励抽二）；狂蛮真传重制（四项奖励抽二）；新增【剑痕索命】【慧剑仙蛊】【八转仙蛊屋】【自由残缺变】 */
  entries: [
   /* ---- 保命类 save ---- */
   {id:'nilu_hushenyin', name:'逆流护身印', school:'mainSchool()', type:'spec', grade:'特殊仙道', dir:'防', effectKey:'save', trigger:'逆流河历练·炼化（道心≥SSS 且已胜方源）', effect:'败局抵消一次（龙公战 saves.nilu）', limit:'每场保命类合计≤2', holder:'玩家', source:'1993,2323,2331', status:'live'},
@@ -2762,7 +2875,7 @@ var SPEC_LIB = {
   {id:'feng_mingyun', name:'命运歌', school:'音道', type:'enemy', grade:'音道仙道（凤九歌·八转）', dir:'攻', effectKey:'none', trigger:'凤九歌晋升八转后专属', effect:'命运之歌，定人生死——音道仙道杀招（八转专属，敌方专属）', limit:'敌方专属，玩家不可获得', holder:'敌方', source:'凤九歌数据表', status:'live'},
   /* ---- 增幅类 amp ---- */
   {id:'qianyouguren',   name:'前有古人',   school:'宙道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'amp', trigger:'红莲真传 / 宙道尊者传承 / 宿命大战后期盘', effect:'本式权重 +40', limit:'与「后有来者」互斥', holder:'玩家', source:'221,1926,1931,2389', status:'live'},
-  {id:'houyoulaiZHE',   name:'后有来者',   school:'宙道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'amp', trigger:'同「前有古人」（二选一另一半）', effect:'本式 ×1.3', limit:'与「前有古人」互斥', holder:'玩家', source:'221,1926,1931,2386', status:'live'},
+  {id:'houyoulaiZHE',   name:'后有来者',   school:'宙道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'amp', mulF:1.3, trigger:'同「前有古人」（二选一另一半）', effect:'本式 ×1.3', limit:'与「前有古人」互斥', holder:'玩家', source:'221,1926,1931,2386', status:'live'},
   {id:'chunqiubicheng', name:'春秋必成', school:'宙道', type:'spec', grade:'特殊仙道·宙道辅助', dir:'增', effectKey:'passive', trigger:'红莲真传·完整石莲岛传承', effect:'春秋蝉命运盘强制指定落点成功率提升至100%；仍照常消耗蝉力与气运', limit:'非战斗辅助杀招；仅作用于春秋蝉命运盘指定落点', holder:'玩家', source:'原著红莲真传', status:'live', dex:true, nonCombat:true},
   {id:'wanwo',          name:'万我',       school:'奴道/力道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'amp', trigger:'——（方源第一世创制、第二世改良·BOSS 招式：玩家无获取路径，v1.2.9 增补⑤）', effect:'本式 ×1.25', limit:'玩家不可获取', holder:'敌方', source:'221,2387', status:'live'},
   {id:'bairimeng',      name:'白日梦',     school:'梦道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'amp', trigger:'彩蛋梦境（仅梦道修行者 20%）', effect:'+30 权重，敌方本场出手 -2（本式每场战斗仅可使用一次）', limit:'隐藏彩蛋，界面不显示概率', holder:'玩家', source:'219,1860,2222', status:'live'},
@@ -2777,17 +2890,17 @@ var SPEC_LIB = {
   /* ---- 限次类 once ---- */
   {id:'guangyinfieRen', name:'光阴飞刃',   school:'宙道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'once', trigger:'中洲薄家/薄青相关梦境传承 / BOSS 方源杀招池', effect:'每使用一次 +20', limit:'终身限 3 次', holder:'玩家/敌方', source:'221,2388,2334', status:'live', dex:true},
   /* ---- 改规则类 swap ---- */
-  {id:'wuzhiquanxinjian', name:'五指拳心剑', school:'剑道', type:'wu', grade:'动态判定', dir:'攻', effectKey:'swap', trigger:'集齐【薄青真传/幽魂真传】任一；或古梦杀招库抽取；或薄青真传·奖励库（残缺版·剑道大宗师可自行推全）（v1.2.9）', effect:'每次使出时五重连判：剑形90→剑意70→剑势50→剑魂30→剑心15；每重权重递增 30→60→100→150→220 / 全成 560（残缺版仅前四重，上限 340；剑道大宗师后自行推全；剑心无我者第五重 +5pp）', limit:'不吃 futureVal 亚仙尊替换；敌方（方源）版本仍为定值 280', holder:'玩家/敌方', source:'562,2299-2316 / v1.2.5', status:'live', dex:true},
+  {id:'wuzhiquanxinjian', name:'五指拳心剑', school:'剑道', type:'wu', grade:'动态判定', dir:'攻', effectKey:'swap', trigger:'集齐【薄青真传/幽魂真传】任一；或古梦杀招库抽取；或薄青真传·奖励库（残缺版·剑道大宗师可自行推全）（v1.2.9）', effect:'每次使出时五重连判：剑形90→剑意70→剑势50→剑魂30→剑心15；每重权重递增 50→90→150→230→340 / 全成 860；未断时保底当前仙道杀招基础（残缺版 85%，第一重即断减半）；五重全成额外压制敌方最高单式×0.8（残缺版仅前四重，上限 520；剑道大宗师后自行推全；剑心无我者第五重 +5pp）', limit:'不吃 futureVal 亚仙尊替换；敌方（方源）版本仍为定值 280', holder:'玩家/敌方', source:'562,2299-2316 / v1.2.5', status:'live', dex:true},
   {id:'tianmingpo', name:'天命破', school:'力道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'amp', trigger:'梦境探索·第三重古梦（仙道杀招库抽取）', effect:'每次被抽到时权重按上一次的 1.2 倍叠加（初值 100，可无限叠加）', limit:'—', holder:'玩家', source:'v1.2.5 新增', status:'live'},
   {id:'xunmengjian', name:'寻梦剑', school:'梦道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'amp', trigger:'超级梦境·古梦层仙道杀招库（随机获取）/ 彩蛋梦境（自动获得）', effect:'基础权重=100+梦道境界×10+剑道境界×10（入门为零起点）', limit:'梦道与剑道双加成分别累加', holder:'玩家', source:'v1.2.6 新增', status:'live'},
-  {id:'wuzhiquanxinjianFull', name:'五指全心剑', school:'剑道', type:'wu', grade:'动态判定（完整版）', dir:'攻', effectKey:'swap', trigger:'薄青真传·奖励库（v1.2.9）', effect:'五重连判：剑形90→剑意70→剑势50→剑魂30→剑心15；每重权重递增 30→60→100→150→220 / 全成 560；剑心无我者第五重 +5pp', limit:'—', holder:'玩家', source:'v1.2.9 新增', status:'live'},
+
   {id:'jianhensuming', name:'剑痕索命', school:'剑道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'amp', trigger:'薄青真传·奖励库（v1.2.9）', effect:'每次使用：永久消耗剑道道痕（境界 -0.5/次，累计满一阶即 -1）、并使此式基础权重永久 +50/次', limit:'基础权重无上限累加', holder:'玩家', source:'v1.2.9 新增', status:'live'},
   {id:'wanhunshitian', name:'九转仙道杀招·万魂噬天', school:'魂道', type:'spec', grade:'九转·仙道杀招', dir:'攻', effectKey:'none', trigger:'幽魂魔尊现身（幽魂之世·关注度 100%）', effect:'万魂噬天一式倾覆——数值权重 999999', limit:'BOSS 专属·仅出一招', holder:'敌方', source:'v1.2.9增补④', status:'live'},
   {id:'weilaishen',     name:'未来身',     school:'宙道', type:'spec', grade:'特殊仙道', dir:'增', effectKey:'swap', trigger:'红莲真传·天外之魔版（持【悔蛊】且 isTM）', effect:'本式落账 0；抽中后本场我方后续杀招按亚仙尊档计（逐式取 max）', limit:'每场战斗仅触发一次；战斗结束失效；noGain:true', holder:'玩家', source:'1925,1822,1832,2382', status:'live'},
   {id:'weilaiyizhi',    name:'未来已至',   school:'宙道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'swap', trigger:'亚仙尊后自动替换【未来身】（v1.2.9）', effect:'每次使出时于 200~300 随机取一数作为本式总权重（含基础值），可吃增益效果', limit:'随机总权重 200~300', holder:'玩家', source:'v1.2.9 新增', status:'live'},
   /* ---- 声明特殊但无实测特效 none ---- */
-  {id:'zyluoqu',        name:'自由残缺变', school:'变化道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'none', trigger:'狂蛮真传·奖励库（v1.2.9）/ BOSS 战专属（敌方）', effect:'基础权重 100 + 本回合行动次数×10', limit:'—', holder:'玩家/敌方', source:'219,556,562,596 / v1.2.9', status:'live'},
-  {id:'wuji_wuzhongshengyou', name:'无极·无中生有', school:'律道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'none', trigger:'疯魔窟第八层·无极道场（无极真传参悟成功）', effect:'无专属特效代码（一般 spec 落账）', limit:'—', holder:'玩家', source:'733,734', status:'pending'},
+  {id:'zyluoqu',        name:'自由残缺变', school:'变化道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'none', trigger:'狂蛮真传·奖励库（v1.2.9）/ BOSS 战专属（敌方）', effect:'基础权重 100 + 本回合行动次数×30；行动≥3 再 ×1.2；最低为当前仙道杀招基础的 80%', limit:'—', holder:'玩家/敌方', source:'219,556,562,596 / v1.2.9', status:'live'},
+  {id:'wuji_wuzhongshengyou', name:'无极·无中生有', school:'律道', type:'spec', grade:'特殊仙道', dir:'攻', effectKey:'none', trigger:'疯魔窟第八层·无极道场（无极真传参悟成功）', effect:'从无到有——本式按敌方最强单式权重结算（不低于当前仙道杀招基础）', limit:'—', holder:'玩家', source:'733,734', status:'live'},
   {id:'jiusifushang',   name:'救死扶伤',   school:'人道', type:'spec', grade:'特殊仙道', dir:'增', effectKey:'amp', mulF:1.2, trigger:'龙鲸·悔蛊 → 人道传承（与「夜歌」二选一 50%）', effect:'人道疗愈底蕴：本式 ×1.2（并小幅稳固战局，不额外生成资源）', limit:'与「夜歌」互斥', holder:'玩家', source:'1938', status:'live'},
   {id:'yegong',         name:'夜歌',       school:'人道', type:'spec', grade:'特殊仙道', dir:'控', effectKey:'cut', cutF:0.9, trigger:'同「救死扶伤」（取另一半）', effect:'人道慑魂低吟：敌方本回合权重 ×0.9', limit:'与「救死扶伤」互斥', holder:'玩家', source:'1938', status:'live'},
   /* ---- v1.1.8 新增：宇道杀招「空裂」（撕裂空间·每场限用一次） ---- */
@@ -2884,8 +2997,8 @@ function isSpecName(n){return specNames().indexOf(n)>=0;}
 /* ===== v1.3.1 盗天之世专属杀招 ===== */
 SPEC_LIB.entries.push(
  {id:'shenbuzhi', name:'神不知', school:'宇道', type:'spec', grade:'特殊仙道·宇道',
-  dir:'防', effectKey:'cut', trigger:'入盗天之世时，主修宇道或偷道者自行领悟',
-  effect:'对方结算权重 ×0.85（无人可推算）', limit:'不耗仙元，永久被动',
+  dir:'防', effectKey:'cut', cutF:0.85, trigger:'入盗天之世时，主修宇道或偷道者自行领悟',
+  effect:'对方结算权重 ×0.85（无人可推算）', limit:'抽中时生效，不耗仙元',
   holder:'玩家', source:'原作·盗天两大防御杀招', status:'live'},
  {id:'tuiyibu', name:'退一步', school:'律道', type:'spec', grade:'仙道',
   dir:'增', effectKey:'amp', mulF:0.7, trigger:'疯魔窟·无极意志（盗天期）',
@@ -2893,11 +3006,11 @@ SPEC_LIB.entries.push(
   holder:'玩家', source:'原作·无极传承原始版本', status:'live'},
  {id:'haikuotiankong', name:'海阔天空', school:'宇道', type:'spec', grade:'特殊仙道·宇道',
   dir:'增', effectKey:'amp', mulF:0.7, trigger:'持【退一步】后由盗天期改良',
-  effect:'本式 −30%，下一式 ×1.8 且先手', limit:'每场仅一次',
+  effect:'本式 −30%，下一式 ×1.8 并抢占先手（压制敌方最高单式 ×0.9）', limit:'每场仅一次',
   holder:'玩家', source:'原作·盗天改良版', status:'live'},
  {id:'kongxueyixian', name:'空穴一线', school:'宇道', type:'spec', grade:'特殊仙道·宇道',
-  dir:'防', effectKey:'save', trigger:'盗天空间·游历',
-  effect:'每局一次：本回合伤害全免', limit:'每局 1 次',
+  dir:'防', effectKey:'save', saveOnce:true, trigger:'盗天空间·游历',
+  effect:'每局一次：抵消一次败局（本回合伤害全免）', limit:'每局 1 次',
   holder:'玩家', source:'v1.3.1 新增', status:'live'},
  {id:'dubogu', name:'赌博蛊', school:'偷道', type:'spec', grade:'特殊仙道·偷道',
   dir:'增', effectKey:'mul', trigger:'盗天遗梦累计 3 次',
@@ -2920,7 +3033,7 @@ SPEC_LIB.entries.push(
   holder:'玩家', source:'v1.3.4 新增', status:'live'},
  {id:'shisha_daoliu', name:'时砂倒流', school:'宙道', type:'spec', grade:'特殊仙道·宙道',
   dir:'攻', effectKey:'swap', trigger:'关键历练·星宿棋局 / 古梦杀招库 / 道缘显化',
-  effect:'动态权重：100 + 宙道境界×12（入门为零起点）', limit:'—',
+  effect:'动态权重：100 + 宙道境界×18，且不低于当前仙道杀招基础；使出时敌方最高单式×0.9', limit:'—',
   holder:'玩家', source:'v1.3.4 新增', status:'live'}
 );
 /* ===== v1.3.5 剑道专属线杀招 ===== */
@@ -3194,8 +3307,6 @@ var LT2_TRIGGER_RULES=[
  {n:'义天山大战',when:function(){return isLT2()&&lt2AnchorIndex()===2&&!S.flags.yiTianBattleFailed&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成')&&!hasMark('至尊仙胎·玩家');}},
  {n:'仙胎·吞窍蓄势',when:function(){return S.flags.supreme&&Math.floor(S.lv)>=6&&!hasMark('仙胎·吞窍蓄势');}},
  {n:'仙胎·战前布子',when:function(){return S.flags.supreme&&Math.floor(S.lv)>=7&&!hasMark('仙胎·战前布子');}},
- {n:'紫薇仙子·星算追踪',when:function(){return S.lv>=6&&!hasMark('紫薇推算·脱身');}},
- {n:'冰塞川·劫运坛',when:function(){return (S.region==='北原'||S.lv>=6)&&!hasMark('劫运坛·冰塞川');}},
  {n:'龙宫仙蛊屋·梦境暗潮',when:function(){return S.race==='龙人'&&S.lv>=8&&!S.flags.fateWarComplete&&!S.flags.dragonPalaceClaimed&&!hasMark('龙宫仙蛊屋·梦境暗潮已探');}},
  {n:'兽灾洞天·百兽化身',when:function(){return S.flags.fateWarComplete&&S.lv>=7&&!hasMark('兽灾洞天·百兽化身已历');}},
  {n:'观星台',when:function(){return hasZhiXing()&&!hasMark('观星台');}},
@@ -4881,7 +4992,7 @@ var SPEC_ERA = {
   '前有古人': {minEra:4}, '后有来者': {minEra:4},
   '光阴飞刃': {minEra:9}, /* 薄家/薄青相关梦境传承，不是红莲真传 */
   '未来身': {minEra:4}, '未来已至': {minEra:4},
-  '五指拳心剑': {minEra:9}, '五指全心剑': {minEra:9},
+  '五指拳心剑': {minEra:9},
   '剑痕索命': {minEra:9}, '一剑西来': {minEra:9}, '无我剑意': {minEra:9},
   '血神子': {minEra:8},
   '无相手': {minEra:6}, '大盗鬼手': {minEra:6}, '见面曾相识': {minEra:6},
@@ -5140,9 +5251,9 @@ function auditPathLineBranch(){
  check('每个流派的四种方向各自成套具名招式',miss.length===0&&SCHOOLS.length>=40,'流派 '+SCHOOLS.length+' 个 · 方向招式名 '+tot+' 条'+(miss.length?('｜缺：'+miss.slice(0,4).join('/')):''));
  check('每个流派都有本命蛊池',SCHOOLS.every(function(x){return !!(BENMING_POOL[x[0]]&&BENMING_POOL[x[0]].length);}),'本命蛊池 '+Object.keys(BENMING_POOL).length+' 条');
  var fx=String(moveFxKind),dd=String(duel);
- check('四种方向的效果类型互不相同',/dmg/.test(fx)&&/armor/.test(fx)&&/block/.test(fx)&&/ctrlTop/.test(fx)&&/ctrlAct/.test(fx)&&/amp/.test(fx)&&/charge/.test(fx)&&/idx===1\?'charge':'amp'/.test(fx)&&/moveFxKind\(mv\)/.test(dd));
- check('伤害系数按方向分明（攻击最高、护身与蓄势明显低）',FAN_DIR_MUL['攻']>FAN_DIR_MUL['控']&&FAN_DIR_MUL['控']>FAN_DIR_MUL['防']&&FAN_DIR_MUL['防']>FAN_DIR_MUL['增']&&/FAN_DIR_MUL\['攻'\]/.test(dd)&&/FAN_DIR_MUL\['增'\]/.test(dd)&&/v=0;myBuffMul\*=1\.5/.test(dd));
- check('效果结算复用既有四属性通道（不新增战斗系统）',/myGuardMul\*=0\.8/.test(dd)&&/myControlMul\*=0\.65/.test(dd)&&/myBuffMul\*=1\.2/.test(dd)&&/myNullRandomN\+=1/.test(dd));
+ check('四种方向的效果类型互不相同',/dmg/.test(fx)&&/armor/.test(fx)&&/block/.test(fx)&&/ctrlTop/.test(fx)&&/ctrlAct/.test(fx)&&/amp/.test(fx)&&/charge/.test(fx)&&/idx===1\?'charge':'amp'/.test(fx)&&/origDirFx\(mv,v\)/.test(dd));
+ check('伤害系数按方向分明（攻击最高、护身与蓄势明显低）',FAN_DIR_MUL['攻']>FAN_DIR_MUL['控']&&FAN_DIR_MUL['控']>FAN_DIR_MUL['防']&&FAN_DIR_MUL['防']>FAN_DIR_MUL['增']&&/FAN_DIR_MUL\['攻'\]/.test(String(origDirFx))&&/0\.35/.test(String(origDirFx)));
+ check('效果结算复用既有四属性通道（不新增战斗系统）',/myGuardMul\*=/.test(dd)&&/myControlMul\*=/.test(dd)&&/myBuffMul\*=/.test(dd)&&/myHalfNullN\+=/.test(dd));
  check('本流派招式与基础招式按当前方向出招',/t\[dir\]/.test(String(fanPool))&&/fanPool\(school,dir\|\|schoolDirOf\(school\)\)/.test(String(pickFanNamed))&&/fanPool\(school,schoolDirOf\(school\)\)/.test(String(combatBasicName)));
  check('招式盘标签保持原样（不加方向或效果前缀）',/function combatMoveLabel\(m\)\{return '【'\+combatMoveDirName\(m\)\+'】'/.test(String(combatMoveLabel)));
  check('没有新增界面文字、偏置、专属事件或额外系统',/var dirBase=\[\['攻击',25\],\['防御',25\],\['增幅',25\],\['控制',25\]\]/.test(String(runGame))&&!/lineIntroShown/.test(String(runGame))&&!/lineBiasW/.test(String(buildWujiMortalPool))&&!/lineBiasW/.test(String(buildImmortalDecks))&&DEX_ERA_EVENTS.indexOf('方向·拦路者')<0&&DEX_ERA_EVENTS.indexOf('修行方向·精进或改换')<0&&!/lineEvent\(/.test(String(doTravail))&&!/lineAdvanceEvent/.test(String(doTravail))&&!/lineAdvanceEvent/.test(String(doKeyTrial))&&!/playerLine\(\)/.test(String(fateWarMain)));
@@ -6892,7 +7003,7 @@ function wormName(){return WORM_N[S.wormIdx];}
 function wormCombatFactor(){var a=[1.06,1.04,1.03,1.01,1,0.98,0.95],i=(S&&typeof S.wormIdx==='number')?Math.max(0,Math.min(6,S.wormIdx)):4;return a[i];}
 function hasMove(n){return S.moves.some(function(m){return m.name===n;});}
 function hasSchool(n){return S.schools.some(function(s){return s.name===n;});}
-function hasMark(m){return S.marks.indexOf(m)>=0;}
+function hasMark(m){return !!(S&&Array.isArray(S.marks))&&S.marks.indexOf(m)>=0;}
 /* 旧版“红莲残意”是自造词；原著为“红莲印记”（天庭视作继承者凭证）与“红莲真意”。保留旧存档兼容。 */
 function hasRedLotusMark(){return hasMark('红莲印记')||hasMark('红莲残意');}
 function spendLife(y){y=Number(y)||0;if(y<=0)return;S.life-=y;if(S.life<0)S.life=0;S.age=Math.max(0,(S.maxLife||0)-S.life);}
@@ -7970,7 +8081,7 @@ async function fangyuanBossBattle(opts){
  var fyMoves=[['光阴飞刃',150],['万我',180],['阎帝',200],['见面曾相识',120],['五指拳心剑',280],['自由残缺变',100]];
  var wins=0;
  for(var rd=1;rd<=6&&wins<2;rd++){
-  var fyStealRate=0,fyNullRandomN=0,fySpecialCut=1; /* 每轮单独结算，不能跨轮重复生效 */
+  var fyStealRate=0,fyNullRandomN=0,fySpecialCut=1,fyBuffMul=1,fyGuardMul=1,fyControlMul=1,fyHalfNullN=0; /* 每轮单独结算，不能跨轮重复生效 */
   S.flags.futureNow=false;S.flags.futureUsed=false; /* v1.1.5：未来身每场仅触发一次 */
   var cn=CNT_W[S.tIdx];
   var pn=await bw('我方出手次数盘','决战方源·第'+rd+'轮',cn.map(function(x){return [x[0]+'式',x[1]];}),(cn.length>4?{small:true}:{}));
@@ -7980,6 +8091,8 @@ async function fangyuanBossBattle(opts){
    var ml3=moveWheelList();
    var mvi=await bw('我方杀招轮·第'+(i2+1)+'式','决战方源·第'+rd+'轮',ml3.map(function(m,j){return [m.name,wheelWeight(m),undefined,PALETTE[(j*2+3)%PALETTE.length]];}),{small:true});
    var mv=ml3[mvi];
+   var _tybNext=Number(S.flags.tybNext)||1;S.flags.tybNext=1;
+   var _hktkNext=Number(S.flags.hktkNext)||1;S.flags.hktkNext=1;
    if(mv.t==='house'){S.flags.immortalHouseUsed=true;await say('【'+mv.name+'】本体受你催动，化作护身阵势投入方源决战。','gold');}
    var dv=await dynMoveVal(mv,nP); /* v1.2.9：加传本回合行动数（自由残缺变用） */
    var v=(dv!=null)?Math.round(dv*atkMul()*moveMulFor(mv))+realmAtk(mv):Math.round(moveBase(mv)*atkMul()*moveMulFor(mv))+realmAtk(mv);
@@ -7991,15 +8104,42 @@ async function fangyuanBossBattle(opts){
    if(bossFx){if(bossFx.steal)fyStealRate=Math.min(0.70,fyStealRate+bossFx.steal);if(bossFx.nullRandom)fyNullRandomN+=bossFx.nullRandom;if(bossFx.cut)fySpecialCut*=bossFx.cut;}
    if(mv.t==='house')fySpecialCut*=0.8; /* 仙蛊屋防御适配：压低方源本轮总权重20% */
    var bfx3=batchFx(mv.name); /* v1.1.6【接线】批量杀招落账 */
-   if(bfx3){if(bfx3.mul!==1)v=Math.round(v*bfx3.mul);if(bfx3.once){var kk='oc_'+mv.name;S.flags[kk]=S.flags[kk]||0;if(S.flags[kk]>=bfx3.once)v=0;else{S.flags[kk]++;v+=bfx3.step*S.flags[kk];}}}
+   if(bfx3){if(bfx3.mul!==1)v=Math.round(v*bfx3.mul);if(bfx3.once){var kk='oc_'+mv.name;S.flags[kk]=S.flags[kk]||0;if(S.flags[kk]>=bfx3.once)v=0;else{S.flags[kk]++;v+=bfx3.step*S.flags[kk];}}if(bfx3.cut!==1)fySpecialCut*=bfx3.cut;}
    if(mv.name==='空裂'){ /* v1.1.8 空裂：增自身权重 + 抹除方源一次最高权重攻击 */
     if(S.flags.konglieUsed){v=0;await say('【空裂】本场已用尽——此式暂不可再次使用，招式仍保留。','bad');}
     else{S.flags.konglieUsed=true;v=Math.round(v*1.35);S.flags.konglieEraseB=true;await say('【空裂】撕开虚空——本式 ×1.35，并抹除方源一次最高权重攻势！','gold');}
    }
+   if(mv.name==='五指拳心剑'&&mv._wzFull){fySpecialCut*=0.8;await say('【'+mv.name+'】五重皆成，剑心压敌——方源本轮总权重 ×0.8。','gold');}
+   if(mv.name==='时砂倒流'){fySpecialCut*=0.9;await say('【时砂倒流】时砂侵蚀——方源本轮总权重 ×0.9。','gold');}
    if(mv.name==='五禁玄光气'){
     if(S.flags.wjUsed){v=0;await say('【五禁玄光气】本场已用过一次——此式封禁（权重 0）。','bad');}
     else{S.flags.wjUsed=true;await say('【五禁玄光气】爆发——禁制五道！','gold');}
    }
+   /* v3.19：方源战补上统一方向结算（此前原创招式在方源战完全没有方向效果） */
+   if(fyBuffMul>1)v=Math.round(v*fyBuffMul);
+   var _ofx=origDirFx(mv,v);
+   v=_ofx.v;
+   if(_ofx.buff!==1)fyBuffMul*=_ofx.buff;
+   if(_ofx.guard!==1)fyGuardMul*=_ofx.guard;
+   if(_ofx.control!==1)fyControlMul*=_ofx.control;
+   if(_ofx.halfNull)fyHalfNullN+=_ofx.halfNull;
+   await say('【'+MOVE_FX_NAME[_ofx.fx]+'】'+mv.name+' '+MOVE_FX_DESC[_ofx.fx]+'（本式 '+v+'）','gold');
+   /* v3.18：补齐此前只有文案、没有结算的招式专属效果 */
+   if(mv.name==='前有古人'){v+=40;await say('【前有古人】前代强者踏出光阴——本式权重 +40。','gold');}
+   if(mv.name==='赌博蛊'){
+    if(S.flags.duboUsed){v=0;await say('【赌博蛊】本局赌运已尽——此式封禁。','bad');}
+    else{var _dbm=0.6+RNG()*1.2;S.flags.duboUsed=true;v=Math.round(v*_dbm);await say('【赌博蛊】赌运一掷——本式 ×'+_dbm.toFixed(2)+'！',_dbm>=1?'gold':'bad');}
+   }
+   if(mv.name==='退一步'){
+    if((S.flags.tybUsed||0)>=2){v=0;await say('【退一步】本场已退过两次——此式封禁。','bad');}
+    else{S.flags.tybUsed=(S.flags.tybUsed||0)+1;S.flags.tybNext=1.6;await say('【退一步】退半步、进两步——下一式 +60%（本场第 '+S.flags.tybUsed+'/2 次）。','gold');}
+   }
+   if(mv.name==='海阔天空'){
+    if(S.flags.hktkUsed){v=0;await say('【海阔天空】本场已开过一次天——此式封禁。','bad');}
+    else{S.flags.hktkUsed=true;S.flags.hktkNext=1.8;fySpecialCut*=0.9;await say('【海阔天空】海天倒悬、抢占先手——下一式 ×1.8，方源本轮总权重 ×0.9。','gold');}
+   }
+   if(_tybNext!==1){v=Math.round(v*_tybNext);await say('【退一步·后劲】本式 ×'+_tybNext.toFixed(1)+'。','gold');}
+   if(_hktkNext!==1){v=Math.round(v*_hktkNext);await say('【海阔天空·借势】本式 ×'+_hktkNext.toFixed(1)+'。','gold');}
    v=trueBuff(mv,v); /* v1.2.9：慧剑/八转仙蛊屋终值增益 */
    var wf=wormCombatFactor();if(wf!==1)v=Math.round(v*wf); /* 蛊群协同：完善度带来轻量杀招稳定性修正 */
    if(S.flags.injured>0)v=Math.max(0,v-(S.flags.injured>=2?20:10)); /* 重伤-20 / 轻伤-10 */
@@ -8022,6 +8162,7 @@ async function fangyuanBossBattle(opts){
    enW+=fval;fyVals.push(fval);
    await say('方源第'+(j3+1)+'式【'+fname+'】权重 '+fval+' · 累计 '+enW,'battle');
   }
+  S.flags.wzRefVal=fyVals.length?Math.max.apply(null,fyVals):0; /* v3.18：无极·无中生有的复现参照 */
   if(fyNullRandomN>0&&fyVals.length){
    for(var fr=0;fr<fyNullRandomN;fr++){
     var fEligible=[];for(var fe=0;fe<fyVals.length;fe++)if(fyVals[fe]>0)fEligible.push(fe);
@@ -8036,6 +8177,22 @@ async function fangyuanBossBattle(opts){
    var fmax=Math.max.apply(null,fyVals);enW=Math.max(0,enW-fmax);
    await say('【空裂】空间崩裂——抹除方源最高权重攻势 '+fmax+'！（方源合计 -'+fmax+'）','gold');
   }
+  if(fyHalfNullN>0&&fyVals.length){ /* v3.19：挡一次/削出手改为抹半式 */
+   for(var fh=0;fh<fyHalfNullN;fh++){
+    var fhElig=[];for(var fhi=0;fhi<fyVals.length;fhi++)if(fyVals[fhi]>0)fhElig.push(fhi);
+    if(!fhElig.length)break;
+    var fhChosen=fhElig[Math.floor(RNG()*fhElig.length)],fhCut=Math.round(fyVals[fhChosen]/2);fyVals[fhChosen]-=fhCut;
+    await say('【削式】抹去方源第'+(fhChosen+1)+'式一半权重（-'+fhCut+'）。','gold');
+   }
+   enW=fyVals.reduce(function(a,b){return a+b;},0);
+  }
+  if(fyControlMul<1&&fyVals.length){
+   var fTopI=0;for(var fti=1;fti<fyVals.length;fti++)if(fyVals[fti]>fyVals[fTopI])fTopI=fti;
+   var fTopOld=fyVals[fTopI];fyVals[fTopI]=Math.round(fTopOld*fyControlMul);
+   enW=fyVals.reduce(function(a,b){return a+b;},0);
+   await say('我方控制招式生效——方源最高单式 '+fTopOld+' → '+fyVals[fTopI]+'。','gold');
+  }
+  if(fyGuardMul<1&&enW>0){var fBeforeGuard=enW;enW=Math.round(enW*fyGuardMul);await say('我方防御招式生效——方源总权重 '+fBeforeGuard+' → '+enW+'。','gold');}
   if(fySpecialCut<1&&enW>0){var fyBeforeCut=enW;enW=Math.round(enW*fySpecialCut);await say('【见面曾相识】方源本轮总权重 '+fyBeforeCut+' → '+enW+'。','gold');}
   if(fyStealRate>0&&enW>0){var fyStolen=Math.min(enW,Math.round(enW*fyStealRate));enW-=fyStolen;myW+=fyStolen;await say('【盗天杀招】截取方源权重 '+fyStolen+' 并纳入我方。','gold');}
   var pr=Math.max(5,Math.min(95,Math.round(myW/(myW+Math.max(1,enW))*100)));
@@ -9166,6 +9323,7 @@ function moveBase(m){
  if(m.t==='wu')return m.wu;
  return Math.round(anchor()/2)+(m.school==='宙道'?(S.flags.wjIce||0):0);
 }
+function specBaseNow(school){return Math.round(100+(Number(S.deducX)||0)*20+anchor()/8)+(school==='宙道'?(S.flags.wjIce||0):0);} /* v3.17：特殊杀招保底基准 */
 /* v2.94：凡道根基——升仙后凡道杀招退出仙道轮盘，转为同流派仙道杀招权重加成；
    并允许一式保留原名升华为仙道杀招。 */
 function fanRootBySchool(){
@@ -9409,7 +9567,7 @@ function fanPool(school,dir){
    攻击＝纯伤害与命中；防御＝护身减伤／挡一次；控制＝削最高式／削一次出手；增幅＝增益／蓄势翻倍。 */
 var FAN_DIR_MUL={'攻':1.25,'防':0.6,'控':0.7,'增':0.55};
 var MOVE_FX_NAME={dmg:'伤害',armor:'护身',block:'挡一次',ctrlTop:'削式',ctrlAct:'削出手',amp:'积势',charge:'蓄势'};
-var MOVE_FX_DESC={dmg:'纯伤害与命中，没有附带效果',armor:'护身减伤：敌方最终总权重 ×0.8（本式伤害明显低）',block:'挡一次：令敌方随机一式失去结算资格（本式伤害最低）',ctrlTop:'削式：敌方最高单式权重 ×0.65',ctrlAct:'削出手：令敌方随机一式的出手落空',amp:'增益：后续我方招式权重 ×1.2（本式伤害偏低）',charge:'蓄势：本式蓄力不结算，后续我方招式权重 ×1.5'};
+var MOVE_FX_DESC={dmg:'纯伤害与命中，没有附带效果',armor:'护身减伤：敌方最终总权重 ×0.8（本式伤害明显低）',block:'挡一次：抹去敌方随机一式一半权重（本式伤害偏低）',ctrlTop:'削式：敌方最高单式权重 ×0.65',ctrlAct:'削出手：抹去敌方随机一式一半权重（本式伤害偏低）',amp:'增益：后续我方招式权重 ×1.2（本式伤害偏低）',charge:'蓄势：本式仍结算少量权重，后续我方招式权重 ×1.5'};
 function fanDirIndex(school,dir,base){var t=FAN_NAMED4[school],arr=(t&&t[dir])?t[dir]:[];return arr.indexOf(base);}
 function moveFxKind(m){
  var d=combatMoveDir(m),school=(m&&m.school)?m.school:'',base=originalMoveBaseName(m&&m.name?m.name:'');
@@ -9421,6 +9579,26 @@ function moveFxKind(m){
  return idx===1?'charge':'amp';
 }
 function moveFxTag(m){var k=moveFxKind(m);return k?(MOVE_FX_NAME[k]||''):'';}
+/* v3.19：七模板统一数值——普通战/方源战/龙公战共用同一份方向结算。
+   返回 {fx 模板, v 本式权重, buff 后续我方倍率, guard 敌方总权重倍率,
+        control 敌方最高式倍率, halfNull 抹半式次数}
+   定价原则：攻最稳；防/控伤害低但有压制；增依赖出招顺序，蓄势不再归零。 */
+function origDirFx(m,v){
+ var fx=moveFxKind(m),d=combatMoveDir(m);
+ if(!fx){
+  if(d==='攻')return {fx:'dmg',v:Math.round(v*1.2),buff:1,guard:1,control:1,halfNull:0};
+  if(d==='防')return {fx:'armor',v:v,buff:1,guard:0.8,control:1,halfNull:0};
+  if(d==='控')return {fx:'ctrlTop',v:v,buff:1,guard:1,control:0.65,halfNull:0};
+  return {fx:'amp',v:v,buff:1.2,guard:1,control:1,halfNull:0};
+ }
+ if(fx==='dmg')return {fx:fx,v:Math.round(v*FAN_DIR_MUL['攻']),buff:1,guard:1,control:1,halfNull:0};
+ if(fx==='armor')return {fx:fx,v:Math.round(v*0.65),buff:1,guard:0.8,control:1,halfNull:0};
+ if(fx==='block')return {fx:fx,v:Math.round(v*0.6),buff:1,guard:1,control:1,halfNull:1};
+ if(fx==='ctrlTop')return {fx:fx,v:Math.round(v*0.75),buff:1,guard:1,control:0.65,halfNull:0};
+ if(fx==='ctrlAct')return {fx:fx,v:Math.round(v*0.6),buff:1,guard:1,control:1,halfNull:1};
+ if(fx==='charge')return {fx:fx,v:Math.round(v*0.35),buff:1.5,guard:1,control:1,halfNull:0};
+ return {fx:fx,v:Math.round(v*0.6),buff:1.2,guard:1,control:1,halfNull:0};
+}
 function originalMoveBaseName(name){
  return String(name||'').replace(/^凡道杀招·/,'').replace(/^仙道杀招·/,'').replace(/^仙·/,'');
 }
@@ -9899,6 +10077,7 @@ function lt2RenderOverview(){
 }
 async function maybeLT2Dizai(){
  if(!isLT2()||S.lv<6)return false;
+ if(S.lv>=7)return false; /* 地灾只属六转；七转后改由天劫/浩劫推进，不再每十年重复渡地灾 */
  var st=ensureLT2State(),age=Number(S.age)||0;
  if(st.lastDizaiAge===null){st.lastDizaiAge=age;return false;}
  if(age-st.lastDizaiAge<10)return false;
@@ -9906,7 +10085,7 @@ async function maybeLT2Dizai(){
  var used=Number(st.tribulationAttempts['dizai']||0);
  if(used>=3)return false;
  await say('六转蛊仙每十年一地灾——劫云不待你准备好。','bad');
- return await runLT2Tribulation(S.lv,'dizai');
+ return await runLT2Tribulation(Math.max(6.5,Number(S.lv)||6.5),'dizai');
 }
 async function runLT2Wanjie(){
  if(!isLT2()||S.flags.wanjiePassed||S.flags.becameZun)return true;
@@ -10666,6 +10845,13 @@ function reviveRunState(st){
  if(!st)return st;
  if(!st.flags)st.flags={};
  if(!st.moves)st.moves=[];
+ /* v3.17：旧档【五指全心剑】并入【五指拳心剑】，保留完整五重。 */
+ for(var _mi=st.moves.length-1;_mi>=0;_mi--){
+  var _mm=st.moves[_mi];if(!_mm||_mm.name!=='五指全心剑')continue;
+  var _wzBase=null;for(var _mj=0;_mj<st.moves.length;_mj++){if(st.moves[_mj]&&st.moves[_mj].name==='五指拳心剑'){_wzBase=st.moves[_mj];break;}}
+  if(_wzBase){_wzBase.wzHalf=false;st.moves.splice(_mi,1);}
+  else{_mm.name='五指拳心剑';_mm.wzHalf=false;}
+ }
  if(!st.marks)st.marks=[];
  if(!st.chr)st.chr=[];
  if(!st.kills)st.kills=[];
@@ -11196,7 +11382,8 @@ else{ var gIdx=await W('性别盘','',[['男',45],['女',45],['中性',10,'#8C8C
   var eraPool=buildWujiMortalPool('era');
   unlockEraMortalLinks(eraPool);
   /* v3.01：凡人期只保留少量重要事件；若当前阶段没有可抽事件，直接跳过游历盘，避免空转。 */
-  if(eraPool.length){
+  /* v3.19：炼天第二世凡人期只走时间线检查点，不再抽取旧经历盘；升仙后恢复正常游历。 */
+  if(eraPool.length&&!(S.eraIdx===10&&S.fyLife===2)){
   var eraCntSecs=[['1次',34],['2次',33],['3次',33]];
   var eraCntIdx=await W(_rgLabel+'·游历事件·次数盘','抽取本地游历事件次数（各约三分之一）',eraCntSecs,{small:true});
   var eraEventN=1+eraCntIdx;
@@ -11255,6 +11442,8 @@ else{ var gIdx=await W('性别盘','',[['男',45],['女',45],['中性',10,'#8C8C
    if(R(0.7)){var _r4=gainRealm(mainSchool().name,1);await say('境界精进：'+realmGainMsg(_r4),'good');}
    else await say('苦修无果，再闭一关。','bad');
   }
+  /* v3.19：五转巅峰后补推进狐仙/王庭这一段，避免凡人期只剩三段就升仙。 */
+  if(S.eraIdx===10&&S.fyLife===2)await lt2MortalCanonCheckpoints();
   var dhSnap=S.dhIdx; /* 升仙全程道心不低于入场值 */
   await say('三交感之期已至——天气、地气、人气，三盘三连成功方可登仙；失败者重伤坠地，耗十年重渡（至多三轮）。','gold');
   await ascendTrialLoop(); /* v1.4.14：试炼轮抽出共用，全时代升仙同此关 */
@@ -11352,6 +11541,7 @@ else{ var gIdx=await W('性别盘','',[['男',45],['女',45],['中性',10,'#8C8C
    if(S.flags.fateWarComplete&&!hasMark('龙鲸洞天·功德方尖碑已行'))travPool.push({n:'龙鲸洞天·功德方尖碑',w:11});
    if(S.flags.fateWarComplete&&S.lv>=7&&!hasMark('兽灾洞天·百兽化身已历'))travPool.push({n:'兽灾洞天·百兽化身',w:9});
   }
+  if(isSecondLife()&&Math.floor(S.lv)>=6)travPool.push({n:'找寻寿蛊',w:9});
   if(RACE_TRAVEL_WEIGHT[S.race]&&!hasMark('种族传承·'+S.race))travPool.push({n:'种族传承·'+S.race,w:RACE_TRAVEL_WEIGHT[S.race]});
   /* v1.14.36：游历池统一按时代过滤 */
   travPool=travPool.filter(function(x){return eventEraAllowed(x.n)&&travelEventEraAllowed(x.n)&&nameAllowed(x.n);});
@@ -11453,6 +11643,7 @@ else{ var gIdx=await W('性别盘','',[['男',45],['女',45],['中性',10,'#8C8C
     /* v2.74 B：升仙后仅窗口未关时可补抢 */
     {n:'狐仙福地·完整认主',w:16,g:function(){return !hasMark('狐仙真传')&&!S.flags.huxianBlessedLandOwned&&!S.flags.huxianFangYuanClaimed&&!hasMark('狐仙福地·完整认主')&&(hasMark('狐仙地缘')||S.lv>=5)&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成')&&!hasMark('至尊仙胎·玩家')&&Math.floor(S.lv)<=7;}},
     {n:'八十八角真阳楼·核心夺取',w:10,g:function(){return S.flags.wangtingBlessedLandOwned&&hasMark('王庭福地·完整争夺')&&S.lv>=7&&!hasMark('八十八角真阳楼·核心夺取');}},
+    {n:'八十八角真阳楼·寿蛊',w:11,g:function(){return !!S.flags.zhenyangTowerOwned&&!S.flags.shouGuOwned;}},
     {n:'不败福地·成功道痕争夺',w:11,g:function(){return S.lv>=7&&!hasMark('不败福地·成功道痕争夺');}},
     {n:'琅琊派·炼炉护阵',w:11,g:function(){return S.lv>=7&&!hasMark('琅琊派·炼炉护阵');}},
     {n:'龙鲸乐土·悔哭海',w:11,g:function(){return S.lv>=6&&!hasMark('悔哭海·沈家线');}},
@@ -11548,6 +11739,15 @@ else{ var gIdx=await W('性别盘','',[['男',45],['女',45],['中性',10,'#8C8C
      ckpt(di+1); /* v2.79：安全边界存档 */
      continue;
     }
+   }
+   /* v3.19：寿元将尽时直接触发「找寻寿蛊」，不占经历槽位，每轮低寿最多三次。 */
+   if(isLT2()&&S.life>(S.maxLife||0)*0.5)S.flags.shouGuCrisisN=0;
+   if(isLT2()&&S.lv>=6&&S.life<=20&&(S.flags.shouGuCrisisN||0)<3){
+    S.flags.shouGuCrisisN=(S.flags.shouGuCrisisN||0)+1;
+    await say('你的寿轮已经枯到见底，再找不到寿蛊，下一次闭关就可能坐化。你只能放下手头的事，去找寿蛊。','bad');
+    await doTravail('找寻寿蛊',true);
+    await injuryTick();renderPanel();
+    di--;ckpt(di+1);continue;
    }
    /* v3.03：触发盘不占经历次数，也不消耗抽取槽位；每次抽取前都检查，
       包括时代盘阶段，避免龙宫/兽灾这类晚期触发永远等不到。 */
@@ -12138,7 +12338,10 @@ var RAND_EVENTS=[
 ];
 async function daoYuanBurstCheck(){ /* v2.50 修复：道缘≥3 的「道缘显化」改为达到即触发的通用检查，由每段事件后的钩子调用——此前这段判定只写在「道缘机缘」事件内部，其它来源把道缘攒到 3 点以上也永远不会显化。 */
  if(!S||!S.flags)return false;
- if((S.flags.daoYuan||0)<3||S.flags.daoYuanBurst)return false;
+ var _dy=Math.floor(S.flags.daoYuan||0);
+ var _dyAt=Math.floor(S.flags.daoYuanBurstAt||(S.flags.daoYuanBurst?3:0));
+ if(_dy-_dyAt<3)return false;
+ S.flags.daoYuanBurstAt=_dyAt+3;
  S.flags.daoYuanBurst=true;
 
    
@@ -14058,6 +14261,23 @@ async function doTravail(n,force){
   else{await wormUp(1);gainLife(2);await say('蛊材入手，蛊虫完善度+1，寿元恢复2年。','gold');}
   S.marks.push('种族传承·'+S.race);chr('种族传承·'+S.race);renderPanel();return;
  }
+ /* v3.19：普通游历·寿蛊残须（非专属小延寿来源）。原著：寿蛊形如参须老树根，能增添新寿；真阳楼最易寻，但蜕下的残须可能流落市面。 */
+ /* v3.19：找寻寿蛊——按 5/10/20/30 年分层；寿元将尽时由主流程直接触发本事件。 */
+ if(n==='找寻寿蛊'){
+  await say('你循着北原旧地名一路找去。寿蛊形如参须老树根，年份越久越难见；五年、十年尚能循迹，二十年以上就要看运气与运道造化了。','sys');
+  var sgPick=await optW('找寻寿蛊',[['寻五年寿蛊',35],['寻十年寿蛊',30],['寻二十年寿蛊',22],['寻三十年寿蛊',13]]);
+  var sgYr=[5,10,20,30][sgPick];
+  var sgBase=[58,46,30,16][sgPick];
+  var sgR=Math.min(88,sgBase+rlm('运道')*4+rlm('炼道')*2+(S.tIdx||0)*2+(S.flags.sgFound?6:0));
+  if(await rollW(sgR,'找寻寿蛊·'+sgYr+'年（成功率 '+sgR+'%）')){
+   extendLife(sgYr);S.flags.sgFound=(S.flags.sgFound||0)+1;
+   if(!hasMark('寿蛊残须'))S.marks.push('寿蛊残须');
+   await say('你在老树根下截住一只'+sgYr+'年寿蛊，参须状的身子还在轻轻抽动。寿元上限+'+sgYr+'。','gold');
+  }else{
+   await say('你在风雪里搜寻了两年，只翻到几截失去生气的蜕壳，寿蛊没有出现。','bad');
+  }
+  renderPanel();return;
+ }
  /* v1.82 试改新增：元始时期升仙后游历。古井为游戏原创遗迹，不冒充元始仙尊遗府。 */
  if(n==='三气古井'){
   await say('山腹深处有一口被碎石半掩的古井。井中气息分作三层，彼此牵引却不相混；井沿留着后人反复修补的痕迹，看不出它与元始仙尊本人有何关联。你判断这里更像一处早年修行者留下的试验场。','sys');
@@ -14643,6 +14863,39 @@ var COMBAT_SPECIAL_FX={
  '见面曾相识':{cut:0.5,desc:'压低敌方本回合总权重50%'}
 };
 function combatSpecialFx(name){return COMBAT_SPECIAL_FX[name]||null;}
+/* v3.19：敌方具名招式效果。此前专属敌招只有权重与方向，没有具体结算；
+   这里给常见具名招式补上可读、可结算的效果，未登记的敌招仍按方向模板走。 */
+var ENEMY_SPECIAL_FX={
+ '万狼阵':{buff:1.12,desc:'群狼结阵——后续敌方招式权重 ×1.12'},
+ '狼王令':{buff:1.10,desc:'狼王号令——后续敌方招式权重 ×1.10'},
+ '血影':{guard:0.92,desc:'血影分身护体——我方最终总权重 ×0.92'},
+ '血手印':{atk:1.12,desc:'血手印贯身——本式权重 ×1.12'},
+ '全力以赴':{atk:1.15,desc:'全力以赴——本式权重 ×1.15'},
+ '春秋蝉·逆流':{guard:0.92,desc:'光阴逆流一瞬——我方最终总权重 ×0.92'},
+ '定仙游':{guard:0.92,desc:'定仙游护身——我方最终总权重 ×0.92'},
+ '血神子':{buff:1.12,desc:'血魂自生——后续敌方招式权重 ×1.12'},
+ '血脉':{buff:1.10,desc:'血脉奔涌——后续敌方招式权重 ×1.10'},
+ '血气':{atk:1.10,desc:'血气冲腾——本式权重 ×1.10'},
+ '血颅':{control:0.92,desc:'血颅镇压——我方最高单式 ×0.92'},
+ '万我大手印':{atk:1.15,desc:'万我大手印——本式权重 ×1.15'},
+ '龙力':{atk:1.12,desc:'龙力加身——本式权重 ×1.12'},
+ '我力':{buff:1.10,desc:'我力自增——后续敌方招式权重 ×1.10'},
+ '月刃':{atk:1.10,desc:'月刃破空——本式权重 ×1.10'},
+ '自力更生':{buff:1.10,desc:'自力更生——后续敌方招式权重 ×1.10'},
+ '万犬听令':{buff:1.10,desc:'万犬听令——后续敌方招式权重 ×1.10'},
+ '三更蛊':{control:0.92,desc:'三更蛊催梦——我方最高单式 ×0.92'},
+ '黑烟':{control:0.94,desc:'黑烟蔽目——我方最高单式 ×0.94'},
+ '骨钉':{atk:1.10,desc:'骨钉透体——本式权重 ×1.10'},
+ '阴手':{control:0.94,desc:'阴手锁脉——我方最高单式 ×0.94'},
+ '遁影':{guard:0.94,desc:'遁影藏形——我方最终总权重 ×0.94'},
+ '摄魂':{control:0.92,desc:'摄魂夺念——我方最高单式 ×0.92'},
+ '骨锁':{control:0.92,desc:'骨锁困身——我方最高单式 ×0.92'},
+ '八大兽力虚影':{atk:1.12,desc:'八大兽力齐出——本式权重 ×1.12'},
+ '巨灵身':{guard:0.92,desc:'巨灵身横挡——我方最终总权重 ×0.92'},
+ '螺旋骨枪蛊':{atk:1.12,desc:'螺旋骨枪破甲——本式权重 ×1.12'},
+ '力气蛊':{buff:1.10,desc:'力气蛊催力——后续敌方招式权重 ×1.10'}
+};
+function enemySpecialFx(name){return ENEMY_SPECIAL_FX[String(name||'').replace(/^仙·/,'')]||null;}
 function combatMoveTagHtml(m){
  var d=combatMoveDir(m),name=combatMoveDirName(m);
  var cls=d==='攻'?'attack':(d==='防'?'defense':(d==='控'?'control':'buff'));
@@ -14907,6 +15160,8 @@ function resetBattleFlags(){
  S.flags.battleSaveCount=0;S.flags.battleSaveTags={};S.flags.batchSaveUsed=false;
  S.flags.wjUsed=false;S.flags.gjUsed=false;S.flags.baimengUsed=false;S.flags.immortalHouseUsed=false;S.flags.longgongDreamUsed=false;
  S.flags.futureNow=false;S.flags.futureUsed=false;
+ /* v3.18：补齐招式专属效果的每场状态 */
+ S.flags.duboUsed=false;S.flags.tybUsed=0;S.flags.tybNext=1;S.flags.hktkUsed=false;S.flags.hktkNext=1;S.flags.wzRefVal=0;
 }
 async function duel(eT,label,opts){
  opts=opts||{};
@@ -14934,8 +15189,8 @@ async function duel(eT,label,opts){
  /* v1.0.13 分段出手：我方先连出 nP 式，敌方再连出 nE 式（不再交替） */
  var myW=0,enW=0,wjCut=1; /* v1.0.20：五禁玄光气对敌折扣 */
  /* v2.14：四属性效果累积值；增益只强化后续出手，防御/控制在双方出手后结算。 */
- var myMoves=[],myBuffMul=1,myGuardMul=1,myControlMul=1,myAttackN=0,myStealRate=0,myNullRandomN=0,mySpecialCut=1;
- var enBuffMul=1,enGuardMul=1,enControlMul=1,enAttackN=0;
+ var myMoves=[],myBuffMul=1,myGuardMul=1,myControlMul=1,myAttackN=0,myStealRate=0,myNullRandomN=0,myHalfNullN=0,mySpecialCut=1;
+ var enBuffMul=1,enGuardMul=1,enControlMul=1,enAttackN=0,enHalfNullN=0;
  await say('—— 我方出手段 ——','battle');
  for(var i=0;i<nP;i++){
   /* v1.1.11 修复（玩家反馈：逆流河未认主却能使用杀招）：河内封禁蛊虫与杀招——
@@ -14953,6 +15208,8 @@ async function duel(eT,label,opts){
    var ml=moveWheelList();
    var mvi=await bw('我方杀招轮·第'+(i+1)+'式',label,ml.map(function(m,j){return [combatMoveLabel(m),wheelWeight(m)];}),{small:true});
    var mv=ml[mvi];
+   var _tybNext=Number(S.flags.tybNext)||1;S.flags.tybNext=1;
+   var _hktkNext=Number(S.flags.hktkNext)||1;S.flags.hktkNext=1;
    if(mv.t==='house'){S.flags.immortalHouseUsed=true;await say('【'+mv.name+'】本体受你催动，化作护身阵势投入战斗。','gold');}
    if(mv.t==='dream'){S.flags.longgongDreamUsed=true;wjCut=Math.min(wjCut,0.88);await say('【'+mv.name+'】梦境回廊铺开——敌方本回合权重 ×0.88。','gold');}
    var dv=await dynMoveVal(mv,nP); /* v1.2.9：加传本回合行动数（自由残缺变用） */
@@ -14966,6 +15223,8 @@ async function duel(eT,label,opts){
    if(mv.name==='鬼不觉'){v=Math.round(v*1.2);again=true;S.flags.gjUsed=true;} /* v1.2.6：每场限一次（用后置 0 不可再抽） */
    if(mv.name==='白日梦'){v+=30;if(!S.flags.baimengUsed){S.flags.baimengUsed=true;nE=Math.max(1,nE-2);await say('白日梦——敌方两次出手化入虚无！（本场出手 -2；本式每场限用一次）','gold');}else await say('白日梦——迷梦再临，此式权重 +30。','gold');} /* v1.2.6：+50→+30；本式每场限一次（用后置 0 不可再抽） */
    if(mv.name==='救死扶伤'){v=Math.round(v*1.2);await say('【救死扶伤】人道疗愈入体——此式 ×1.2。','gold');} /* v1.1.6【C3】 */
+   if(mv.name==='五指拳心剑'&&mv._wzFull){myControlMul*=0.8;await say('【'+mv.name+'】五重皆成，剑心压敌——敌方最高单式权重 ×0.8。','gold');}
+   if(mv.name==='时砂倒流'){myControlMul*=0.9;await say('【时砂倒流】时砂侵蚀——敌方最高单式权重 ×0.9。','gold');}
    if(mv.name==='空裂'){ /* v1.1.8 空裂：增自身权重 + 抹除对方一次最高权重攻击（每场限用一次，用后本场禁用） */
     if(S.flags.konglieUsed){v=0;await say('【空裂】本场已用尽——此式暂不可再次使用，招式仍保留。','bad');}
     else{S.flags.konglieUsed=true;v=Math.round(v*1.35);S.flags.konglieErase=true;await say('【空裂】撕开虚空——本式 ×1.35，并抹除对方一次权重最高的攻击！','gold');}
@@ -14989,20 +15248,17 @@ async function duel(eT,label,opts){
     if(S.flags.wjUsed){v=0;await say('【五禁玄光气】本场已用过一次——此式封禁（权重 0）。','bad');}
     else{S.flags.wjUsed=true;wjCut=0.9;await say('【五禁玄光气】爆发——禁制五道，敌方本回合权重 ×0.9。','gold');}
    }
-   /* 四属性基础效果：攻击强化本式；增益累积到后续招式；防御/控制留待敌方出手后结算。 */
-   var myDir=combatMoveDir(mv),mfx=moveFxKind(mv);
+   /* 四属性基础效果：统一走 origDirFx（v3.19） */
+   var myDir=combatMoveDir(mv);
    if(myBuffMul>1)v=Math.round(v*myBuffMul);
-   if(mfx==='charge'){v=0;myBuffMul*=1.5;await say('【增益属性】'+mv.name+' 本式蓄势不结算，后续我方招式权重 ×'+myBuffMul.toFixed(2)+'。','gold');}
-   else if(mfx==='amp'){v=Math.round(v*FAN_DIR_MUL['增']);myBuffMul*=1.2;await say('【增益属性】'+mv.name+' 后续我方招式权重 ×'+myBuffMul.toFixed(2)+'。','gold');}
-   else if(mfx==='armor'){v=Math.round(v*FAN_DIR_MUL['防']);myGuardMul*=0.8;await say('【防御属性】'+mv.name+' 敌方最终总权重再降低 20%。','gold');}
-   else if(mfx==='block'){v=Math.round(v*0.5);myNullRandomN+=1;await say('【防御属性】'+mv.name+' 护身一次：令敌方随机一式失去结算资格。','gold');}
-   else if(mfx==='ctrlTop'){v=Math.round(v*FAN_DIR_MUL['控']);myControlMul*=0.65;await say('【控制属性】'+mv.name+' 敌方最高单式权重再降低 35%。','gold');}
-   else if(mfx==='ctrlAct'){v=Math.round(v*0.6);myNullRandomN+=1;await say('【控制属性】'+mv.name+' 另削对方一次出手：随机一式落空。','gold');}
-   else if(mfx==='dmg'){myAttackN++;v=Math.round(v*FAN_DIR_MUL['攻']);await say('【攻击属性】'+mv.name+' 本式权重提升 25%。','gold');}
-   else if(myDir==='攻'){myAttackN++;v=Math.round(v*1.2);await say('【攻击属性】本式权重提升 20%。','gold');}
-   else if(myDir==='增'){myBuffMul*=1.2;await say('【增益属性】后续我方招式权重 ×'+myBuffMul.toFixed(2)+'。','gold');}
-   else if(myDir==='防'){myGuardMul*=0.8;await say('【防御属性】敌方最终总权重再降低 20%。','gold');}
-   else if(myDir==='控'){myControlMul*=0.65;await say('【控制属性】敌方最高单式权重再降低 35%。','gold');}
+   var _ofx=origDirFx(mv,v);
+   v=_ofx.v;
+   if(_ofx.fx==='dmg')myAttackN++;
+   if(_ofx.buff!==1)myBuffMul*=_ofx.buff;
+   if(_ofx.guard!==1)myGuardMul*=_ofx.guard;
+   if(_ofx.control!==1)myControlMul*=_ofx.control;
+   if(_ofx.halfNull)myHalfNullN+=_ofx.halfNull;
+   await say('【'+MOVE_FX_NAME[_ofx.fx]+'】'+mv.name+' '+MOVE_FX_DESC[_ofx.fx]+'（本式 '+v+'）','gold');
    if(mv.fanAscended){
     if(myDir==='攻')v=Math.round(v*1.08);
     else if(myDir==='防')myGuardMul*=0.95;
@@ -15011,6 +15267,22 @@ async function duel(eT,label,opts){
     else v=Math.round(v*1.08);
     await say('【凡道升华】'+mv.name+'——'+(myDir==='防'?'护体再减 5%':myDir==='控'?'控势再减 5%':myDir==='增'?'后续增益再 +5%':'本式权重 +8%')+'。','gold');
    }
+   /* v3.18：补齐此前只有文案、没有结算的招式专属效果 */
+   if(mv.name==='前有古人'){v+=40;await say('【前有古人】前代强者踏出光阴——本式权重 +40。','gold');}
+   if(mv.name==='赌博蛊'){
+    if(S.flags.duboUsed){v=0;await say('【赌博蛊】本局赌运已尽——此式封禁。','bad');}
+    else{var _dbm=0.6+RNG()*1.2;S.flags.duboUsed=true;v=Math.round(v*_dbm);await say('【赌博蛊】赌运一掷——本式 ×'+_dbm.toFixed(2)+'！',_dbm>=1?'gold':'bad');}
+   }
+   if(mv.name==='退一步'){
+    if((S.flags.tybUsed||0)>=2){v=0;await say('【退一步】本场已退过两次——此式封禁。','bad');}
+    else{S.flags.tybUsed=(S.flags.tybUsed||0)+1;S.flags.tybNext=1.6;await say('【退一步】退半步、进两步——下一式 +60%（本场第 '+S.flags.tybUsed+'/2 次）。','gold');}
+   }
+   if(mv.name==='海阔天空'){
+    if(S.flags.hktkUsed){v=0;await say('【海阔天空】本场已开过一次天——此式封禁。','bad');}
+    else{S.flags.hktkUsed=true;S.flags.hktkNext=1.8;myControlMul*=0.9;await say('【海阔天空】海天倒悬、抢占先手——下一式 ×1.8，敌方最高单式 ×0.9。','gold');}
+   }
+   if(_tybNext!==1){v=Math.round(v*_tybNext);await say('【退一步·后劲】本式 ×'+_tybNext.toFixed(1)+'。','gold');}
+   if(_hktkNext!==1){v=Math.round(v*_hktkNext);await say('【海阔天空·借势】本式 ×'+_hktkNext.toFixed(1)+'。','gold');}
    v=trueBuff(mv,v); /* v1.2.9：慧剑/八转仙蛊屋终值增益 */
    if(S.flags.injured>0)v=Math.max(0,v-(S.flags.injured>=2?20:10)); /* 重伤-20 / 轻伤-10 */
    
@@ -15059,18 +15331,49 @@ async function duel(eT,label,opts){
   else if(enDir==='增'){enBuffMul*=1.2;await say('【敌方·增益属性】后续敌方招式权重 ×'+enBuffMul.toFixed(2)+'。','bad');}
   else if(enDir==='防'){enGuardMul*=0.8;await say('【敌方·防御属性】我方最终总权重再降低 20%。','bad');}
   else if(enDir==='控'){enControlMul*=0.65;await say('【敌方·控制属性】我方最高单式权重再降低 35%。','bad');}
+  var eSp=enemySpecialFx(efx.name);
+  if(eSp){
+   if(eSp.atk)ev2=Math.round(ev2*eSp.atk);
+   if(eSp.buff)enBuffMul*=eSp.buff;
+   if(eSp.guard)enGuardMul*=eSp.guard;
+   if(eSp.control)enControlMul*=eSp.control;
+   if(eSp.halfNull)enHalfNullN+=eSp.halfNull;
+   await say('【'+efx.name+'】'+eSp.desc+'。','bad');
+  }
   enW+=ev2;enMoves.push(ev2);
   log('敌方第'+(j2+1)+'式'+combatMoveLabel(efx)+' +'+ev2,'battle');
   await say('敌方第'+(j2+1)+'式'+combatMoveLabel(efx)+' 权重 '+ev2+' · 累计 '+enW,'battle');
  }
+ S.flags.wzRefVal=enMoves.length?Math.max.apply(null,enMoves):0; /* v3.18：无极·无中生有的复现参照 */
  if(S.flags.konglieErase&&enMoves.length){ /* v1.1.8 空裂：抹除敌方权重最高的一式 */
   S.flags.konglieErase=false;
   var mxI=0;for(var kx=1;kx<enMoves.length;kx++)if(enMoves[kx]>enMoves[mxI])mxI=kx;
   var mx=enMoves[mxI];enMoves[mxI]=0;enW-=mx;
   await say('【空裂】空间崩裂——抹除敌方最高权重攻势 '+mx+'！（敌方合计 -'+mx+'）','gold');
  }
+ /* v3.19：挡一次/削出手改为抹去随机一式的一半权重（不再整式清零） */
+ if(myHalfNullN>0&&enMoves.length){
+  for(var hn=0;hn<myHalfNullN;hn++){
+   var hElig=[];for(var hi=0;hi<enMoves.length;hi++)if(enMoves[hi]>0)hElig.push(hi);
+   if(!hElig.length)break;
+   var hChosen=hElig[Math.floor(RNG()*hElig.length)];
+   var hCut=Math.round(enMoves[hChosen]/2);enMoves[hChosen]-=hCut;
+   await say('【削式】抹去敌方第'+(hChosen+1)+'式一半权重（-'+hCut+'）。','gold');
+  }
+  enW=enMoves.reduce(function(a,b){return a+b;},0);
+ }
  /* 四属性对双方总账生效：防御削弱对方总权重，控制压制对方最高单式。 */
  if(myControlMul<1&&enMoves.length){var eMaxI=0;for(var ecI=1;ecI<enMoves.length;ecI++)if(enMoves[ecI]>enMoves[eMaxI])eMaxI=ecI;var eOld=enMoves[eMaxI];enMoves[eMaxI]=Math.round(eOld*myControlMul);enW=enMoves.reduce(function(a,b){return a+b;},0);await say('我方控制招式生效——敌方最高单式 '+eOld+' → '+enMoves[eMaxI]+'。','battle');}
+ if(enHalfNullN>0&&myMoves.length){
+  for(var ehn=0;ehn<enHalfNullN;ehn++){
+   var eElig=[];for(var ehi=0;ehi<myMoves.length;ehi++)if(myMoves[ehi]>0)eElig.push(ehi);
+   if(!eElig.length)break;
+   var eChosen=eElig[Math.floor(RNG()*eElig.length)];
+   var eCut=Math.round(myMoves[eChosen]/2);myMoves[eChosen]-=eCut;
+   await say('【敌方削式】抹去我方第'+(eChosen+1)+'式一半权重（-'+eCut+'）。','bad');
+  }
+  myW=myMoves.reduce(function(a,b){return a+b;},0);
+ }
  if(enControlMul<1&&myMoves.length){var mMaxI=0;for(var mcI=1;mcI<myMoves.length;mcI++)if(myMoves[mcI]>myMoves[mMaxI])mMaxI=mcI;var mOld=myMoves[mMaxI];myMoves[mMaxI]=Math.round(mOld*enControlMul);myW=myMoves.reduce(function(a,b){return a+b;},0);await say('敌方控制招式生效——我方最高单式 '+mOld+' → '+myMoves[mMaxI]+'。','bad');}
  if(myGuardMul<1){var enBeforeGuard=enW;enW=Math.round(enW*myGuardMul);await say('我方防御招式生效——敌方总权重 '+enBeforeGuard+' → '+enW+'。','gold');}
  if(enGuardMul<1){var myBeforeGuard=myW;myW=Math.round(myW*enGuardMul);await say('敌方防御招式生效——我方总权重 '+myBeforeGuard+' → '+myW+'。','bad');}
@@ -15092,7 +15395,7 @@ async function duel(eT,label,opts){
   enW-=stolen;myW+=stolen;
   await say('【盗天杀招】截取敌方权重 '+stolen+' 并纳入我方——双方总账同步变化。','gold');
  }
- await say('【四属性结算明细】我方：攻击 '+myAttackN+' 式（每式×1.2），后续增益×'+myBuffMul.toFixed(2)+'，防御压低敌方总权重×'+myGuardMul.toFixed(2)+'，控制压低敌方最高单式×'+myControlMul.toFixed(2)+'。敌方：攻击 '+enAttackN+' 式（每式×1.2），后续增益×'+enBuffMul.toFixed(2)+'，防御压低我方总权重×'+enGuardMul.toFixed(2)+'，控制压低我方最高单式×'+enControlMul.toFixed(2)+'。','gold');
+ await say('【四属性结算明细】我方：攻击 '+myAttackN+' 式，后续增益×'+myBuffMul.toFixed(2)+'，防御压低敌方总权重×'+myGuardMul.toFixed(2)+'，控制压低敌方最高单式×'+myControlMul.toFixed(2)+'，抹半式 '+myHalfNullN+' 次。敌方：攻击 '+enAttackN+' 式，后续增益×'+enBuffMul.toFixed(2)+'，防御压低我方总权重×'+enGuardMul.toFixed(2)+'，控制压低我方最高单式×'+enControlMul.toFixed(2)+'，抹半式 '+enHalfNullN+' 次。','gold');
  await say('—— 敌方出手完毕（'+nE+' 式 · 合计 '+enW+'）——','battle');
  var mul=S.flags.molu?1.5:1; /* v2.10：魔罗仍全局×1.5；血道×2已在每式血道招式中结算 */
  var bgB=bloodGodBonus(); /* v1.1.5：血神子被动——额外普攻权重 */
@@ -15564,6 +15867,8 @@ async function lt2MortalCanonCheckpoints(){
  while(guard++<LT2_MORTAL_TIMELINE.length+1){
   p=lt2MortalCurrentPhase();
   if(!p)return;
+  /* 狐仙/王庭是五转巅峰的原著节点：留在凡人时间线，但必须等前三个阶段与五转突破都完成。 */
+  if(p.id==='huxian_wangting'&&S.lv<5)return;
   /* v3.02：时间线不再限制修为，按顺序推进；修为只影响事件难度与收益。 */
   if(!lt2MortalCanonAvailable(p)){
    if(!hasMark('LT2时间线·'+p.id+'·未参与')){S.marks.push('LT2时间线·'+p.id+'·未参与');chr('时间线·'+p.name+'·无事件可入局');}
@@ -15587,18 +15892,9 @@ async function lt2MortalCanonCheckpoints(){
    await say('你避开了【'+p.canon+'】的漩涡，把这段时日用在了自己身上。','sys');
    spendLife(2);
    if(S.life<=0){await ending('寿元尽消','寿数如烛，燃尽在登仙路上。');return;}
-   /* v3.02：不参与原著事件时补一次经历盘奖励事件。
-      现阶段直接复用已有事件（等级/蛊虫/流派/道心各一条），后续可替换成专属小事件。 */
-   var _pb=[['专心修炼',24],['完善蛊虫',16],['研习流派',16],['外出游历',16],['采猎寻材',11],['切磋试招',6],['旧诺',6],['道心·旧恩',5]];
-   _pb=_pb.filter(function(x){
-    if(x[0]==='旧诺'&&hasMark('旧诺·已了'))return false;
-    if(x[0]==='道心·旧恩'&&hasMark('旧恩·已了'))return false;
-    return true;
-   });
-   var _pi=await W('时间线·个人修行','不参与原著事件时，用这段时日做什么',_pb,{small:true});
-   await genericEvent(_pb[_pi][0]);
+   await mortalLvGain(1,'避开原著事件·自行修炼');
    if(!hasMark('LT2时间线·'+p.id+'·未参与'))S.marks.push('LT2时间线·'+p.id+'·未参与');
-   chr('个人修行·'+_pb[_pi][0]);
+   chr('个人修行·避开原著事件');
   }
   if(p.id==='baigu_shang')await lt2ShangXinciBeat(3);
   /* 参与失败或分支未写入成果时，也要把该阶段视为已了结，避免同一段反复询问。 */
@@ -17966,6 +18262,9 @@ async function sparRound(eT,label,onWin,onLose,opts){
    封山争夺与传承之争 deathCut 0.10。
    硬失败：任一段战败立即退出，重伤且不给任何主属性。 */
 async function canonBaiguStory(){
+ if(!S.flags)S.flags={};
+ if(!Array.isArray(S.marks))S.marks=[];
+ if(!S.flags.worldAssets)S.flags.worldAssets={};
  if(S.flags.baiguRunDone){await say('白骨山的石窟你已经走过一遍。山口封着新土，你不再往里走。','');chr('白骨山百家传·重游');return;}
  S.flags.baiguRunDone=true;
  S.flags.baiguFailed=false;
@@ -18118,7 +18417,7 @@ function auditBaiguBaijiaStory(){
  var out={ok:true,checks:[],errors:[]},src=String(canonBaiguStory),disp=String(canonMortalEvent),run=String(runGame);
  function ck(name,ok,detail){out.checks.push({name:name,ok:!!ok,detail:detail||''});if(!ok)out.errors.push(name);}
  ck('原著事件盘仍分发到白骨山百家传',/name==='白骨山百家传'\)return await canonBaiguStory\(\)/.test(disp),'canonMortalEvent 分发入口未改');
- ck('事件盘时间线保留白骨山阶段且入口一次性门控',/白骨山百家传/.test(String(LT2_MORTAL_TIMELINE))&&/baiguRunDone/.test(src),'时间线仍以白骨山为一段；重入时直接收束');
+ ck('事件盘时间线保留白骨山阶段且入口一次性门控',/白骨山百家传/.test(JSON.stringify(LT2_MORTAL_TIMELINE))&&/baiguRunDone/.test(src),'时间线仍以白骨山为一段；重入时直接收束');
  ck('入山三路门槛各不相同',/白骨山百家传·入山三路/.test(src)&&/随百家寨的考察队上山/.test(src)&&/夜探后山石窟/.test(src)&&/循百生、百花兄妹的痕迹/.test(src)&&/S\.wormIdx<1/.test(src),'①交名号 ②需带蛊虫（不足自动降档） ③需循迹判定');
  ck('三条入口各有明文后果与失败代价',/没动白骨山的一块骨头/.test(src)&&/能把骨材写进账册/.test(src)&&/这条线索过后还会用上一次/.test(src)&&/道心-1/.test(src));
  ck('只保留一场死斗与一场切磋',(src.match(/await backRound\(/g)||[]).length===1&&(src.match(/await sparRound\(/g)||[]).length===1,'其余段落改为文本、判定与交涉');
@@ -18142,7 +18441,7 @@ function auditQingmaoOutsiderStory(){
  var out={ok:true,checks:[],errors:[]},src=String(canonQingmaoOutsider),disp=String(canonMortalEvent),run=String(runGame);
  function ck(name,ok,detail){out.checks.push({name:name,ok:!!ok,detail:detail||''});if(!ok)out.errors.push(name);}
  ck('原著事件盘仍分发到青茅山覆灭·外人视角',/name==='青茅山覆灭·外人视角'\)return await canonQingmaoOutsider\(\)/.test(disp),'canonMortalEvent 分发入口');
- ck('时间线保留青茅山外人视角且不覆盖原住民版',/青茅山覆灭·外人视角/.test(String(LT2_MORTAL_TIMELINE))&&/!qingmaoBirth\(\)/.test(String(lt2MortalCanonAvailable))&&/qingmaoOutsiderRunDone/.test(src),'青茅山出身者走亲身经历版，本版只对外人开放');
+ ck('时间线保留青茅山外人视角且不覆盖原住民版',/青茅山覆灭·外人视角/.test(JSON.stringify(LT2_MORTAL_TIMELINE))&&/!qingmaoBirth\(\)/.test(String(lt2MortalCanonAvailable))&&/qingmaoOutsiderRunDone/.test(src),'青茅山出身者走亲身经历版，本版只对外人开放');
  ck('五段结构齐备',/青茅山覆灭·外人入山盘/.test(src)&&/青茅山覆灭·山门乱局/.test(src)&&/青茅山覆灭·血幕与冰潮/.test(src)&&/青茅山覆灭·事后盘/.test(src),'入山→乱局→血幕冰潮→事后→结算');
  ck('入山三路门槛不同且缺条件自动降档',/canGoods/.test(src)&&/canLedger/.test(src)&&/route===0&&!canGoods/.test(src)&&/route===1&&!canLedger/.test(src)&&/route=2;/.test(src),'缺蛊或缺才情时降为③循白光路线');
  ck('外人直接参与争夺，而非旁观',/抢进血幕/.test(src)&&/夺一枚冰魄残晶/.test(src)&&/钻进祖地废墟，取灵泉余脉/.test(src),'血幕抢页／夺晶／取泉三条参与线');
@@ -18334,7 +18633,7 @@ function auditShangArenaStory(){
  var out={ok:true,checks:[],errors:[]},src=String(canonShangArena),disp=String(canonMortalEvent),run=String(runGame);
  function ck(name,ok,detail){out.checks.push({name:name,ok:!!ok,detail:detail||''});if(!ok)out.errors.push(name);}
  ck('原著事件盘仍分发到商家竞技场',/name==='商家竞技场'\)return await canonShangArena\(\)/.test(disp),'canonMortalEvent 分发入口未改');
- ck('时间线保留商家城阶段且入口一次性门控',/商家竞技场/.test(String(LT2_MORTAL_TIMELINE))&&/shangArenaRunDone/.test(src),'时间线仍以商家城为一段；重入时直接收束');
+ ck('时间线保留商家城阶段且入口一次性门控',/商家竞技场/.test(JSON.stringify(LT2_MORTAL_TIMELINE))&&/shangArenaRunDone/.test(src),'时间线仍以商家城为一段；重入时直接收束');
  ck('入局三路门槛各不相同',/商家竞技场·入局三路/.test(src)&&/下场斗蛊/.test(src)&&/押注看局/.test(src)&&/替商家看场/.test(src)&&/S\.wormIdx<1/.test(src),'①押自己一只蛊 ②先垫本金 ③挂名当差；缺蛊缺本金自动降档');
  ck('三条入口各有明文后果与失败代价',/能把赏金蛊材带走/.test(src)&&/赚得也最薄/.test(src)&&/记在了你头上/.test(src)&&/道心-1/.test(src));
  ck('只保留斗蛊与切磋两场对局',(src.match(/await sparRound\(/g)||[]).length===2&&!/await backRound\(/.test(src),'原账房死斗、看台死斗已改为判定');
@@ -19163,10 +19462,20 @@ async function doKeyTrial(n,force){
   await say('光阴长河深处，七座石莲岛随波浮沉。红莲魔尊把七道真传分开藏在不同的岛上——你锁定的只是其中一座。春秋蝉是他留下的原钥匙，但河面上还留着红莲印记与旧航标；没有蝉，也未必进不去。','gold');
   var rlAll=[['借春秋蝉残息校准河向',chanTier()>0?40:18],['循红莲印记与旧航标找岛',(hasRedLotusMark()||hasMark('石莲岛航标'))?38:22],['以宙道杀招强行逆流',hasSchool('宙道')?36:18]];
   var rl=await optW('石莲岛·接近路线',rlAll);
-  var rl1=await backRound(Math.max(195,Math.round(anchor()*(rl===0?1.08:(rl===1?1.10:1.15)))),'红莲石莲岛·定位与登岛',async function(){await say('隐形石莲岛显现，你成功登岛并抵达真传核心外围。','gold');},{});
+  var rlBonus=(rl===0?(chanTier()>0?16:2):(rl===1?((hasRedLotusMark()||hasMark('石莲岛航标'))?16:0):(hasSchool('宙道')?12:0)));
+  var rl1=await rollW(Math.min(88,55+rlBonus+(S.tIdx||0)*2),'石莲岛·定位与登岛盘');
   if(!rl1){S.flags.redLotusIslandFailed=true;await say('光阴长河将你卷离既定航道，石莲岛重新隐去；完整红莲真传仍未易主。','bad');S.marks.push('红莲石莲岛·真传争夺');chr('红莲石莲岛·真传争夺');return;}
-  var rl2=await backRound(Math.max(235,Math.round(anchor()*1.24)),'红莲石莲岛·登岛争夺｜对手：凤九歌（七转·音道）',async function(){await say('你打断命运歌的一段节奏，凤九歌退开半步，把这座岛让了出来。','gold');},{noFlee:true,fatalAsHurt:true,nonLethal:true,enemyMoves:fengMoveWheel(7),enemySchool:'音道'});
-  if(!rl2){S.flags.redLotusCoreFailed=true;await say('你虽登上石莲岛，却未能守住真传核心。凤九歌取走这一座岛的真传；你只保住性命，退出了长河。悔蛊归属不受本次战斗影响。','bad');S.marks.push('红莲石莲岛·真传争夺');chr('红莲石莲岛·真传争夺');return;}
+  await say('隐形石莲岛显现，你登上岛心。真传核心之外，凤九歌的琴音已经横在那里——但取真传未必只有动手一条路。','gold');
+  var rl2=await optW('石莲岛·核心之争',[['以红莲真意共鸣，先取真传',36],['借旧航标绕开凤九歌，潜入核心',34],['正面与凤九歌争夺',30]]);
+  var rlCore=false;
+  if(rl2===2){
+   rlCore=await backRound(Math.max(235,Math.round(anchor()*1.24)),'红莲石莲岛·登岛争夺｜对手：凤九歌（七转·音道）',async function(){await say('你打断命运歌的一段节奏，凤九歌退开半步，把这座岛让了出来。','gold');},{noFlee:true,fatalAsHurt:true,nonLethal:true,enemyMoves:fengMoveWheel(7),enemySchool:'音道'});
+  }else{
+   var rlCoreP=rl2===0?Math.min(86,58+rlm('宙道')*4+(S.tIdx||0)*2):Math.min(84,54+(hasMark('石莲岛航标')?12:0)+(S.tIdx||0)*2);
+   rlCore=await rollW(rlCoreP,'石莲岛·取真传盘（成功率 '+rlCoreP+'%）');
+   if(rlCore)await say(rl2===0?'你以红莲真意与岛心共鸣，凤九歌的琴音迟疑了一瞬——真传落入你手。':'你沿旧航标潜入核心，在凤九歌赶到前取走了这一座岛的真传。','gold');
+  }
+  if(!rlCore){S.flags.redLotusCoreFailed=true;await say('你虽登上石莲岛，却未能守住真传核心。凤九歌取走这一座岛的真传；你只保住性命，退出了长河。悔蛊归属不受本次战斗影响。','bad');S.marks.push('红莲石莲岛·真传争夺');chr('红莲石莲岛·真传争夺');return;}
   var rz=await optW('红莲真意·只问一句',[['你所求，是挣脱宿命',40],['你所求，是护住一人',35],['你所求，是握住力量',25]]);
   if(rz===0){if(dhStep())await say('你答“挣脱宿命”。红莲真意沉默片刻，岛心为你开了一线——道心+1。','gold');else await say('你答“挣脱宿命”。红莲真意沉默片刻，岛心为你开了一线。','gold');}
   else if(rz===1){lt2GainXiancai(1,'红莲真意·护住一人');await say('你答“护住一人”。红莲真意没有评断，只留下一份宙道仙材——仙材+1。','gold');}
@@ -19180,6 +19489,11 @@ async function doKeyTrial(n,force){
   if(!hasMove('前有古人')&&!hasMove('后有来者'))learnSpec(R(0.5)?'前有古人':'后有来者','宙道');
   if(!hasMove('未来身'))addMove({name:'未来身',t:'spec',dir:'增',noGain:true,school:'宙道'});
   if(typeof dexAdd==='function'){dexAdd('inheritance','红莲真传');dexAdd('spec','春秋必成');}
+  /* v3.21：红莲真传补全春秋蝉——已有残蝉时升为完蝉 */
+  if(chanTier()===1){
+   chanGrant(2);
+   await say('真传里的红莲血阵纹路与蝉翼相合——残蝉的裂翅被一寸寸补全，春秋蝉由残躯炼成完蝉（命运盘准定失败率降为 35%）。','gold');
+  }
   await say('你取得完整红莲真传：红莲真意、大量宙道仙材、以春秋蝉为核心的仙道杀招、春秋必成杀招，以及未来身杀招传承一并归你。悔蛊不在这座石莲岛上，仍须通过苍蓝龙鲸洞天的独立路线取得；春秋蝉本体唯一，不随岛发放。红莲真意使宙道境界提升至准无上大宗师。','good');
   S.marks.push('红莲石莲岛·真传争夺');chr('红莲石莲岛·真传争夺');return;
  }
@@ -19404,21 +19718,21 @@ async function doKeyTrial(n,force){
   }
   if(!gate){await wtLose('王庭福地·圣宫入口失败','你被圣宫禁制弹回风雪里，只能看着别人先一步入宫。');return;}
   /* 第三段：真阳楼五十四轮 */
-  var wz=await optW('王庭福地·真阳楼五十四轮',[['与黑楼兰同闯真阳楼，争owner token',40],['追方源入楼，抢在他之前夺owner token',35],['先护马鸿运与赵怜云上楼',25]]);
+  var wz=await optW('王庭福地·真阳楼五十四轮',[['与黑楼兰同闯真阳楼，争真阳楼归属印',40],['追方源入楼，抢在他之前夺真阳楼归属印',35],['先护马鸿运与赵怜云上楼',25]]);
   var w3=wz===0?195:(wz===1?200:190);
   var we3=enemyMoveVal(wtScale(w3));
   var tower=true;
   if(wz===0){
-   await say('第五十四轮的水岛上，黑楼兰与你隔水而立。她指着对面岛上的水蛇狮，说这一轮本该是练手——可owner token只有一枚。','sys');
+   await say('第五十四轮的水岛上，黑楼兰与你隔水而立。她指着对面岛上的水蛇狮，说这一轮本该是练手——可真阳楼归属印只有一枚。','sys');
    tower=await backRound(wtScale(w3),'王庭福地·真阳楼五十四轮｜对手：黑楼兰（力道·大力真武体）',async function(){
     S.flags.wangtingEdge=(S.flags.wangtingEdge||0)+1;S.pctMods+=0.06;
-    await say('你与黑楼兰对拆到水岛崩裂，owner token落入你手（争夺加成+1，权重+6%）。','gold');
+    await say('你与黑楼兰对拆到水岛崩裂，真阳楼归属印落入你手（争夺加成+1，权重+6%）。','gold');
    },{enemyMoves:[['暗涡',we3+11],['大力真武体',we3+9],['黑月',we3+8],['崩山拳',we3+7],['铁骨',we3+5],['双头钢犀冲阵',we3+6]],enemySchool:'力道',deathName:'王庭福地·黑楼兰'});
   }else if(wz===1){
-   await say('你追着方源登上真阳楼。他在第五十四轮停下，万狼阵与定仙游的绿光同时亮起——他要把owner token和你的命一起留下。','bad');
+   await say('你追着方源登上真阳楼。他在第五十四轮停下，万狼阵与定仙游的绿光同时亮起——他要把真阳楼归属印和你的命一起留下。','bad');
    tower=await backRound(wtScale(w3),'王庭福地·真阳楼五十四轮｜对手：方源·常山阴（血道/奴道/力道）',async function(){
     S.flags.wangtingFang=true;S.flags.wangtingEdge=(S.flags.wangtingEdge||0)+1;S.tIdx=Math.min(8,S.tIdx+1);
-    await say('你击退方源，owner token认你为主（争夺加成+1，才情+1）。','gold');
+    await say('你击退方源，真阳楼归属印认你为主（争夺加成+1，才情+1）。','gold');
    },{enemyMoves:[['万狼阵',we3+10],['全力以赴',we3+9],['血影',we3+8],['血手印',we3+7],['定仙游',we3+6],['春秋蝉·逆流',we3+4]],enemySchool:'血道',deathName:'王庭福地·方源'});
   }else{
    await say('马鸿运背着受伤的赵怜云往楼上跑。黑楼兰从暗涡里追出——巨阳意志说赵怜云是天外之魔，必须先杀。','bad');
@@ -19427,7 +19741,7 @@ async function doKeyTrial(n,force){
     await say('你挡下暗涡，马鸿运与赵怜云逃上真阳楼（争夺加成+1，才情+1，道缘+1）。','gold');
    },{enemyMoves:[['暗涡',we3+11],['大力真武体',we3+9],['黑月',we3+8],['崩山拳',we3+7],['铁骨',we3+5],['双头钢犀冲阵',we3+6]],enemySchool:'力道',deathName:'王庭福地·黑楼兰'});
   }
-  if(!tower){await wtLose('王庭福地·真阳楼五十四轮失败','真阳楼把你困在第五十四轮，owner token被他人带走。');return;}
+  if(!tower){await wtLose('王庭福地·真阳楼五十四轮失败','真阳楼把你困在第五十四轮，真阳楼归属印被他人带走。');return;}
   /* 第四段：圣宫第八层·巨阳意志 */
   await say('圣宫第八层，八十八角真阳楼在风雪中显形。巨阳意志化成一团金色念头，左边悬着奴道蛊，右边悬着转灾蛊，正中是定仙游。它要杀赵怜云，也要把方源和黑楼兰一起留在楼里。','bad');
   var ww=await optW('王庭福地·圣宫第八层',[['与方源、黑楼兰暂盟，反噬巨阳意志',40],['独自硬撼巨阳意志',35],['先救马鸿运与赵怜云，再回头清算',25]]);
@@ -19556,6 +19870,33 @@ async function doKeyTrial(n,force){
   }
   if(!hasMark('八十八角真阳楼·核心夺取'))S.marks.push('八十八角真阳楼·核心夺取');
   chr('八十八角真阳楼·核心夺取');return;
+ }
+ /* v3.19：八十八角真阳楼·寿蛊。原著依据：寿蛊形如参须老树根，能增添新的寿命；八十八角真阳楼是搜寻寿蛊的最好方法。 */
+ if(n==='八十八角真阳楼·寿蛊'){
+  if(!S.flags.zhenyangTowerOwned){await say('你只取走了真阳楼的仙材，没有把整座楼纳入掌控，寿蛊封层不为你开。','sys');return false;}
+  if(S.flags.shouGuOwned){await say('寿蛊已经在你手中，真阳楼里再没有第二只。','sys');return;}
+  await say('真阳楼深处有一层不在八十八角之列。你循着旧日记下的方位剥开壁龛，尽头悬着一截参须状的老根——粗糙、沧桑，像从枯树上掰下来的，正是寿蛊。它不逃，只把楼中积了数十万年的生气缓缓往里收。','gold');
+  var sgOpts=[['循参须气息逐层剥开禁制',38],['以王庭气运叩问楼心，引巨阳意志让路',33],['请霜玉孔雀引路，直取寿蛊封层',29]];
+  var sg=await optW('真阳楼·寿蛊封层',sgOpts);
+  var sgRate=22+(S.tIdx||0)*4+Math.floor((S.dhIdx||0)*1.5)+rlm('运道')*4+((hasMark('寿蛊·真阳楼参须')||hasMark('寿蛊残须'))?12:0)+Math.floor((S.flags.wangtingEdge||0)*2);
+  if(sg===1)sgRate+=4;
+  if(sg===2)sgRate+=(S.flags.wangtingPeacock?10:0);
+  sgRate=Math.max(18,Math.min(78,sgRate));
+  if(await rollW(sgRate,'寿蛊·捕获盘（成功率 '+sgRate+'%）')){
+   S.flags.shouGuOwned=true;
+   var sgAdd=50+((hasMark('寿蛊·真阳楼参须')||hasMark('寿蛊残须'))?10:0);
+   extendLife(sgAdd);
+   if(typeof setWorldAssetOwner==='function')setWorldAssetOwner('寿蛊','玩家','八十八角真阳楼·寿蛊','原著九转寿蛊；形如参须老树根，能增添新寿；八十八角真阳楼是搜寻寿蛊的最好方法');
+   S.flags.worldAssets=S.flags.worldAssets||{};
+   S.flags.worldAssets['寿蛊']={id:'寿蛊',name:'寿蛊',state:'九转仙蛊',owner:'玩家',source:'八十八角真阳楼·寿蛊',acquiredAge:S.age,basis:'原著九转寿蛊；真阳楼寿蛊封层'};
+   if(!hasMark('寿蛊'))S.marks.push('寿蛊');
+   await say('参须老根在你掌心跳了一下，随即安静下来——寿蛊认主。你只觉寿轮被重新推开一段，凭空多出'+sgAdd+'年寿元（寿元上限+'+sgAdd+'）。','gold');
+  }else{
+   damageLife(6);S.dhIdx=Math.max(0,(S.dhIdx||0)-1);
+   await say('寿蛊封层的禁制忽然收拢，参须老根缩回壁龛深处。你被楼中生气反冲，寿元-6、道心-1；寿蛊仍留在真阳楼，等下一个能压住它的人。','bad');
+  }
+  if(!hasMark('八十八角真阳楼·寿蛊'))S.marks.push('八十八角真阳楼·寿蛊');
+  chr('八十八角真阳楼·寿蛊');return;
  }
  /* v2.31：炼道大会不败福地核心争夺；成功可取得完整福地及成功道痕。 */
  if(n==='不败福地·成功道痕争夺'){
@@ -21161,11 +21502,13 @@ async function boqingTrue(){
  if(jianXin()<3){jianXinRaise(Math.min(3,jianXin()+1),'薄青真传');}
  await say('剑海翻涌而你屹立不倒——三道剑意凝作【薄青真传】，六项奖励将取其二。','gold');
  var bqPool=[0,1,2,3,4,5];
+ var _wzMove=function(){for(var _i=0;_i<S.moves.length;_i++)if(S.moves[_i].name==='五指拳心剑')return S.moves[_i];return null;};
  var bqValid=function(r){
   if(r===0)return rlm('剑道')<6;
   if(r===1)return jianXin()<3;
   if(r===2)return !S.flags.huijian;
-  if(r===3||r===4)return !hasMove('五指全心剑')&&!hasMove('五指拳心剑');
+  if(r===3)return !_wzMove()||!!_wzMove().wzHalf;
+  if(r===4)return !_wzMove();
   return !hasMove('剑痕索命');
  };
  for(var bq=0;bq<2&&bqPool.length;bq++){
@@ -21179,11 +21522,13 @@ async function boqingTrue(){
   else if(bqr===1){ jianXinRaise(Math.min(3,jianXin()+1),'薄青真传·剑心'); await say('【其二·剑心澄明】剑心直接 +1 阶（当前【'+jianXinName()+'】）！','gold'); }
   else if(bqr===2){ S.flags.huijian=true; if(typeof lt2OwnGu==='function')lt2OwnGu('慧剑蛊','薄青真传·慧剑'); await say('【其三·慧剑仙蛊】此后你所有剑道杀招的最终权重数值 +20%！','gold'); }
   else if(bqr===3){
-   if(!hasMove('五指全心剑'))addMove({name:'五指全心剑',t:'wu',dir:'攻',school:'剑道',wu:0,origin:'canon'});
-   await say('【其四·五指全心剑】完整五关尽入掌中——每次使出时五层连判（形→意→势→魂→心，全成 560）。','gold');
+   var _wz3=_wzMove();
+   if(!_wz3)addMove({name:'五指拳心剑',t:'wu',dir:'攻',school:'剑道',wu:0,origin:'canon'});
+   else _wz3.wzHalf=false;
+   await say('【其四·五指拳心剑】完整五关尽入掌中——每次使出时五层连判（形→意→势→魂→心，全成 860）。','gold');
   }
   else if(bqr===4){
-   if(!hasMove('五指拳心剑')){
+   if(!_wzMove()){
     if(rlm('剑道')>=6){ addMove({name:'五指拳心剑',t:'wu',dir:'攻',school:'剑道',wu:0,origin:'canon'}); await say('【其五·五指拳心剑】你已是剑道大宗师——残缺剑意自行推演圆满，直接得【完整版】！','gold'); }
     else{ addMove({name:'五指拳心剑',t:'wu',dir:'攻',school:'剑道',wu:0,wzHalf:true,origin:'canon'}); await say('【其五·五指拳心剑（残缺）】仅能使用前四剑，无法打出第五剑效果；若他日剑道臻至【大宗师】，可自行推演出完整版。','gold'); }
    } else await say('【其五】这份残缺剑意与你所持的五指拳心剑同出一源——融入剑心，未另行成式。','');
@@ -21270,7 +21615,7 @@ async function findLegacy(){
    var sage=sagePool[sagePick],sc=sage[1];
    await say('传承盘落定——【'+sage[0]+'】的'+sc+'真传。','gold');
    var SAGE_PACK={
-    '薄青':{move:'五指全心剑',dir:'攻',btxt:'道心+1',bonus:function(){S.dhIdx=Math.min(8,S.dhIdx+1);}},
+    '薄青':{move:'五指拳心剑',dir:'攻',btxt:'道心+1',bonus:function(){S.dhIdx=Math.min(8,S.dhIdx+1);}},
     '血海老祖':{move:'血神子',dir:'被动',btxt:'道心+1',bonus:function(){S.dhIdx=Math.min(8,S.dhIdx+1);}},
     '白相':{move:'白相',dir:'防',btxt:'仙材+2',bonus:function(){if(typeof lt2GainXiancai==='function')lt2GainXiancai(2,'白相真传');}},
     '万寿娘子':{move:'电炼',dir:'增',btxt:'完善度+1',bonus:function(){S.wormIdx=(S.wormIdx||0)+1;}},
@@ -21285,8 +21630,10 @@ async function findLegacy(){
    if(!hasMark(sage[0]+'真传'))S.marks.push(sage[0]+'真传');
    await say('【'+sc+'】境界+1，真传印记落定。','gold');
    if(pk){
-    if(pk.move==='五指全心剑'){
-     if(!hasMove('五指全心剑'))addMove({name:'五指全心剑',t:'wu',dir:'攻',school:'剑道',wu:0,origin:'canon'});
+    if(pk.move==='五指拳心剑'){
+     var _wz=null;for(var _wi=0;_wi<S.moves.length;_wi++)if(S.moves[_wi].name==='五指拳心剑')_wz=S.moves[_wi];
+     if(!_wz)addMove({name:'五指拳心剑',t:'wu',dir:'攻',school:'剑道',wu:0,origin:'canon'});
+     else if(_wz.wzHalf)_wz.wzHalf=false;
      else if(!hasMove('剑痕索命'))learnSpec('剑痕索命','剑道');
     }else if(pk.move==='血神子'){
      if(!hasMove('血神子'))learnSpec('血神子','血道','被动');
@@ -21372,12 +21719,13 @@ async function findLegacy(){
    返回 null 表示该招无动态逻辑（按 moveBase 常规计算）。 */
 async function dynMoveVal(m,actN){
  if(!m)return null;
- if(m.name==='五指拳心剑'||m.name==='五指全心剑'){ /* v1.14.26：五重判定——形·意·势·魂·心 */
+ if(m.name==='五指拳心剑'){ /* v1.14.26：五重判定——形·意·势·魂·心 */
   if(m.wzHalf&&rlm('剑道')>=6){m.wzHalf=false;await say('【五指拳心剑】剑道已臻大宗师——残缺剑意自行推演补全，第五重【剑心】归位！','gold');}
   var wkn =['剑形','剑意','剑势','剑魂','剑心'];
   var wkR =[90,     70,     50,     30,     15];
-  var wkAdd=[30,    60,     100,    150,    220];
+  var wkAdd=[50,    90,     150,    230,    340];
   var wmax=m.wzHalf?4:5,wn=0,wv=0;
+  m._wzFull=false;
   var wkR5=wkR[4]+(jianXin()>=3?5:0); /* 剑心无我者第五重 +5pp */
   await say('【'+m.name+'】五指连判起手——'+wmax+' 重：形、意、势、魂、心，逐重递进。','gold');
   for(var wk=0;wk<wmax;wk++){
@@ -21396,7 +21744,11 @@ async function dynMoveVal(m,actN){
     await say('【'+m.name+'】第 '+wn+' 重·'+wkn[wk]+'成！本重 +'+wkAdd[wk]+'，累计 '+wv+'。',wkTag);
    }
   }
-  if(wn===0)await say('【'+m.name+'】第一重·剑形即断——本式落空（权重 0）。','bad');
+  var wfloor=Math.round(specBaseNow()*(m.wzHalf?0.85:1));
+  if(wn===0)wv=Math.round(wfloor*0.5);
+  else wv=Math.max(wv,wfloor);
+  m._wzFull=(wn===5);
+  if(wn===0)await say('【'+m.name+'】第一重·剑形即断——剑势余韵仍在，基础权重 '+wv+'。','bad');
   else if(wn===wmax&&m.wzHalf)await say('【'+m.name+'】前四重（形·意·势·魂）尽成——本式基础权重 '+wv+'（第五重·剑心尚未补全，剑道大宗师后自行推演）。','gold');
   else if(wn===wmax)await say('【'+m.name+'】形随意走，势起魂动，心落剑成——五指连破·天下无剑！基础权重 '+wv+'！','gold');
   return wv;
@@ -21412,9 +21764,9 @@ async function dynMoveVal(m,actN){
   await say('【寻梦剑】梦道'+REALMS[Math.min(8,mdr)]+' · 剑道'+REALMS[Math.min(8,jdr)]+'——基础权重 '+mw2+'（100+'+Math.min(8,mdr)*10+'+'+Math.min(8,jdr)*10+'）。','gold');
   return mw2;
  }
- if(m.name==='时砂倒流'){ /* v1.3.4：宙道境界动态权重 */
-  var zdr=rlm('宙道'),zw=100+Math.min(8,zdr)*12;
-  await say('【时砂倒流】宙道'+REALMS[Math.min(8,zdr)]+'——基础权重 '+zw+'（100+'+Math.min(8,zdr)*12+'）。','gold');
+ if(m.name==='时砂倒流'){ /* v1.3.4：宙道境界动态权重；v3.17：保底并附带时砂侵蚀 */
+  var zdr=rlm('宙道'),zw=Math.max(100+Math.min(8,zdr)*18,specBaseNow('宙道'));
+  await say('【时砂倒流】宙道'+REALMS[Math.min(8,zdr)]+'——基础权重 '+zw+'（100+宙道×18，且不低于当前仙道杀招基础）。','gold');
   return zw;
  }
  if(m.name==='无我剑意'){ /* v1.3.5：剑道专属·动态权重 */
@@ -21434,10 +21786,17 @@ async function dynMoveVal(m,actN){
   await say('【未来已至】长河倒灌，未来之力凝于一式——本式总权重 '+fyz+'（可吃增益）。','gold');
   return fyz;
  }
- if(m.name==='自由残缺变'){ /* v1.2.9：狂蛮真传·血皮传承——基础100 + 本回合行动数×10 */
-  var zyv=100+(actN||0)*10;
-  await say('【自由残缺变】自由无拘，残缺亦全——本回合行动 '+(actN||0)+' 次，本式权重 '+zyv+'。','gold');
+ if(m.name==='自由残缺变'){ /* v1.2.9：狂蛮真传·血皮传承；v3.17：行动越多越强，三动以上再 ×1.2 */
+  var zyv=100+(actN||0)*30;
+  if((actN||0)>=3)zyv=Math.round(zyv*1.2);
+  zyv=Math.max(zyv,Math.round(specBaseNow()*0.8));
+  await say('【自由残缺变】自由无拘，残缺亦全——本回合行动 '+(actN||0)+' 次，本式权重 '+zyv+((actN||0)>=3?'（三动以上 ×1.2）':'')+'。','gold');
   return zyv;
+ }
+ if(m.name==='无极·无中生有'){ /* v3.18：律道真传——从无到有，复现敌方最强单式 */
+  var wzw=Math.max(Math.round(specBaseNow()),Math.round(Number(S.flags.wzRefVal)||0));
+  await say('【无极·无中生有】从无到有——复现敌方最强一式，本式权重 '+wzw+'。','gold');
+  return wzw;
  }
  if(m.name==='剑痕索命'){ /* v2.78：炼天第二世优先消耗剑道道痕；不足 5000 条时才回到境界亏虚。 */
   var jb=(S.flags.jhBonus||0),jxz=Math.round(moveBase(m))+jb,jd2=null;
@@ -21513,7 +21872,7 @@ function battleSaveConsume(tag){
 }
 function tryBatchSave(){
  if(S.flags.batchSaveUsed||!battleSaveAvailable())return false;
- var cand=SPEC_LIB.batchEntries.filter(function(e){return e.saveOnce&&hasMove(e.name);});
+ var cand=SPEC_LIB.entries.filter(function(e){return e.saveOnce&&hasMove(e.name);});
  if(!cand.length||!battleSaveConsume('batch'))return false;
  S.flags.batchSaveUsed=true;S.flags.batchSaveName=cand[0].name;return true;
 }
@@ -21560,7 +21919,6 @@ async function dragonBattle(opts){
  var saves={nilu:hasMove('逆流护身印'),sanqi:hasMove('三气归来'),wuji:!!S.flags.wuji,hunbao:hasMove('魂爆')};
  var wu5=S.flags.wu5;S.flags.wu5=false;
  S.flags.futureNow=false;S.flags.futureUsed=false; /* v1.1.5：未来身每场仅触发一次 */
- var fei=hasMove('光阴飞刃')?{n:0}:null;
  S.flags.wjUsed=false; /* v1.0.20：每场战斗重置五禁玄光气次数 */
  S.flags.gjUsed=false;S.flags.baimengUsed=false; /* v1.2.6：鬼不觉/白日梦每场重置 */
  S.flags.kmwPrev=0; /* v1.2.9 增补：狂蛮意志追打基准——每场战斗重置 */
@@ -21603,6 +21961,7 @@ async function dragonBattle(opts){
     else if(dm[0]==='龙门')st.P-=100;
    });
   }
+  S.flags.wzRefVal=Math.max(Number(dm1[1])||0,Number(dm2[1])||0); /* v3.18：无极·无中生有的复现参照 */
   var cn=CNT_W[S.tIdx];
   var pn=await W('出手次数盘','第'+round+'回合 · 按才情取盘',cn.map(function(x){return [x[0]+'式',x[1]];}) ,(cn.length>4?{small:true}:{}) );
   var nP=cn[pn][0];
@@ -21615,6 +21974,8 @@ async function dragonBattle(opts){
     var ml2=moveWheelList();
     var mvi=await bw('我方杀招轮·第'+(mi2+1)+'式','第'+round+'回合',ml2.map(function(m2,j){return [m2.name,wheelWeight(m2),undefined,PALETTE[(j*2+3)%PALETTE.length]];}),{small:true});
     var m=ml2[mvi];
+    var _tybNext=Number(S.flags.tybNext)||1;S.flags.tybNext=1;
+    var _hktkNext=Number(S.flags.hktkNext)||1;S.flags.hktkNext=1;
     if(m.t==='house'){S.flags.immortalHouseUsed=true;await say('【'+m.name+'】本体受你催动，化作护身阵势投入龙公战。','gold');}
     if(m.t==='dream'){S.flags.longgongDreamUsed=true;await say('【'+m.name+'】梦境回廊铺开，龙公的气机在梦潮里慢了一线。','gold');}
     var dv=await dynMoveVal(m,nP); /* v1.2.9：加传本回合行动数（自由残缺变用） */
@@ -21632,12 +21993,24 @@ async function dragonBattle(opts){
     else if(S.flags.futureNow)v=Math.max(v,futureVal(m));
     if(m.name==='鬼不觉'){v=Math.round(v*1.2);again2=true;S.flags.gjUsed=true;} /* v1.2.6：每场限一次 */
     if(specVoice(m,v))speakMove(m.name); /* v1.1.8：统一判据；仅真正释放时播报 */
-    if(m.name==='后有来者')v=Math.round(v*1.3);
     if(m.name==='万我')v=Math.round(v*1.25);
-    if(m.name==='光阴飞刃'){if(fei.n>=3){line+='[光阴飞刃(次数用尽)]';continue;}v+=20*fei.n;fei.n++;}
     if(m.name==='救死扶伤'){v=Math.round(v*1.2);await say('【救死扶伤】人道疗愈入体——此式 ×1.2。','gold');} /* v1.1.6【C3】 */
     if(m.name==='白日梦'){v+=30;S.flags.baimengUsed=true;await say('【白日梦】迷梦加身——此式权重 +30。','gold');} /* v1.2.6：龙公战挂 +30 且每场限一次（无敌方出手次数概念，-2 不适用） */
     if(m.name==='夜歌'){st.Dmult*=0.9;} /* v1.1.6【C3】 */
+    if(m.name==='五指拳心剑'&&m._wzFull){st.Dmult*=0.8;await say('【'+m.name+'】五重皆成，剑心压敌——龙公本轮总权重 ×0.8。','gold');}
+    if(m.name==='时砂倒流'){st.Dmult*=0.9;await say('【时砂倒流】时砂侵蚀——龙公本轮总权重 ×0.9。','gold');}
+    if(m.name==='赌博蛊'){
+     if(S.flags.duboUsed){v=0;await say('【赌博蛊】本局赌运已尽——此式封禁。','bad');}
+     else{var _dbm=0.6+RNG()*1.2;S.flags.duboUsed=true;v=Math.round(v*_dbm);await say('【赌博蛊】赌运一掷——本式 ×'+_dbm.toFixed(2)+'！',_dbm>=1?'gold':'bad');}
+    }
+    if(m.name==='退一步'){
+     if((S.flags.tybUsed||0)>=2){v=0;await say('【退一步】本场已退过两次——此式封禁。','bad');}
+     else{S.flags.tybUsed=(S.flags.tybUsed||0)+1;S.flags.tybNext=1.6;await say('【退一步】退半步、进两步——下一式 +60%（本场第 '+S.flags.tybUsed+'/2 次）。','gold');}
+    }
+    if(m.name==='海阔天空'){
+     if(S.flags.hktkUsed){v=0;await say('【海阔天空】本场已开过一次天——此式封禁。','bad');}
+     else{S.flags.hktkUsed=true;S.flags.hktkNext=1.8;st.Dmult*=0.9;await say('【海阔天空】海天倒悬、抢占先手——下一式 ×1.8，龙公本轮总权重 ×0.9。','gold');}
+    }
     if(m.name==='空裂'){ /* v1.1.8 空裂：增自身权重 + 抹除龙公一次最高权重攻击 */
      if(S.flags.konglieUsed){v=0;await say('【空裂】本场已用尽——此式暂不可再次使用，招式仍保留。','bad');}
      else{S.flags.konglieUsed=true;v=Math.round(v*1.35);st.konglieEraseD=Math.max(st.konglieEraseD||0,250);/* 龙公最高单式 乱龙拳 250 */await say('【空裂】撕开虚空——本式 ×1.35，并抹除龙公一次最高权重攻势！','gold');}
@@ -21656,14 +22029,32 @@ async function dragonBattle(opts){
     if(m.name==='血神子')st.bleed+=10;
     if(m.name==='魂爆'){st.P-=100;st.Dflat-=100;}
     if(m.name==='五禁玄光气'){st.Dmult*=0.9;}
+    if(_tybNext!==1){v=Math.round(v*_tybNext);await say('【退一步·后劲】本式 ×'+_tybNext.toFixed(1)+'。','gold');}
+    if(_hktkNext!==1){v=Math.round(v*_hktkNext);await say('【海阔天空·借势】本式 ×'+_hktkNext.toFixed(1)+'。','gold');}
     v=trueBuff(m,v); /* v1.2.9：慧剑/八转仙蛊屋终值增益 */
     if(S.flags.injured>0)v=Math.max(0,v-(S.flags.injured>=2?20:10)); /* 重伤-20 / 轻伤-10 */
     var eff='';
     var dragonDir=combatMoveDir(m);
-    if(dragonDir==='攻'){var vv=Math.round(v*(1+st.buffAmp)*(S.flags.atkUp?1.2:1));st.P+=vv;eff='+'+vv;}
-    else if(dragonDir==='防'){var dv=Math.round(v*0.6);st.Dflat-=dv;eff='压敌'+dv;}
-    else if(dragonDir==='增'){var bv=Math.round(v*0.5);st.P+=bv;st.buffAmp=Math.min(0.4,st.buffAmp+0.08);eff='增幅+'+bv;}
-    else{var cv=Math.round(v*0.3);st.P+=cv;st.Dflat-=cv;eff='控敌'+cv;}
+    /* v3.19：龙公战改用与普通战/方源战同一套方向模板 */
+    var _ofx=origDirFx(m,v);
+    v=_ofx.v;
+    if(_ofx.fx==='dmg'){
+     var vv=Math.round(v*(1+st.buffAmp)*(S.flags.atkUp?1.2:1));st.P+=vv;eff='+'+vv;
+    }else if(_ofx.fx==='armor'){
+     st.Dmult*=_ofx.guard;st.P+=v;eff='压敌+'+v;
+    }else if(_ofx.fx==='block'||_ofx.fx==='ctrlAct'){
+     st.P+=v;
+     var _dpair=[Number(dm1[1])||0,Number(dm2[1])||0],_dpick=(RNG()<0.5?0:1),_dhalf=Math.round(_dpair[_dpick]/2);
+     dragonAdds=Math.max(0,dragonAdds-_dhalf);eff='削式'+_dhalf;
+    }else if(_ofx.fx==='ctrlTop'){
+     st.P+=v;
+     var _dtop=Math.round(Math.max(Number(dm1[1])||0,Number(dm2[1])||0)*0.35);
+     dragonAdds=Math.max(0,dragonAdds-_dtop);eff='削式'+_dtop;
+    }else if(_ofx.fx==='charge'){
+     st.P+=v;st.buffAmp=Math.min(0.6,st.buffAmp+0.5);eff='蓄势+'+v;
+    }else{
+     st.P+=v;st.buffAmp=Math.min(0.6,st.buffAmp+0.2);eff='增幅+'+v;
+    }
     line+='['+m.name+' '+eff+']';
     await say('第'+round+'回合 我方第'+(mi2+1)+'式【'+m.name+'】权重 '+v+'（'+eff+'）','battle');
     /* v1.2.9 增补【狂蛮意志】：宿命大战·龙公战中，每使用一次杀招触发一次出手判定；
@@ -21864,7 +22255,7 @@ async function jianXinDuel(){
 
  /* 薄青真传线：镜像先亮薄青的招，压迫感拉满 */
  if(hasMark('薄青真传')&&S.moves.some(function(m){
-   return ['五指拳心剑','五指全心剑','剑痕索命','一剑西来','无我剑意'].indexOf(m.name)>=0;
+   return ['五指拳心剑','剑痕索命','一剑西来','无我剑意'].indexOf(m.name)>=0;
  })){
   await say('对方先笑了：「薄青那一套，我也会。」','battle');
  }
@@ -22042,7 +22433,7 @@ async function jianZunAfter(){
  /* 第二关：心剑关 */
  await say('第二关·心剑关：你看见一个人，从很远的地方走来。','bad');
  await say('那是你——如果当年没有拿起剑的你。','bad');
- if(S.flags.bqHere==='ally'&&S.moves.some(function(m){return ['五指拳心剑','五指全心剑'].indexOf(m.name)>=0;})){
+ if(S.flags.bqHere==='ally'&&S.moves.some(function(m){return m.name==='五指拳心剑';})){
   await say('他低头闭目，双手合十——','battle');
   await say('**是五指拳心剑的起手。**','gold');
   await say('薄青在身后轻声说：「这一式，我也怕过。」','sys');
@@ -22319,7 +22710,7 @@ async function bqEnc3(){
   await say('他低头看着胸口的剑，笑了。','gold');
  },{
   enemyMoves:[
-   ['五指全心剑·一次落定',280],['剑痕索命',250],['慧剑斩情',300],
+   ['五指拳心剑·一次落定',280],['剑痕索命',250],['慧剑斩情',300],
    ['一念剑生',200],['剑意冲霄',180]
   ],
   enemySchool:'剑道',noFlee:true,enemyOutcome:'onWin',
@@ -24874,6 +25265,8 @@ on('achvBtn','click',function(e){e.stopPropagation();achvRender();$('achvOverlay
 on('achvClose','click',function(){$('achvOverlay').classList.add('hidden');});
 on('dexBtn','click',function(e){e.stopPropagation();dexRender();$('dexOverlay').classList.remove('hidden');}); /* v1.4.17 图鉴面板 */
 on('dexClose','click',function(){$('dexOverlay').classList.add('hidden');});
+on('manualBtn','click',function(e){e.stopPropagation();$('manualOverlay').classList.remove('hidden');}); /* v3.20 游戏手册 */
+on('manualClose','click',function(){$('manualOverlay').classList.add('hidden');});
 on('lt2Btn','click',function(e){e.stopPropagation();if(!isLT2())return;lt2RenderOverview();$('lt2Overlay').classList.remove('hidden');}); /* v2.76 本世总览 */
 on('lt2Close','click',function(){$('lt2Overlay').classList.add('hidden');});
 on('saveExportBtn','click',function(e){e.stopPropagation();doSaveExport();});
@@ -24912,7 +25305,7 @@ try{starThemeInit();}catch(e){}
 on('chgClose','click',function(){closeChangelog();});
 /* v1.96：点浮层遮罩（非卡片）关闭；Esc 关闭最上层浮层 */
 function closeTopOverlay(){
- var ids=['chgOverlay','dexOverlay','lt2Overlay','achvOverlay','logOverlay'],i,el;
+ var ids=['manualOverlay','chgOverlay','dexOverlay','lt2Overlay','achvOverlay','logOverlay'],i,el;
  for(i=0;i<ids.length;i++){
   el=$(ids[i]);
   if(el&&!el.classList.contains('hidden')){
@@ -24923,7 +25316,7 @@ function closeTopOverlay(){
  }
  return false;
 }
-['logOverlay','achvOverlay','dexOverlay','lt2Overlay','chgOverlay'].forEach(function(id){
+['logOverlay','achvOverlay','dexOverlay','lt2Overlay','chgOverlay','manualOverlay'].forEach(function(id){
  on(id,'click',function(e){
   if(e.target&&e.target.id===id){
    if(id==='chgOverlay')closeChangelog();
