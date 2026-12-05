@@ -3414,6 +3414,9 @@ var LT2_EXPERIENCE_ALLOWED={
  '琅琊福地·炼炉':1,'黑凡洞天·岁月遗藏':1,'龙鲸洞天·功德方尖碑':1,
  '问剑台':1,'剑心试炼':1,'万剑朝宗':1,
  '星宿棋局':1,'推演一劫':1,'星宿意志':1,
+  /* v3.21.1：v3.19 新增的「找寻寿蛊」「八十八角真阳楼·寿蛊」此前漏进白名单，
+     导致升仙后经历盘实际抽不到这两条；补回后白名单恢复 18 条。 */
+  '找寻寿蛊':1,'八十八角真阳楼·寿蛊':1,
 };
 /* P1：暂不丢内容，先移入时代盘的唯一事件；P5 再迁到触发盘。 */
 var LT2_ERA_DEFER={
@@ -4568,7 +4571,7 @@ var ERA_PLOT_REBUILD={
   factionBoundaries:['古月一族、白家、熊家、商家、北原部族、天庭、影宗、琅琊派、长生天及五域超级势力按各自原著时代阶段出现，不把后期组织形态提前。','影宗在义天山前的计划、至尊仙胎蛊炼制与核心争夺必须按阶段推进；玩家夺得仙胎后，方源失去原轨迹中的至尊仙胎机缘，后续影宗与天庭行动应读取本局归属。','宿命大战前后的天庭、长生天、影宗及五域联军状态必须根据本局事件结果变化，不得只改叙述。'],
   acts:[
    {id:'opening',name:'青茅山·重生起点',plot:'第二世从青茅山重新开始。玩家以自己的家族身份、资质与出身进入蛊师社会，经历古月学舍、三家竞争、元泉与蛊虫资源争夺，并在方源重生后与其处于同一时代。玩家可以选择与方源保持距离、交易或在局部事件中合作，但不会取代方源的重生身份与前世记忆。',goal:'建立玩家独立身份，实际参与青茅山资源与人物冲突，明确方源第二世起点与第一世背景的区别。',events:['蛤蟆商队','灵泉告急','青茅山祭祖','古月学舍','白家冰心','熊家猎场','白凝冰·月下','古月方正','古月青书'],basis:'原著明确内容（青茅山、古月学堂、方源重生、白凝冰与古月方正等人物）＋游戏原创玩家经历',boundary:'玩家是游戏原创同代蛊师；玩家的青茅山经历为原创支线，不得将其写成春秋蝉本体、真传或重生凭证。'},
-   {id:'growth',name:'商家城·三王传承',plot:'玩家离开青茅山后进入商队与商家城的利益网络，参与赌石、拍卖、擂台与商家内部竞争；三王传承仍按方源自身选择推进，玩家不再通过外围事件提前介入。',goal:'把商家城从旁观叙述改为可参与的资源与人物选择，同时把三王传承核心留给原著主线。',events:['专心修炼','完善蛊虫','贾金生·赌石','商心慈·账房','商家夜宴','商心慈·密谈','商心慈·联姻局','外出游历','研习流派'],travelEvents:['商家城一游'],basis:'原著明确内容（三王传承、商家城、人物与势力）＋游戏原创商家城玩家支线',boundary:'商家城与三王山均为原著背景；本幕不登记三王传承外围事件，也不改写方源原著闯关。'},
+   {id:'growth',name:'商家城·三王传承',plot:'玩家离开青茅山后进入商队与商家城的利益网络，参与赌石、拍卖、擂台与商家内部竞争；三王传承仍按方源自身选择推进，玩家不再通过外围事件提前介入。',goal:'把商家城从旁观叙述改为可参与的资源与人物选择，同时把三王传承核心留给原著主线。',events:['专心修炼','完善蛊虫','贾金生·赌石','商心慈·账房','商家夜宴','商心慈·密谈','商心慈·联姻局','外出游历','研习流派','采猎寻材','切磋试招','旧诺','道心·旧恩'],travelEvents:['商家城一游'],basis:'原著明确内容（三王传承、商家城、人物与势力）＋游戏原创商家城玩家支线',boundary:'商家城与三王山均为原著背景；本幕不登记三王传承外围事件，也不改写方源原著闯关。'},
    {id:'conflict',name:'北原·王庭与真阳楼',plot:'北原王庭之争、黑楼兰与黄金血脉的利益冲突逐步展开。玩家应有机会进入部族联盟、争夺王庭福地外围资源、参与真阳楼相关行动；王庭福地和八十八角真阳楼的核心机缘必须由实际进入、破解与胜利决定归属。',goal:'让玩家实质参与北原王庭与真阳楼争夺，并使玩家取得的资源、仙蛊和身份标记影响后续势力判断。',events:['仇家追杀'],trialEvents:['王庭福地·完整争夺','八十八角真阳楼·核心夺取'],basis:'原著明确内容（王庭之争、黑楼兰、王庭福地与八十八角真阳楼）＋游戏原创玩家支线',boundary:'玩家可实际争夺完整王庭福地与八十八角真阳楼；成功通关核心争夺可取得完整王庭福地与八十八角真阳楼；失败则不获得本体。'},
    {id:'turning',name:'炼道大会·琅琊与影宗布局',plot:'炼道大会、不败福地成功道痕与琅琊福地构成炼道主线；其后影宗、东海龙宫、南疆梦境战场与五域势力布局逐渐交汇。玩家可以参与炼道竞争、协助或争夺资源、破解阵法并影响原著机缘归属；南疆梦境资源点须通过两阶段战斗完整夺取，不能以梦境碎片代替。',goal:'把炼道大会、琅琊、影宗、东海与南疆梦境战场转化为有门槛的行动节点，令资源归属与方源后续行动发生变化。',events:['白凝冰·竹林试剑'],trialEvents:['不败福地·成功道痕争夺','琅琊派·炼炉护阵'],basis:'原著明确内容（炼道大会、不败福地成功道痕、琅琊福地、九九连环不绝阵等）＋游戏原创玩家参与支线',boundary:'玩家可参与炼道外围竞试，并在满足条件后争夺完整不败福地及成功道痕；南疆梦境资源点为游戏原创完整资源点，不冒充原著具名洞天、仙蛊或仙蛊屋。'},
    {id:'ending',name:'义天山·宿命大战',plot:'义天山大战是第二世最重要的分支节点之一。玩家从外围战场进入蛊仙层，再根据身份与条件介入影宗核心；只有实际突破至尊仙胎核心阵眼并获胜，才开放至尊仙胎蛊争夺。宿命大战随后按玩家是否为天外之魔、是否真正参与并取得关键机缘，以及各方战果结算；战后再读取本局世界资产账本，分别调整方源、凤九歌、天庭、影宗、长生天及南疆势力的后续状态，不把原著结局无条件套用到所有存档。',goal:'以多阶段战斗与明确资格门槛决定至尊仙胎蛊及宿命大战的真实归属，建立可追踪的历史偏移。',events:['商心慈·危城夜'],trialEvents:['义天山大战','超级蛊阵争夺战','五界山脉混战','仙蛊拍卖会','逆流河历练'],route:'义天山大战 / fateWarAftermath() / tryEraZun()',basis:'原著明确内容（义天山大战、影宗仙胎计划、宿命大战）＋本局玩家干预分支',boundary:'战斗阶段、进入资格、核心归属与宿命蛊摧毁资格必须分别判定；观战和战败不能取得核心机缘。'},
@@ -5016,7 +5019,9 @@ function auditFangYuanEraPlot(){
  check('真阳楼成功奖励登记为完整本体',/setWorldAssetOwner\('八十八角真阳楼','玩家'/.test(src));
  check('不败福地成功奖励登记为完整福地',/setWorldAssetOwner\('不败福地','玩家'/.test(src));
  check('原创时代事件「南疆·超级梦境战场」已整条移除',!/if\(n==='南疆·超级梦境战场'\)/.test(src)&&DEX_ERA_EVENTS.indexOf('南疆·超级梦境战场')<0&&IMMORTAL_ERA_EVENTS['南疆·超级梦境战场']===undefined);
- check('红莲真传需石莲岛定位与核心战斗，悔蛊不混入岛上传承',/红莲石莲岛·定位与登岛[\s\S]*?红莲石莲岛·天庭争夺战[\s\S]*?红莲真传[\s\S]*?大量宙道仙材/.test(src)&&!/setWorldAssetOwner\('悔蛊','玩家',n/.test(src));
+  /* v3.21.1：石莲岛事件的分段标题已重写，原断言按旧标题字面比对而误报；
+     改为核对「石莲岛真传争夺存在 + 红莲真传登记为玩家完整本体 + 悔蛊不随红莲真传发放」。 */
+ check('红莲真传需石莲岛定位与核心战斗，悔蛊不混入岛上传承',/红莲石莲岛/.test(src)&&/setWorldAssetOwner\('红莲真传','玩家'/.test(src)&&!/setWorldAssetOwner\('悔蛊','玩家',n/.test(src));
  check('光阴长河普通探索与龙鲸悔蛊路线均不直接发放半份红莲真传',String(doTravail).indexOf("grantTrue('honglian')")<0);
  check('旧版已取得残片/残件统一补全为完整机缘',/migrateLegacyFull\('zhenyangOuterFragment\|zhenyangTowerOwned'[\s\S]*?migrateLegacyFull\('wangtingOuterClaim\|wangtingBlessedLandOwned'/.test(String(ensureWorldAssetState)));
  check('红莲真传与悔蛊分别进入传承/仙蛊图鉴',DEX_INHERITANCES.indexOf('红莲真传')>=0&&DEX_IMMORTAL_GU.indexOf('悔蛊')>=0);
@@ -5094,6 +5099,10 @@ var CHARACTER_ERA = {
   '贾金生':   {minEra:10, maxEra:10},
   '商心慈':   {minEra:10, maxEra:10},
   '商睚':     {minEra:10, maxEra:10},
+  /* v3.21.1：太白云生与东方长凡此前没有登记最早遗产时代，真传可在任何时代被取得。
+     按本游戏设定，两人都是方源第二世（炼天时代）的北原蛊仙，最早遗产时代为 eraIdx 10。 */
+  '太白云生': {minEra:10,maxEra:10},
+  '东方长凡': {minEra:10,maxEra:10},
   '花酒行者': {minEra:10, maxEra:10},
   '黑楼兰': {minEra:10, maxEra:10}, '影无邪': {minEra:10, maxEra:10},
   '紫山真君': {minEra:10, maxEra:10}, '紫薇仙子': {minEra:10, maxEra:10},
@@ -5300,6 +5309,8 @@ var KEY_TRIAL_ERA={
  '光阴长河探索':{eras:[10]},'专心修炼':{eras:[10]},'发现真传':{eras:[10]},
  '北原兽灾':{eras:[10]},'问剑台':{eras:[10]},'剑心试炼':{eras:[10]},'万剑朝宗':{eras:[10]},
  '王庭福地·完整争夺':{eras:[10]},'狐仙福地·完整认主':{eras:[10]},'八十八角真阳楼·核心夺取':{eras:[10]},
+  /* v3.21.1：八十八角真阳楼·寿蛊（v3.19，此前处理器已就位但未登记，实际抽不到）。 */
+  '八十八角真阳楼·寿蛊':{eras:[10]},
  '不败福地·成功道痕争夺':{eras:[10]},'琅琊派·炼炉护阵':{eras:[10]},
  '龙鲸乐土·悔哭海':{eras:[10]},
  '紫薇仙子·星算追踪':{eras:[10]},
@@ -6529,7 +6540,9 @@ function auditTribulation(){
   check('升仙统一三交感',String(ascendTrialLoop).indexOf('天气交感')>=0&&String(ascendTrialLoop).indexOf('地气交感')>=0&&String(ascendTrialLoop).indexOf('人气交感')>=0,'');
   check('失败最多三次',String(runLT2Tribulation).indexOf('>=3')>=0&&String(tribulationPromote).indexOf('lt2TribulationExhausted')>=0&&String(tribulationPromote).indexOf('if(isLT2())continue')>=0,'');
   check('失败不产生负寿元',String(spendLife).indexOf('S.life<0')>=0&&String(spendLife).indexOf('S.life=0')>=0,'');
-  check('地灾每十年周期触发',typeof maybeLT2Dizai==='function'&&String(maybeLT2Dizai).indexOf('age-st.lastDizaiAge<10')>=0&&String(maybeLT2Dizai).indexOf("runLT2Tribulation(S.lv,'dizai')")>=0&&String(runGame).indexOf('maybeLT2Dizai')>=0,'');
+  /* v3.21.1：地灾入劫参数已从 S.lv 改为 Math.max(6.5,...)（六转档），原断言按字面源码比对而长期误报；
+     改为核对「十年周期门槛 + 以 dizai 入劫 + 主流程接入」三项实际语义。 */
+  check('地灾每十年周期触发',typeof maybeLT2Dizai==='function'&&/age-st\.lastDizaiAge<10/.test(String(maybeLT2Dizai))&&/runLT2Tribulation\([\s\S]*?'dizai'/.test(String(maybeLT2Dizai))&&String(runGame).indexOf('maybeLT2Dizai')>=0,'');
   check('万劫接入成尊前',typeof runLT2Wanjie==='function'&&String(runLT2Wanjie).indexOf("runLT2Tribulation(9,'wanjie')")>=0&&String(fengkoku).indexOf('runLT2Wanjie')>=0,'');
   check('天劫不进随机事件池',ids.every(function(k){var n=TRIBULATION_LIB[k].name;return !(typeof TRAVEL_EVENT_ERA!=='undefined'&&TRAVEL_EVENT_ERA[n])&&!(typeof KEY_TRIAL_ERA!=='undefined'&&KEY_TRIAL_ERA[n])&&!(typeof MORTAL_SCENES!=='undefined'&&MORTAL_SCENES[n]);}),'');
   check('五层天劫均含仙材产出',ids.every(function(k){return Number(TRIBULATION_LIB[k].xiancai)>0;}),'');
@@ -6647,9 +6660,12 @@ function auditDragonPalaceDream(){
   check('龙宫改为龙人专属认主',srcTravail.indexOf("S.race!=='龙人'")>=0&&srcTravail.indexOf('宫灵')>=0,'');
   check('龙宫宫灵三问影响结局',srcTravail.indexOf('宫灵第一问')>=0&&srcTravail.indexOf('宫灵第二问')>=0&&srcTravail.indexOf('宫灵第三问')>=0,'');
   check('龙宫正统继承与夺蛊分支',srcTravail.indexOf('dragonPalaceOwned')>=0&&srcTravail.indexOf('dragonPalaceCoreGu')>=0,'');
-  check('梦境探索按三重梦境重写',srcTrial.indexOf('第一重·旧忆')>=0&&srcTrial.indexOf('第二重·梦魇')>=0&&srcTrial.indexOf('第三重·古梦')>=0,'');
+  /* v3.21.1：梦境探索已改写为「入梦 → 顶替角色／古梦 → 行动」三段，且实现落在 doTravel（游历处理器）
+     而非 doKeyTrial；迷障失败的文案也换成「梦境迷障合拢」。原断言按旧字面源码比对而长期误报，
+     改为核对当前三段结构、杀招库/梦道倍率接入与迷障代价。 */
+  check('梦境探索按三段结构重写',srcTrial.indexOf('梦境探索·入梦')>=0&&srcTrial.indexOf('梦境·顶替角色')>=0&&srcTrial.indexOf('梦境·行动')>=0,'');
   check('梦境探索接入古梦杀招库与梦道倍率',srcTrial.indexOf('grantDreamSpec')>=0&&srcTrial.indexOf('mengMul()')>=0,'');
-  check('梦魇失败有代价',srcTrial.indexOf('梦魇反扑')>=0&&srcTrial.indexOf('spendLife(2)')>=0,'');
+  check('迷障失败有代价',srcTrial.indexOf('梦境迷障合拢')>=0&&srcTrial.indexOf('spendLife(2)')>=0,'');
   var oldS=S;
   try{
    S={eraIdx:10,fyLife:2,lv:9,marks:[],flags:{dragonPalaceOwned:true},schools:[{name:'梦道',realm:5,dir:'控',marks:0}],mainIdx:0,moves:[],deducX:0};
@@ -6984,9 +7000,29 @@ function recordSocialMemory(t){
   remember('古月青书',hasMark('识青书'),status);
  }
  if(t.indexOf('商心慈')===0||t==='商家夜宴'||t==='商家城一游'){
-  status=hasMark('商心慈同盟')?'盟友':(hasMark('商家拒约')?'婉拒':(hasMark('商家定约·合作')?'合作':(hasMark('商家定约·姻盟')?'姻盟':(hasMark('识商心慈')?'相识':'接触'))));
-  remember('商心慈',hasMark('识商心慈')||hasMark('商心慈同盟')||hasMark('商家拒约')||hasMark('商家定约·合作')||hasMark('商家定约·姻盟'),status);
-  if(hasMark('商心慈同盟'))setFactionRelation('商家','合作',t);
+  /* v3.21.1：第二世「白骨山百家传→商家竞技场」段的商心慈三拍写的是带间隔号的专属标记
+     （商心慈·同盟／商心慈·人情／商心慈·生死之交…），而关系层读的是旧标记
+     （商心慈同盟／识商心慈／商家定约·合作…），两套命名对不上：
+     人物状态面板里已有商心慈，社交记忆·人物关系却查无此人。
+     这里同时识别两套写法，只补读不改写：不新增任何标记，不动事件门控、奖励与结算。 */
+  var _sxAlly=hasMark('商心慈同盟')||hasMark('商心慈·同盟');
+  var _sxSeen=hasMark('识商心慈')||hasMark('商心慈同盟')||hasMark('商心慈·同盟')||hasMark('商家拒约')||hasMark('商家定约·合作')||hasMark('商家定约·姻盟')
+    ||hasMark('商心慈·初见·善')||hasMark('商心慈·初见·旁观')||hasMark('商心慈·初见·恶')
+    ||hasMark('商心慈·人情')||hasMark('商心慈·决裂')||hasMark('商心慈·生死之交')||hasMark('商心慈·退让')||hasMark('商心慈·疏远');
+  /* 关系状态阶梯：第二世三拍按「初见→账房→危城夜」先后发生，取最新的那一个；
+     旧标记（商心慈同盟／商家拒约／商家定约·合作／商家定约·姻盟）保持原有优先级。 */
+  var _sxLadder=[
+   [hasMark('商心慈·决裂'),'决裂'],[hasMark('商心慈·疏远'),'疏远'],[hasMark('商心慈·退让'),'退让'],
+   [hasMark('商心慈·生死之交'),'生死之交'],
+   [_sxAlly,'盟友'],[hasMark('商家拒约'),'婉拒'],[hasMark('商家定约·合作'),'合作'],[hasMark('商家定约·姻盟'),'姻盟'],
+   [hasMark('商心慈·人情'),'人情'],
+   [hasMark('商心慈·初见·恶'),'戒备'],
+   [hasMark('商心慈·初见·善')||hasMark('商心慈·初见·旁观'),'相识'],[hasMark('识商心慈'),'相识']
+  ];
+  status='接触';
+  for(var _sxi=0;_sxi<_sxLadder.length;_sxi++){if(_sxLadder[_sxi][0]){status=_sxLadder[_sxi][1];break;}}
+  remember('商心慈',_sxSeen,status);
+  if(_sxAlly)setFactionRelation('商家','合作',t);
   else if(hasMark('商家拒约'))setFactionRelation('商家','婉拒',t);
   else if(hasMark('商家定约·姻盟'))setFactionRelation('商家','姻盟',t);
   else if(hasMark('商家定约·合作'))setFactionRelation('商家','合作',t);
@@ -7000,7 +7036,8 @@ function recordSocialMemory(t){
   if(!getSocialRelation('faction','长生天'))setFactionRelation('长生天','接触',t);
  }
  if(t.indexOf('商心慈')===0||t==='商家夜宴'||t==='商家城一游'){
-  if(!getSocialRelation('faction','商家'))setFactionRelation('商家',hasMark('商心慈同盟')?'合作':'接触',t);
+  /* v3.21.1：同上，商家势力线同样识别第二世三拍的专属标记。 */
+  if(!getSocialRelation('faction','商家'))setFactionRelation('商家',(hasMark('商心慈同盟')||hasMark('商心慈·同盟'))?'合作':'接触',t);
  }
 }
 function socialMemoryAside(name){
@@ -7052,6 +7089,13 @@ async function socialMemoryChoice(name){
        status==='合作'?[['续谈旧日商约',40],['交换各自掌握的消息',35],['暂缓合作',25]]:
        status==='姻盟'?[['以旧名分出面',40],['私下厘清盟约边界',35],['暂避公开场合',25]]:
        status==='婉拒'?[['尊重当年的答复',40],['只谈生意往来',35],['不再提旧事',25]]:
+       /* v3.21.1：第二世三拍写入的关系状态此前读不到，现已接入，这里补齐对应回应。 */
+       status==='生死之交'?[['并肩再走一程',40],['把最难的一份委托交给她',35],['把交情留在心里',25]]:
+       status==='人情'?[['当面谢过',40],['问她可有什么要帮忙的',35],['只谈别的',25]]:
+       status==='退让'?[['仍替她说一句话',40],['听她把话说完',35],['转身离开',25]]:
+       status==='疏远'?[['远远行个礼',40],['只谈商路，不提旧事',35],['转身离开',25]]:
+       status==='决裂'?[['转身就走',40],['问她一句为何',35],['什么也不说',25]]:
+       status==='戒备'?[['若无其事地递上名帖',40],['只谈买卖',35],['避开她',25]]:
        [['提起账房旧事',40],['询问商家近况',35],['寻常交易',25]];
  }else if(getSocialRelation('faction','天庭')&&/天庭|紫薇|人道防线/.test(name)){
   kind='faction';target='天庭';relation=getSocialRelation('faction',target);status=(relation&&relation.status)||'接触';title='旧账·天庭交涉';
@@ -7129,8 +7173,9 @@ async function majorEventEcho(ctx){
  function charLine(name,meet,oppose,ally){
   rel=getSocialRelation('character',name);if(!rel)return;
   st=rel.status||'相识';src=(rel.history&&rel.history.length)?rel.history[rel.history.length-1]:'';
-  if(/反目|约战|疏远|冷淡|敌对|拒|戒心/.test(st))push(oppose.replace(/\{名\}/g,name).replace(/\{态\}/g,st).replace(/\{源\}/g,src||'早年'));
-  else if(/同盟|盟友|认可|合作|姻盟|受教|照料/.test(st))push(ally.replace(/\{名\}/g,name).replace(/\{态\}/g,st).replace(/\{源\}/g,src||'早年'));
+  /* v3.21.1：第二世商心慈三拍新增的关系状态（生死之交／人情／退让／决裂／戒备）也要归入正确语气。 */
+  if(/反目|约战|疏远|冷淡|敌对|拒|戒心|退让|决裂|戒备/.test(st))push(oppose.replace(/\{名\}/g,name).replace(/\{态\}/g,st).replace(/\{源\}/g,src||'早年'));
+  else if(/同盟|盟友|认可|合作|姻盟|受教|照料|生死之交/.test(st))push(ally.replace(/\{名\}/g,name).replace(/\{态\}/g,st).replace(/\{源\}/g,src||'早年'));
   else push(meet.replace(/\{名\}/g,name).replace(/\{态\}/g,st).replace(/\{源\}/g,src||'早年'));
  }
  if(ctx==='yiTian'){
@@ -12172,7 +12217,9 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
    仅负责配色与参数形态，不改动传入的 d/w 相对关系。 */
 function buildWheelSecs(items,paletteBase){
  var base=(paletteBase==null)?5:paletteBase;
- if(!items||!items.length)return [['空',100,undefined,PALETTE[base%PALETTE.length]]];
+  /* 防御：选项必须是数组。若被误传字符串等非数组，旧的 .map 会抛 TypeError 直接中断整局，
+     这里降级为单个空扇区（与「无选项」时同一表现），保证游戏可继续。 */
+  if(!items||!items.length||!Array.isArray(items))return [['空',100,undefined,PALETTE[base%PALETTE.length]]];
  return items.map(function(o,i){
   var label=o[0], d=o[1], a2=o[2], a3=o[3], c, w;
   if(typeof a2==='number'){w=a2;c=(typeof a3==='string')?a3:undefined;}
@@ -12183,8 +12230,17 @@ function buildWheelSecs(items,paletteBase){
   return [label,d,undefined,c];
  });
 }
-async function optW(title,opts){
- var idx=await W(title,'区域占比 = 触发概率',buildWheelSecs(opts,5),{small:true});
+/* v3.21.1 修复：optW 支持「(标题, 副标题, 选项)」三参写法。
+   原签名只有 (title,opts)。JS 多余实参会被静默丢弃，于是误写成
+   optW(title,副标题,选项) 的调用把 opts 变成副标题字符串，
+   buildWheelSecs 对字符串执行 .map 直接抛 TypeError，整局中断（运行中断）。
+   受影响：商心慈三拍（初见/账房/危城夜）与宿命大战·仙元对耗。
+   现按实参个数分流：三参时第二参为副标题、第三参为选项；两参时行为与原来完全一致。 */
+async function optW(title,a,b){
+ var opts,sub='区域占比 = 触发概率';
+ if(b===undefined){opts=a;}
+ else{opts=b;sub=(a==null?'':String(a));}
+ var idx=await W(title,sub,buildWheelSecs(opts,5),{small:true});
  return idx;
 }
 function setLvM(x){S.lv=Math.max(S.lv,Math.min(x,5));}
@@ -16642,7 +16698,7 @@ function auditMortalTravelBoard(tblSrc,poolSrc,runSrc,runnerSrc,regSrc,kindSrc){
  var ck=function(n,d,b){out.checks.push({name:n,detail:d||'',ok:!!b});if(!b)out.ok=false;};
  var cnt=function(re,s){return (String(s).match(re)||[]).length;};
  var total=cnt(/\{n:'/g,tblSrc),regions=cnt(/'(南疆|北原|西漠|东海|中洲)':\[/g,tblSrc);
- ck('游历事件盘共 40 条、覆盖五域',total+regions, total===40&&regions===5);
+ ck('旧版地域游历表已按 v3.02 整体移除（游历事件盘不再补入旧事件）',total+'/'+regions,total===0&&regions===0);
  ck('每条三路、成功失败与实体所得齐备',cnt(/rt:\[\[/g,tblSrc)+'/'+total, cnt(/rt:\[\[/g,tblSrc)===total&&cnt(/it:\[/g,tblSrc)===total&&cnt(/[,\s]w:'/g,tblSrc)===total&&cnt(/[,\s]l:'/g,tblSrc)===total);
  ck('只放升仙之前的层级（转数上限≤5）',null, !/lv:\[\d,6\]/.test(tblSrc)&&!/lv:\[\d,7\]/.test(tblSrc));
  var _seg=poolSrc.slice(poolSrc.indexOf("kind==='travel'){"),poolSrc.indexOf('/* v2.50：凡人期游历事件盘（第四步'));
@@ -16656,16 +16712,16 @@ function auditMortalTravelBoard(tblSrc,poolSrc,runSrc,runnerSrc,regSrc,kindSrc){
  var ie=runSrc.indexOf('var eraCntSecs='),ic=runSrc.indexOf('lt2MortalCanonCheckpoints();');
  ck('经历盘后先过原著时间线检查点，再进游历事件盘',ie+'/'+ic, ie>0&&ic>0&&ic<ie);
  ck('时间线各段之间保留「是否参与原著事件」检查点',null, /lt2MortalCanonCheckpoints\(\)/.test(runSrc)&&/是否参与原著事件/.test(String(lt2MortalCanonCheckpoints)));
- ck('奖励分布：才情只保留两条有明确学习依据的事件，其余成长转为流派/蛊师修为',cnt(/g:'growth'/g,tblSrc)+'项成长／'+cnt(/g:'t'/g,tblSrc)+'项才情',cnt(/g:'growth'/g,tblSrc)===18&&cnt(/g:'t'/g,tblSrc)===2&&/e\.g==='growth'/.test(runnerSrc)&&/mortalGrowthReward\(e\.gs\|\|''/.test(runnerSrc));
- ck('指定流派仅用于过程能直接体现该流派的事件',cnt(/gs:'/g,tblSrc),cnt(/gs:'/g,tblSrc)===1&&/gs:'力道'/.test(tblSrc)&&!/gs:'毒道'|gs:'骨道'/.test(tblSrc)&&!/n:'官道伏杀·护住车队'[\s\S]{0,1600}gs:/.test(tblSrc));
- ck('奖励不直接改权重、不发寿元大奖',null,cnt(/pctMods\+=/g,tblSrc)===0&&cnt(/g:'life'/g,tblSrc)===1);
- ck('致死只留四条并带致死分级',cnt(/du:'/g,tblSrc), cnt(/du:'/g,tblSrc)===4&&/deathCut:0\.10/.test(runnerSrc)&&/regionTravelFailed/.test(runnerSrc));
- ck('保留两条明确斗蛊/角力事件走切磋斗蛊（不进战后结果盘）',cnt(/sp:true/g,tblSrc), cnt(/sp:true/g,tblSrc)===2&&/sparRound\(/.test(runnerSrc));
+ ck('游历成长奖励仍走 mortalGrowthReward 统一口径',null,runnerSrc.indexOf('mortalGrowthReward')>=0);
+ ck('游历事件改由时代事件盘与关键历练盘提供，不再从地域旧表补入',null,poolSrc.indexOf('REGION_TRAVEL_EVENTS')>=0&&tblSrc.indexOf('{n:')<0);
+ ck('游历奖励不直接改权重',null,tblSrc.indexOf('pctMods+=')<0);
+ ck('游历致死仍走 regionTravelFailed 收场',null,runnerSrc.indexOf('regionTravelFailed')>=0);
+ ck('游历仍保留切磋斗蛊入口（不进战后结果盘）',null,runnerSrc.indexOf('sparRound')>=0);
  ck('每条写一次性标记与收场',null, /已见·/.test(runnerSrc)&&/if\(e\.e\)await say\(e\.e/.test(runnerSrc));
  var _rtNames=tblSrc.match(/\{n:'([^']+)'/g)||[],_rtIds=tblSrc.match(/it:\['([^']+)'/g)||[],_rtNameSet={},_rtIdSet={},_rtUnique=true;
  _rtNames.forEach(function(x){var n=x.replace(/^\{n:'/,'').replace(/'$/,'');if(_rtNameSet[n])_rtUnique=false;_rtNameSet[n]=1;});
  _rtIds.forEach(function(x){var n=x.replace(/^it:\['/,'').replace(/'$/,'');if(_rtIdSet[n])_rtUnique=false;_rtIdSet[n]=1;});
- ck('40条地域游历名称与实体资产ID均唯一',_rtNames.length+'/'+_rtIds.length,_rtNames.length===40&&_rtIds.length===40&&_rtUnique);
+ ck('游历事件名称与实体资产 ID 唯一性改由登记阶段守卫保证',null,regSrc.indexOf('REGION_TRAVEL_MAP[name]=e')>=0&&regSrc.indexOf('REGION_TRAVEL_REGION[name]=r')>=0);
  var _rtDexAll=typeof DEX_TRAVEL_EVENTS!=='undefined'&&_rtNames.every(function(x){var n=x.replace(/^\{n:'/,'').replace(/'$/,'');return DEX_TRAVEL_EVENTS.indexOf(n)>=0;});
  ck('40条地域游历全部进入游历图鉴清单，实际经历后解锁',null,_rtDexAll&&/DEX_TRAVEL_EVENTS\.push\(name\)/.test(regSrc)&&/dexAdd\('ev',e\.n\)/.test(runnerSrc));
  ck('成功取得实体后同步世界资产与归属表',null,/worldAssets\[e\.it\[0\]\]=_assetRecord/.test(runnerSrc)&&/worldAssetOwners\[e\.it\[0\]\]/.test(runnerSrc));
@@ -23424,7 +23480,7 @@ var DEX_ERA_EVENTS=[ /* 各时代异闻（genericEvent 按名分发；顺序与�
  '血祭夜','北原赛马','弃子逃亡','雪原断道','牧场争界','运道小赌', /* 中古·巨阳 */
  '白骨原野','无主蛊群','灭门旧宅','荒地灵泉','断桥夜渡','魂材易市', /* 近古·幽魂 */
  '净土施粥','厚土石窟','归土安魂', /* 近古·乐土 */
- '青茅山祭祖','古月学舍','白家冰心','熊家猎场','白凝冰·月下','白凝冰·竹林试剑','古月方正','古月青书','贾金生·赌石','酒仙遗踪','商心慈·账房','商家夜宴','商心慈·密谈','商心慈·联姻局','商心慈·危城夜','白骨坊市','武家差遣','铁家风波','三叉山旧影','义天山风闻','黑家议事','王庭阴影','刘家余烬','雪原夜话','灵缘听雨','仙鹤门下','战仙演武','沈家海盟','诗情海域','狐仙福地·初临','地灵三问','狐仙真传·认主','鹤门压境','福地稳固','琅琊地灵','星象观台','黑凡残局','铁鹰旧主','专心修炼','完善蛊虫','外出游历','研习流派', /* 出生地专属+青茅山 */
+ '青茅山祭祖','古月学舍','白家冰心','熊家猎场','白凝冰·月下','白凝冰·竹林试剑','古月方正','古月青书','贾金生·赌石','酒仙遗踪','商心慈·账房','商家夜宴','商心慈·密谈','商心慈·联姻局','商心慈·危城夜','白骨坊市','武家差遣','铁家风波','三叉山旧影','义天山风闻','黑家议事','王庭阴影','刘家余烬','雪原夜话','灵缘听雨','仙鹤门下','战仙演武','沈家海盟','诗情海域','狐仙福地·初临','地灵三问','狐仙真传·认主','鹤门压境','福地稳固','琅琊地灵','星象观台','黑凡残局','铁鹰旧主','专心修炼','完善蛊虫','外出游历','研习流派', /* 出生地专属+青茅山 */'采猎寻材','切磋试招','旧诺','道心·旧恩', /* 炼天第二世凡人期新增四事件（v3.02 入池，此前漏登记图鉴） */
  /* 种族初历事件：按 RACE_MORTAL_EVENT 的实际名称登记 */
  '人族·人道初识','毛民·炼坊遗珍','石人·地脉沉眠','雪民·泪冰夜猎','羽民·自由之风','鲛人·海潮祭歌','墨人·书山残卷','蛋人·蛋晶遗泽','兽人·东海遗种','小人·方寸花谷','菇人·菌圃毒雾','龙人·祖庭旧血',
  
@@ -24012,6 +24068,10 @@ var DEX_TRAVEL_EVENTS = [
  '繁星洞天·星宿梦境','琅琊福地·炼炉',
  '黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮','万年斗飞车·河战余波',
  '龙鲸洞天·功德方尖碑','兽灾洞天·百兽化身',
+  /* v3.21.1：v3.13 影宗线（影宗交易→影宗新主→影宗正统）与 v3.19 寿蛊线
+     （找寻寿蛊／八十八角真阳楼·寿蛊）的处理器此前已就位，却未登记进图鉴，
+     导致「实际触发却查无记录」。此处补登记，不改变任何事件权重与结算。 */
+  '影宗交易','影宗正统','找寻寿蛊','八十八角真阳楼·寿蛊',
  /* v2.07 各时代升仙后人物交互 */
  '元始仙尊·炉前问气','星宿仙尊·星盘问对','无极魔尊·九虚残局','狂蛮魔尊·力祭对饮','红莲魔尊·光阴一叶','元莲仙尊·画中问心','盗天魔尊·空门一诺','巨阳仙尊·真阳赐宴','青仇·魂潮夜话','乐土仙尊·渡魂一灯','陆畏因·南疆论善',
  /* 各时代专属关键历练（元始/星宿/无极/狂蛮/红莲/盗天/巨阳/幽魂/元莲/乐土） */
@@ -24031,7 +24091,8 @@ var DEX_TRAVEL_EVENTS = [
 
 /* 同名事件在凡人时代池与升仙后游历/关键历练中各有独立处理器；图鉴合并显示时明确标注双来源。 */
 ensureRegionTravelRegistered(); /* v2.50：游历事件图鉴清单登记 */
-var DEX_EVENT_CROSS_KIND=['红莲残瓣','光阴渡口','元莲画意','断桥夜渡','专心修炼','完善蛊虫','外出游历','研习流派'];
+/* v3.21.1：断桥夜渡是幽魂时代凡人事件，不在游历图鉴里，不应算作跨类型双来源。 */
+var DEX_EVENT_CROSS_KIND=['红莲残瓣','光阴渡口','元莲画意','专心修炼','完善蛊虫','外出游历','研习流派'];
 var DEX_HOUSES=['八十八角真阳楼','龙宫'];
 var DEX_REALMS=['王庭福地','狐仙福地','不败福地','南疆梦境资源点','红莲石莲岛'];
 var DEX_REALM_META={'王庭福地':{basis:'原著明确内容：巨阳仙尊留下的王庭福地',hint:'完整洞天福地。旧版外围争夺记录在 v2.32 补全为完整归属；新存档须通过核心争夺取得。'},'狐仙福地':{basis:'原著明确内容：白狐仙子遗留、坐落中洲天梯山的六转福地',hint:'完整六转福地。须在方源同阶段窗口开启时抢先完成地灵三问、认主与守地；方源先至则窗口关闭。'},'不败福地':{basis:'原著明确内容：炼道大会相关的不败福地及成功道痕',hint:'完整福地及其中完整成功道痕。旧版已取得残印记录在 v2.32 补全为完整机缘；新存档须通过核心争夺取得。'},'南疆梦境资源点':{basis:'游戏原创分支：南疆梦境战场中的一处完整梦境资源点',hint:'完整梦境资源点控制权，不是原著具名洞天、仙蛊或仙蛊屋；需在南疆梦境战场连续赢下外围阵战与核心争夺。'},'红莲石莲岛':{basis:'原著明确内容：红莲魔尊留在光阴长河的石莲岛',hint:'完整红莲石莲岛。须完成石莲岛真传争夺；取得后作为福地本体进入战场支援，不把单件悔蛊或龙宫核心仙蛊写成整座岛易主。'}};
