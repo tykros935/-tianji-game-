@@ -11285,14 +11285,29 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
   await say('年龄【'+ages[aIdx][0]+'】——'+ATTR_NOTE.age[ages[aIdx][0]]+'。');
   S.flags.gotAge=true;
   if(S.age<16){
-   var cSecs=[['天降奇蛊',20],['祸事缠身',20],['过目不忘',20],['道心早熟',20],['练武奇才',20]];
+   /* v3.20 平衡：拉开概率、收束强度差。永久升档略稀有；练武给确定战力；祸事改为有得有失。权重合计100。 */
+   var cSecs=[['天降奇蛊',14],['过目不忘',20],['道心早熟',20],['练武奇才',24],['祸事缠身',22]];
    var cIdx=await W('童年经历盘','幼年降世，另有机缘',cSecs,{small:true});
    S.childhood=cSecs[cIdx][0];
-   if(S.childhood==='天降奇蛊')S.flags.qigu=true;
-   else if(S.childhood==='祸事缠身')pendMOR-=1;
-   else if(S.childhood==='过目不忘')pendT+=1;
-   else if(S.childhood==='道心早熟')pendDH+=1;
-   else if(S.childhood==='练武奇才')S.flags.freeMartial=true;
+   if(S.childhood==='天降奇蛊'){
+    S.flags.qigu=true;
+    await say('【天降奇蛊】一缕奇蛊入体蛰伏——空窍资质判定时将升一档；若已是十绝体，则转为杀招推演次数 +1。','gold');
+   }else if(S.childhood==='过目不忘'){
+    pendT+=1;
+    await say('【过目不忘】过目成诵，悟性早开——才情判定将升一档。','good');
+   }else if(S.childhood==='道心早熟'){
+    pendDH+=1;
+    await say('【道心早熟】少年已有定见——道心判定将升一档。','good');
+   }else if(S.childhood==='练武奇才'){
+    S.flags.freeMartial=true;
+    S.flatMods=(S.flatMods||0)+4;
+    await say('【练武奇才】自幼习武：战斗固定权重 +4；择派后的修行方向盘中「攻击」权重提高。','good');
+   }else if(S.childhood==='祸事缠身'){
+    pendMOR-=1;
+    S.flatMods=(S.flatMods||0)+3;
+    S.pctMods=(S.pctMods||0)+0.02;
+    await say('【祸事缠身】幼年多灾：道德判定将降一档，却也更早学会在绝境里下手（战斗固定权重 +3，百分比权重 +2%）。','sys');
+   }
   }
   if(S.age>=80){pendDH+=1;await say('耄耋之年降世，历尽人间风霜——道心+1。','good');}
   else if(S.age>=56){pendDH+=1;await say('年过半百，阅历渐深——道心+1。','good');}
@@ -11306,19 +11321,19 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
   var tReal=[];for(var t2=0;t2<tSecs.length;t2++){var tw=tSecs[t2][1];if(S.origin==='天外之魔'&&t2<3)tw=tw*2;tReal.push([tSecs[t2][0],tSecs[t2][1],tw]);}
   var twIdx=await W('才情盘','悟性与推演能力，影响流派上限、杀招推演与战斗出手次数',tReal,{small:true});
   S.tIdx=clamp(8-twIdx+pendT,0,8);S.flags.gotT=true;
-  await say('才情【'+talName()+'】——'+ATTR_NOTE.tal[talName()]+'。');
+  await say('才情【'+talName()+'】——'+ATTR_NOTE.tal[talName()]+'。'+(pendT>0?'（含童年/出身加成 '+pendT+' 档）':''));
   /* 道心分布：中等心志最常见，极端坚韧与极端脆弱均属少数；权重合计100。 */
   var dSecs=[['EX',1.5],['SSS',5],['SS',11],['S',10],['A',17],['B',22],['C',18],['D',10],['E',5.5]];
   var dwIdx=await W('道心盘','信念与意志，影响心境考验及魔音侵蚀',dSecs,{small:true});
   S.dhIdx=clamp(8-dwIdx+pendDH,0,8);
-  await say('道心【'+TAL_ORD[S.dhIdx]+'】——'+ATTR_NOTE.dh[TAL_ORD[S.dhIdx]]+'。');
+  await say('道心【'+TAL_ORD[S.dhIdx]+'】——'+ATTR_NOTE.dh[TAL_ORD[S.dhIdx]]+'。'+(pendDH>0?'（含童年/年龄加成 '+pendDH+' 档）':''));
   /* 道德盘：提高高道德档（SSS、SS）概率，从B/C/D档调配；两套权重均合计100，盘面扇区与抽取概率同步。 */
   var mSecs=S.origin==='天外之魔'
    ?[['EX',0.2],['SSS',3.8],['SS',9],['S',5],['A',8],['B',13],['C',22],['D',21],['E',18]]
    :[['EX',0.2],['SSS',3.71],['SS',8.82],['S',3.64],['A',5.45],['B',7.82],['C',22.45],['D',24.27],['E',23.64]]; /* EX 为极稀有顶档；本地与天外之魔权重均合计100 */
   var mwIdx=await W('道德盘',S.origin==='天外之魔'?'天外之意，善恶未定':'善恶取舍与行事底线',mSecs,{small:true});
   S.morIdx=clamp(8-mwIdx+pendMOR,0,8);
-  await say('道德【'+morName()+'】——'+ATTR_NOTE.mor[morName()]+'。');
+  await say('道德【'+morName()+'】——'+ATTR_NOTE.mor[morName()]+'。'+(pendMOR<0?'（含童年【祸事缠身】−1 档）':(pendMOR>0?'（含加成 '+pendMOR+' 档）':'')));
   /* 资质分布：提高甲乙等高资质占比；丙丁合计控制在45%，权重合计100。 */
   var aSecs=[['十绝体',0.2],['甲等九成九',7],['甲等',18],['乙等',29.7],['丙等',20],['丁等',25],['未开窍',0.1]];
   /* v1.1.5【项目4】：十绝体仅本地人（土生土长）可得——天外之魔的十绝体权重归零 */
@@ -11329,7 +11344,10 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
   var apIdx=await W('空窍资质盘','空窍根基，决定修行起点',aReal,{small:true});
   S.aptIdx=apIdx;S.flags.gotApt=true;
   if(S.aptIdx===0)achv('shijue');if(S.aptIdx===1)achv('jia99'); /* v1.4.14 成就·资质 */
-  if(S.flags.qigu&&S.aptIdx>0){S.aptIdx-=1;await say((S.childhood||'身怀奇蛊')+'——奇蛊苏醒，资质升一档：'+aptName()+'！','gold');}
+  if(S.flags.qigu){
+   if(S.aptIdx>0){S.aptIdx-=1;await say((S.childhood||'身怀奇蛊')+'——奇蛊苏醒，资质升一档：'+aptName()+'！','gold');}
+   else{S.deduc=(S.deduc||0)+1;await say((S.childhood||'身怀奇蛊')+'——你已是十绝体，奇蛊无处可升，化作一次杀招推演（凡道推演 +1）。','gold');}
+  }
   chr('资质判定：'+aptName());
   renderPanel();
   if(S.aptIdx===6){
@@ -11440,7 +11458,10 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
     pool.map(function(x){return [x.n,x.w,undefined,gCol(x.g)];}),{small:true});
    var picked=pool.splice(sIdx,1)[0];
    var dirBase=[['攻击',25],['防御',25],['增幅',25],['控制',25]];
-   if(S.flags.freeMartial)dirBase[0][1]=62.5;
+   if(S.flags.freeMartial){
+    dirBase[0][1]=62.5;
+    if(!S.flags._freeMartialTip){S.flags._freeMartialTip=true;await say((S.childhood==='练武奇才'?'【练武奇才】':'【古代世界】')+'生效：本盘「攻击」权重已提高（25→62.5）。','sys');}
+   }
    var dB=[];for(var d3=0;d3<4;d3++)dB.push([dirBase[d3][0],dirBase[d3][1]]);
    var dirIdx=await W(picked.n+'·修行方向盘','任一流派可修任一方向',dB,{small:true});
    var dir=['攻','防','增','控'][dirIdx];
