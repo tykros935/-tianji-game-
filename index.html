@@ -1363,7 +1363,7 @@ var CHANGELOG=[ {v:'v3.21',items:[
    ['fix','播报日志内存只保留最近 500 条，避免一局过长时数组无限膨胀。'],
    ['bal','童年经历盘：拉开权重与收益差；练武奇才附带固定战斗权重；祸事缠身改为有得有失；天降奇蛊在十绝体时改推演+1。'],
    ['bal','桌宠资源瘦身：九张姿势图约缩至 70% 边长并重压 PNG；十二条语音改为单声道 22kHz/40kbps。整包约减 1.5MB，主游戏逻辑与桌宠行为不变。'],
-   ['new','桌宠自走：隔约 7～20 秒自行挪位，多靠边少挡转盘；行走时转身、偶发张望；拖拽/收起时暂停，系统「减少动态效果」时不自走。'],
+   ['new','桌宠走动：默认关闭；长按桌宠约 0.65 秒可开关。开启后会有目的地围观转盘、偷看属性、瞄日志或回角落歇；拖拽/收起时暂停，减少动态时不自走。选择会记住。'],
    ['fix','凤九歌称谓统一为「他」（原著男性），修正光阴长河与战前问音等几处误用「她」的文案。'],
    ['bal','杀道加强：境界加值与招式倍率上调；主修杀道时全局进攻×1.18，普攻亦吃杀意；开局赠【杀机一闪】【夺命线】并+22 固定/+12% 权重，拉开与普通攻修差距。'],
    ['doc','版本升至 v3.21；APP_VER、标题版本标签与更新日志同步。']
@@ -26027,19 +26027,80 @@ var root=document.createElement('div');root.id='fishyPet';root.setAttribute('ari
   if(poseTimer)clearTimeout(poseTimer);
   poseTimer=setTimeout(function(){setPose(DATA.sleep&&Math.random()<.13?'sleep':'idle');},4500);
 }
+ /* 走动开关：默认关闭；长按桌宠切换，写入 localStorage */
+ var fishWalkOn=false;
+ try{fishWalkOn=localStorage.getItem('fishyPetWalk')==='1';}catch(e){fishWalkOn=false;}
+ var holdTimer=null,longPressed=false;
  function hidePet(){try{if(typeof stopWander==='function')stopWander(true);}catch(e){}root.style.display='none';restore.classList.add('show');try{localStorage.setItem('fishyPetHidden','1');}catch(e){}}
  function showPet(){root.style.display='flex';restore.classList.remove('show');try{localStorage.setItem('fishyPetHidden','0');}catch(e){}try{if(typeof scheduleWander==='function')scheduleWander();}catch(e){}}
+ function toggleFishWalk(){
+  fishWalkOn=!fishWalkOn;
+  try{localStorage.setItem('fishyPetWalk',fishWalkOn?'1':'0');}catch(e){}
+  root.title=fishWalkOn?'长按关闭走动':'长按开启走动';
+  if(fishWalkOn){
+   say('走动已开启，本鱼会自己逛逛～');
+   try{if(typeof scheduleWander==='function')scheduleWander();}catch(e){}
+  }else{
+   try{if(typeof stopWander==='function')stopWander(true);}catch(e){}
+   say('走动已关闭，本鱼在这儿陪你。');
+  }
+ }
  hide.addEventListener('pointerdown',function(e){e.stopPropagation();});
  hide.addEventListener('click',function(e){e.stopPropagation();hidePet();});
  restore.addEventListener('click',showPet);
- root.addEventListener('pointerdown',function(e){if(e.target===hide)return;/* 手动拖时打断自走 */stopWander(true);drag={x:e.clientX,y:e.clientY,left:root.getBoundingClientRect().left,top:root.getBoundingClientRect().top,pointerId:e.pointerId};moved=false;try{root.setPointerCapture(e.pointerId);}catch(err){};root.classList.add('dragging');});
- root.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.pointerId)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>7)moved=true;if(!moved)return;var w=root.offsetWidth,h=root.offsetHeight;var x=Math.max(0,Math.min(window.innerWidth-w,drag.left+dx));var y=Math.max(0,Math.min(window.innerHeight-h,drag.top+dy));root.style.transition='none';root.style.left=x+'px';root.style.top=y+'px';root.style.right='auto';root.style.bottom='auto';});
- root.addEventListener('pointerup',function(e){if(!drag)return;var wasMoved=moved;drag=null;root.classList.remove('dragging');if(!wasMoved)interact();else{try{localStorage.setItem('fishyPetPos',JSON.stringify({left:root.style.left,top:root.style.top}));}catch(err){}}scheduleWander();});
- root.addEventListener('pointercancel',function(){drag=null;root.classList.remove('dragging');scheduleWander();});
+ root.title=fishWalkOn?'长按关闭走动':'长按开启走动';
+ root.addEventListener('pointerdown',function(e){
+  if(e.target===hide)return;
+  try{if(typeof stopWander==='function')stopWander(true);}catch(err){}
+  longPressed=false;
+  if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
+  drag={x:e.clientX,y:e.clientY,left:root.getBoundingClientRect().left,top:root.getBoundingClientRect().top,pointerId:e.pointerId};
+  moved=false;
+  try{root.setPointerCapture(e.pointerId);}catch(err){}
+  root.classList.add('dragging');
+  /* 长按约 0.65 秒：开关走动（未拖动时） */
+  holdTimer=setTimeout(function(){
+   if(!drag||moved)return;
+   longPressed=true;
+   toggleFishWalk();
+   try{if(navigator.vibrate)navigator.vibrate(24);}catch(err){}
+  },650);
+ });
+ root.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.pointerId)return;
+  var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>7){
+   moved=true;
+   if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
+  }
+  if(!moved)return;
+  var w=root.offsetWidth,h=root.offsetHeight;
+  var x=Math.max(0,Math.min(window.innerWidth-w,drag.left+dx));
+  var y=Math.max(0,Math.min(window.innerHeight-h,drag.top+dy));
+  root.style.transition='none';
+  root.style.left=x+'px';root.style.top=y+'px';root.style.right='auto';root.style.bottom='auto';
+ });
+ root.addEventListener('pointerup',function(e){
+  if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
+  if(!drag)return;
+  var wasMoved=moved,wasLong=longPressed;
+  drag=null;longPressed=false;
+  root.classList.remove('dragging');
+  if(wasLong){try{if(typeof scheduleWander==='function')scheduleWander();}catch(err){}return;}
+  if(!wasMoved)interact();
+  else{try{localStorage.setItem('fishyPetPos',JSON.stringify({left:root.style.left,top:root.style.top}));}catch(err){}}
+  try{if(typeof scheduleWander==='function')scheduleWander();}catch(err){}
+ });
+ root.addEventListener('pointercancel',function(){
+  if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
+  drag=null;longPressed=false;
+  root.classList.remove('dragging');
+  try{if(typeof scheduleWander==='function')scheduleWander();}catch(err){}
+ });
  window.addEventListener('resize',function(){if(root.style.left){var r=root.getBoundingClientRect();root.style.left=Math.max(0,Math.min(window.innerWidth-root.offsetWidth,r.left))+'px';root.style.top=Math.max(0,Math.min(window.innerHeight-root.offsetHeight,r.top))+'px';}});
  try{var pos=JSON.parse(localStorage.getItem('fishyPetPos')||'null');if(pos&&pos.left&&pos.top){root.style.left=pos.left;root.style.top=pos.top;root.style.right='auto';root.style.bottom='auto';}if(localStorage.getItem('fishyPetHidden')==='1')hidePet();}catch(e){}
- /* ── 自走：隔一段时间挪到新位置，多靠边少挡中间转盘；拖拽/收起/减少动态时暂停 ── */
- var wanderTimer=null,walkTimer=null;
+ /* ── 自走：仅当 fishWalkOn 时启用；围观转盘 / 属性 / 日志 / 回角落歇 ── */
+ var wanderTimer=null,walkTimer=null,lastPetAct='';
  function petReduceMotion(){try{return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){return false;}}
  function stopWander(clearTrans){
   if(wanderTimer){clearTimeout(wanderTimer);wanderTimer=null;}
@@ -26052,17 +26113,37 @@ var root=document.createElement('div');root.id='fishyPet';root.setAttribute('ari
   return {x:Math.max(4,Math.min((window.innerWidth||320)-w-4,x)),y:Math.max(4,Math.min((window.innerHeight||568)-h-4,y))};
  }
  function petPos(){var r=root.getBoundingClientRect();return {x:r.left,y:r.top};}
- function pickWanderTarget(){
-  var w=root.offsetWidth||100,h=root.offsetHeight||110,W=window.innerWidth||320,H=window.innerHeight||568;
-  /* 约 75% 走边缘带，减少挡中央转盘 */
-  if(Math.random()<0.75){
-   var e=Math.floor(Math.random()*4),band=0.18;
-   if(e===0)return clampPet(Math.random()*(W-w),4+Math.random()*H*band);
-   if(e===1)return clampPet(Math.random()*(W-w),H-h-4-Math.random()*H*band);
-   if(e===2)return clampPet(4+Math.random()*W*band,Math.random()*(H-h));
-   return clampPet(W-w-4-Math.random()*W*band,Math.random()*(H-h));
+ function nearEl(id,ox,oy){
+  try{
+   var el=document.getElementById(id); if(!el)return null;
+   var r=el.getBoundingClientRect();
+   if(r.width<8||r.height<8)return null;
+   var pw=root.offsetWidth||100,ph=root.offsetHeight||110;
+   /* 贴在目标外侧，避免整只盖住文字 */
+   var x=r.left+(ox<0?-pw-6:(ox>0?r.width+6:(r.width-pw)/2));
+   var y=r.top+(oy<0?-ph-4:(oy>0?r.height+4:(r.height-ph)/2));
+   return clampPet(x+ox,y+oy);
+  }catch(e){return null;}
+ }
+ function pickPetAct(){
+  var acts=[],a;
+  a=nearEl('wheelWrap',-8,0)||nearEl('svg',-8,0); if(a)acts.push({id:'wheel',pos:a,pose:'curious',line:'本鱼来看看转盘！',p:34});
+  a=nearEl('panel',8,0); if(a)acts.push({id:'panel',pos:a,pose:'peek',line:'属性面板……好复杂呀。',p:22});
+  a=nearEl('logPanel',-8,0)||nearEl('sayBox',0,-8); if(a)acts.push({id:'log',pos:a,pose:'curious',line:'刚才发生什么事了？',p:22});
+  a=nearEl('spinBtn',0,10); if(a)acts.push({id:'btn',pos:a,pose:'wave',line:'要开转了吗？本鱼助威！',p:14});
+  /* 回角落歇：有明确意图 */
+  var W=window.innerWidth||320,H=window.innerHeight||568,pw=root.offsetWidth||100,ph=root.offsetHeight||110;
+  var corners=[{x:8,y:H-ph-10},{x:W-pw-8,y:H-ph-10},{x:8,y:Math.max(8,H*0.55)},{x:W-pw-8,y:Math.max(8,H*0.55)}];
+  var c=corners[Math.floor(Math.random()*corners.length)];
+  acts.push({id:'rest',pos:clampPet(c.x,c.y),pose:Math.random()<0.5?'nap':'sleep',line:Math.random()<0.5?'这里晒晒太阳刚好。':'本鱼先歇一会儿～',p:18});
+  /* 避免连续同一件事 */
+  var bag=[];
+  for(var i=0;i<acts.length;i++){
+   if(acts[i].id===lastPetAct&&acts.length>1)continue;
+   for(var k=0;k<Math.max(1,acts[i].p);k++)bag.push(acts[i]);
   }
-  return clampPet(Math.random()*(W-w),Math.random()*(H-h));
+  if(!bag.length)bag=acts;
+  return bag[Math.floor(Math.random()*bag.length)];
  }
  function faceTo(tx,cx){
   if(tx>cx+12)root.classList.add('faceLeft');
@@ -26070,34 +26151,47 @@ var root=document.createElement('div');root.id='fishyPet';root.setAttribute('ari
  }
  function scheduleWander(){
   stopWander(false);
+  if(!fishWalkOn)return; /* 未开启走动则不跑 */
   if(petReduceMotion())return;
   if(root.style.display==='none')return;
-  wanderTimer=setTimeout(doWander,7000+Math.random()*14000);
+  wanderTimer=setTimeout(doWander,10000+Math.random()*12000);
  }
  function doWander(){
-  if(petReduceMotion()||drag||root.style.display==='none'){scheduleWander();return;}
-  var cur=petPos(),t=pickWanderTarget();
+  if(!fishWalkOn||petReduceMotion()||drag||root.style.display==='none'){scheduleWander();return;}
+  if(bubble.classList.contains('show')){scheduleWander();return;}
+  var act=pickPetAct(); if(!act||!act.pos){scheduleWander();return;}
+  var cur=petPos(),t=act.pos;
   var dist=Math.hypot(t.x-cur.x,t.y-cur.y);
-  if(dist<48){scheduleWander();return;}
-  var ms=Math.min(4800,Math.max(1600,dist*11));
+  if(dist<36){
+   /* 已在目标旁：原地表演即可 */
+   lastPetAct=act.id;
+   setPose(act.pose||'curious');
+   if(act.line&&Math.random()<0.85)say(act.line);
+   walkTimer=setTimeout(function(){setPose('idle');scheduleWander();},3200);
+   return;
+  }
+  lastPetAct=act.id;
+  var ms=Math.min(4200,Math.max(1400,dist*10));
   faceTo(t.x,cur.x);
   root.classList.add('walking');
-  if(Math.random()<0.55)setPose(Math.random()<0.5?'curious':'wave');
+  setPose(act.id==='rest'?'idle':(act.pose==='wave'?'wave':'curious'));
   root.style.transition='left '+ms+'ms linear, top '+ms+'ms linear';
   root.style.left=t.x+'px';root.style.top=t.y+'px';root.style.right='auto';root.style.bottom='auto';
   walkTimer=setTimeout(function(){
    root.classList.remove('walking');
    root.style.transition='none';
-   if(Math.random()<0.22)setPose('sleep');
-   else if(Math.random()<0.35)setPose('nap');
-   else setPose('idle');
-   scheduleWander();
+   setPose(act.pose||'idle');
+   if(act.line)say(act.line);
+   walkTimer=setTimeout(function(){
+    if(act.id==='rest')setPose(act.pose||'nap');
+    else if(Math.random()<0.35)setPose('idle');
+    scheduleWander();
+   },2800);
   },ms+60);
  }
  setTimeout(function(){say('欢迎回来呀，本鱼来陪你啦。');},600);
- scheduleWander();
-
- /* 第一次点大肥鱼也保证播开场 */
+ /* 仅记忆为开启时才自走；默认关闭，需长按打开 */
+ if(fishWalkOn)scheduleWander();
 
  setInterval(function(){if(root.style.display==='none'||bubble.classList.contains('show')||drag)return;if(Math.random()<.24){setPose(Math.random()<.5?'sleep':'curious');setTimeout(function(){if(!bubble.classList.contains('show')&&!drag)setPose('idle');},1800);}},18000);
 })();
