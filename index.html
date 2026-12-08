@@ -156,6 +156,47 @@ html,body{max-width:100%;overflow-x:hidden}body{-webkit-tap-highlight-color:tran
 #dexTabs{display:flex;gap:8px;margin:2px 0 8px}
 #dexTabs button{border:1px solid var(--line);background:#FFF;border-radius:999px;padding:6px 14px;font-size:13px;color:#6B6455;cursor:pointer}
 #dexTabs button.on{background:#3A3A3A;color:#FFF;border-color:#3A3A3A}
+/* v3.23 历世录浮层：纯内联样式，不引外链、不引大图 */
+#livesOverlay{position:fixed;inset:0;background:rgba(245,241,232,.985);z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 16px 60px}
+#livesOverlay.hidden{display:none}
+#livesCard{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+#livesCard h3{font-size:15px;margin:0 0 6px;color:#6B6455;letter-spacing:2px}
+#livesCard .livesSub{display:block;font-size:11.5px;letter-spacing:1px;color:var(--faint);font-weight:400;margin-top:2px}
+#livesSum{font-size:12.5px;line-height:1.9;color:#5A5548;border-bottom:1px dashed var(--line);padding:6px 0 8px;margin-bottom:8px}
+#livesSum b{color:#A87B1F;font-variant-numeric:tabular-nums}
+#livesTabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#livesTabs button{border:1px solid var(--line);background:#FFF;border-radius:999px;padding:4px 11px;font-size:12px;color:#6B6455;cursor:pointer}
+#livesTabs button.on{background:#3A3A3A;color:#FFF;border-color:#3A3A3A}
+#livesList{max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.livesRow{border-bottom:1px dashed var(--line);padding:7px 0;font-size:13px;line-height:1.8;color:#4A4436;cursor:pointer}
+.livesRow:last-child{border-bottom:none}
+.livesRow .lrHead{display:flex;gap:8px;align-items:baseline}
+.livesRow .lrNo{flex:none;color:#A87B1F;font-weight:700;font-variant-numeric:tabular-nums}
+.livesRow .lrEnd{flex:1;font-weight:700}
+.livesRow .lrMeta{color:var(--faint);font-size:11.5px}
+.livesRow .lrBody{display:none;margin-top:5px;padding:7px 9px;border-left:3px solid #C5A45A;background:rgba(197,164,90,.08);color:#76613A;font-size:12.5px;line-height:1.85}
+.livesRow.open .lrBody{display:block}
+.livesRow .lrFoot{margin-top:4px;color:#8C8C8C;font-size:11px}
+#livesAchv .achvLine{display:flex;gap:10px;align-items:baseline;font-size:13px;line-height:1.85;color:#4A4436;padding:5px 0;border-bottom:1px dashed var(--line)}
+#livesAchv .achvLine:last-child{border-bottom:none}
+#livesAchv .achvLine b{flex:none}
+#livesAchv .achvLine span{color:#8C8C8C;font-size:12px}
+#livesAchv .achvLine.lock{opacity:.38}
+#livesClose{display:block;margin:18px auto 0;border:none;border-radius:999px;background:#3A3A3A;color:#fff;padding:10px 22px;font-size:14px}
+#endLivesBtn{display:block;width:100%;margin:10px 0 0;border-radius:999px;background:transparent;border:1px dashed var(--line);color:#6B6455;padding:9px 0;font-size:13.5px;letter-spacing:2px;cursor:pointer}
+.theme-star #livesOverlay{background:rgba(8,11,20,.95)}
+.theme-star #livesCard{background:linear-gradient(160deg,rgba(28,36,56,.96),rgba(15,21,35,.96));border-color:rgba(212,175,55,.34);box-shadow:0 28px 70px rgba(0,0,0,.62),var(--glass-inset)}
+.theme-star #livesCard h3{color:var(--gold)}
+.theme-star #livesSum{color:var(--faint);border-bottom-color:rgba(212,175,55,.14)}
+.theme-star #livesSum b{color:var(--gold-hi)}
+.theme-star #livesTabs button{background:rgba(21,27,43,.72);color:var(--faint);border-color:var(--glass-line)}
+.theme-star #livesTabs button.on{background:linear-gradient(180deg,#E8C56A,#C79A2E);color:#0B0F1A;border-color:transparent}
+.theme-star .livesRow{color:var(--ink);border-bottom-color:rgba(212,175,55,.14)}
+.theme-star .livesRow .lrBody{color:#E0D6BE;border-left-color:var(--gold);background:rgba(212,175,55,.08)}
+.theme-star .livesRow .lrFoot{color:var(--faint)}
+.theme-star #livesAchv .achvLine{color:var(--ink);border-bottom-color:rgba(212,175,55,.14)}
+.theme-star #livesAchv .achvLine span{color:var(--faint)}
+.theme-star #endLivesBtn{color:var(--gold);border-color:rgba(212,175,55,.34)}
 
 
 #achvToast{position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-8px);z-index:70;background:#3A3A3A;color:#FFF;font-size:13.5px;font-weight:700;padding:9px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(80,70,50,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
@@ -882,7 +923,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
  }
  html body #opRow{grid-column:2/3;grid-row:4/5;gap:6px;padding:2px 8px 0;align-content:center}
  /* 收进「更多」的项：横屏不再占网格位置 */
- html body #app > #keyHint,html body #app > #shareActions,html body #app > #opRow > #autoBtn,html body #app > #opRow > #life2Btn,html body #app > #opRow > #achvBtn,html body #app > #opRow > #dexBtn{display:none}
+ html body #app > #keyHint,html body #app > #shareActions,html body #app > #opRow > #autoBtn,html body #app > #opRow > #life2Btn,html body #app > #opRow > #achvBtn,html body #app > #opRow > #dexBtn,html body #app > #opRow > #livesBtn{display:none}
  html body #moreBtn{display:inline-flex}
  html body #svg{width:var(--wheelW);max-height:100%;height:auto}
  html body #resTitle{font-size:12px;letter-spacing:1px}
@@ -943,7 +984,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
 
 <div data-page-node-id="06MTSHCl9lMlhPRJB4sDDG" aria-hidden="true" id="bg"></div>
 <div data-page-node-id="q1OWYMl8C4Ivh3yFb5luMb" id="app">
-  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.21</span></div>
+  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.25</span></div>
   <div data-page-node-id="zA4TCOj4tPyemP5tqiqLWv" id="hud"></div>
 <div data-page-node-id="VezGIic3BKOD9HGorTILJx" id="tyRow"><span data-page-node-id="LWCgYCasIDqlVTD1AKoA5A" class="hudLabel"><!--pnid:3osUvEDpzj1CT9pc6L7eT1-->天意</span><span data-page-node-id="nh5ce8RaGqzS8UaAzbu6HU" id="tyNow">—</span></div>
   <div data-page-node-id="NE7Yz09BPRBUh4meKBxH15" id="sayBox" class=""></div>
@@ -973,7 +1014,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
     <button class="opSide" id="rigBtn" title="未得春秋蝉，定不得落点" disabled="">准定</button>
     <button data-page-node-id="i5bPhGSS9AYtg3x7kv27aI" class="opSide" id="chronBtn" title="查看履历"><!--pnid:llNnjnwe5knQnqzVuMRDfH-->履历</button>
     <button class="opSide" id="achvBtn" title="成就：查看已解锁/未解锁成就（跨局累计）">成就</button>
-    <button class="opSide" id="dexBtn" title="图鉴：杀招/结局/事件/时代收录进度（跨局累计）">图鉴</button> <button class="opSide" id="manualBtn" title="手册：系统说明与新手提示">手册</button> <button class="opSide" id="lt2Btn" title="本世总览：仙材/仙蛊/福地/天劫/人物线/可推进因果（仅炼天第二世）" style="display:none">本世</button> <button class="opSide" id="moreBtn" title="更多：分享游戏文件 / 操作提示 / AUTO 自动模式">更多</button>
+    <button class="opSide" id="dexBtn" title="图鉴：杀招/结局/事件/时代收录进度（跨局累计）">图鉴</button> <button class="opSide" id="livesBtn" title="历世录：蛊界历世 · 记你抽过的每一世">历世</button> <button class="opSide" id="manualBtn" title="手册：系统说明与新手提示">手册</button> <button class="opSide" id="lt2Btn" title="本世总览：仙材/仙蛊/福地/天劫/人物线/可推进因果（仅炼天第二世）" style="display:none">本世</button> <button class="opSide" id="moreBtn" title="更多：分享游戏文件 / 操作提示 / AUTO 自动模式">更多</button>
    
     <button class="opSide" id="life2Btn" title="直接以「炼天第二世」开局：跳过时代盘与方源世数盘，其余出身与属性照常抽取" style="width:auto;min-width:52px;border-radius:999px;padding:0 10px;font-size:12px">第二世</button>
     <button class="opSide on" id="voiceBtn" title="人声播报：开">播报</button>
@@ -989,6 +1030,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
 <div id="achvToast" aria-hidden="true"></div>
 <div class="hidden" id="lt2Overlay"><div id="lt2Card"><h3>本世总览 <span id="lt2Sub"></span></h3><div id="lt2Body"></div><button id="lt2Close" style="display:block; margin:18px auto 0; border:none; border-radius:999px; background:#3A3A3A; color:#fff; padding:10px 22px; font-size:14px">关 闭</button></div></div>
 <div class="hidden" id="chgOverlay"><div id="chgCard"><h3>更新日志 <span class="chgVer" id="chgVer"></span></h3><div id="chgList"></div><button id="chgClose" style="display:block; margin:18px auto 0; border:none; border-radius:999px; background:#3A3A3A; color:#fff; padding:10px 22px; font-size:14px">关 闭</button></div></div>
+<div class="hidden" id="livesOverlay"><div id="livesCard"><h3>历世录<span class="livesSub">蛊界历世 · 记你抽过的每一世</span></h3><div id="livesSum">—</div><div id="livesTabs"></div><div id="livesList"></div><h3 style="margin-top:16px">历世成就 <span id="livesAchvCnt"></span></h3><div id="livesAchv"></div><button id="livesClose" type="button">关 闭</button></div></div>
 <div class="hidden" id="dexOverlay"><div id="dexCard"><h3>图鉴 <span id="dexCnt"></span></h3><div id="dexTabs"></div><div id="dexList"></div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px"><button id="saveExportBtn2" class="opSide" style="width:auto;min-width:92px;height:40px;border-radius:999px;padding:0 14px" title="导出成就与图鉴存档（Base64）">导出存档</button><button id="saveImportBtn2" class="opSide" style="width:auto;min-width:92px;height:40px;border-radius:999px;padding:0 14px" title="导入成就与图鉴存档">导入存档</button></div><button id="dexClose" style="display:block; margin:18px auto 0; border:none; border-radius:999px; background:#3A3A3A; color:#fff; padding:10px 22px; font-size:14px">关 闭</button></div></div>
 <div class="hidden" id="manualOverlay"><div id="manualCard"><h3>游 戏 手 册</h3>
 <h4>一、这一局在玩什么</h4>
@@ -1097,6 +1139,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
     <div data-page-node-id="uBuEdNHVpwzgd6TdOnBJGp" id="endMerits"></div>
     <button data-page-node-id="OiQtRrZwK92wf3zxPAFs7t" id="shareRunBtn" type="button"><!--pnid:SMXmIxTgLn0hxFAB7eRtvx-->分享本局战报</button>
     <div data-page-node-id="jYeojTqqfnMJIDVSfjEeBI" aria-live="polite" id="endShareStatus"></div>
+    <button id="endLivesBtn" type="button" title="历世录：蛊界历世 · 记你抽过的每一世">历 世 录</button>
     <button data-page-node-id="pxiFP447G4txiX15chZVIV" id="restartBtn"><!--pnid:ZraNJwTtmV2914zYEEAQVb-->再 来 一 次</button>
     </div>
 </div>
@@ -1324,7 +1367,7 @@ var $=function(id){
 function $invalidate(id){if(id)delete _domCache[id];else _domCache=Object.create(null);}
 var RNG=Math.random; /* v1.1.2：种子机制已删除，随机源恢复为原生随机 */
 /* 版本号与更新日志（玩家可见）：标题、分享游戏文件、分享战报统一读取此值。 */
-var APP_VER='v3.21'; /* v3.21：手机长局转盘跟手——降特效阈值、旋转期关磨砂、日志封顶、帧率长监 */
+var APP_VER='v3.25'; /* v3.25：骚话轮重做——台词照对手的实际情况出句（用剑/持兵/空手/上回合已败/名号/所属道/原著人物名） */
 /* v2.45 更新：从十个时代池移除25条重复/空泛遭遇；移除11条时代余烬纯旁白入口；同步清理 ERA_MORTAL_EVENTS、ERA_MORTAL_EXTRA 与 DEX_ERA_EVENTS。 */
 /* v2.47 修正：恢复误删的尊者时代事件；本分支只保留炼天时期凡人事件删减。 */
 /* v2.50 全量归位：炼天时期专属事件全部恢复可玩。
@@ -1356,7 +1399,20 @@ function isReworkEvent(n){
 }
 /* CHANGELOG 结构：{v:版本号, items:[[tag, text], ...]}
    tag：new 新增 / fix 修复 / bal 平衡；v1.92 起累计补齐重构阶段日志。 */
-var CHANGELOG=[ {v:'v3.21',items:[
+var CHANGELOG=[ {v:'v3.25',items:[
+   ['new','骚话轮重做：台词不再只看我方流派，改为照对手的实际情况出句——对手本回合真的用剑／持兵／空手、上一回合已经败在你手上、问得出名号、所属的道、本世履历里出现过的原著人物名，各有各的句子；条件对不上的句子一句都不会出现，实在没有可说的只走通用压迫句。共 82 句（亚仙尊 30／尊者 30／蛊仙 22），每句自带适用条件，先筛条件再随机。'],
+   ['bal','触发与结算不变：我方已至亚仙尊及以上（S.flags.ya／已称尊／S.lv≥8.5）、对手仍在其下（lvOfAnchor(eT)<8.5）时，胜负盘「我方获胜／我方压制」那一格换成这句台词，先完整播报，再照原权重与原概率走原判定与数值结算。'],
+   ['fix','抽句会多消耗 1～3 个随机数（v3.23 没有这一层），之后晃到的随机与原来略有不同；判定顺序、权重计算、结算内容一律不变。'],
+   ['doc','版本升至 v3.25；APP_VER、标题版本标签与更新日志同步。']
+  ]}, {v:'v3.23',items:[
+   ['new','新增「历世录」：每结束一世自动记一条（时代／资质／出身／境界／结局／对手／与方源交手次数与胜负），可倒序翻看、按时代与结局类型筛选、点开单条读该世完整结算；另含 10 条历世成就（其中 3 条隐藏）。入口在终局页与操作栏「历世」。'],
+   ['fix','终局文案改按实际结局生成：此前只有 47 条专属评语＋8 条兜底模板，大量战死读起来一个样；现按「结局类型 × 关键成因」组合成句，并写入本局真实数据（死在谁手上、止步几转、资质出身、与方源交手几次几胜）。战斗死亡的遗言也不再所有死法共用一句。'],
+   ['doc','版本升至 v3.23；APP_VER、标题版本标签与更新日志同步。']
+  ]}, {v:'v3.22',items:[
+   ['fix','真传图鉴补全：尊者传承、知名真传、狐仙/陶铸/白相/王庭运道等 22 条真传此前取得后不进图鉴，现已全部收录并在取得时自动登记（红莲、狂蛮仍走原完整取得流程）。'],
+   ['fix','杀招图鉴补漏：【未来身】【未来已至】等直接授予的特殊杀招此前绕过登记，现获得时同步收录。'],
+   ['doc','版本升至 v3.22；APP_VER、标题版本标签与更新日志同步。']
+  ]}, {v:'v3.21',items:[
    ['bal','手机长局转盘：低配判定放宽为内存≤6GB 或 核心≤6 或省流模式即关磨砂；旋转期间临时关闭大面板磨砂，优先保证跟手。'],
    ['bal','perf-low 下转盘演出由约 1.5 秒缩短为约 0.9 秒；will-change 仅在旋转时开启，减轻长局合成层占用。'],
    ['fix','帧率监视改为长局持续抽样，玩久发热掉帧后仍会自动降特效（不再只看开局前几百帧）。'],
@@ -7295,6 +7351,7 @@ function panelHTML(){
   +row('编年',lyn);
 }
 function renderPanel(){
+ dexSyncInheritMarks(); /* v3.22：真传印记同步图鉴 */
  setStage(S.stage);
  if($('pBody'))$('pBody').innerHTML=panelHTML();
  hud();
@@ -8478,8 +8535,13 @@ async function fangyuanBossBattle(opts){
   if(fySpecialCut<1&&enW>0){var fyBeforeCut=enW;enW=Math.round(enW*fySpecialCut);await say('【见面曾相识】方源本轮总权重 '+fyBeforeCut+' → '+enW+'。','gold');}
   if(fyStealRate>0&&enW>0){var fyStolen=Math.min(enW,Math.round(enW*fyStealRate));enW-=fyStolen;myW+=fyStolen;await say('【盗天杀招】截取方源权重 '+fyStolen+' 并纳入我方。','gold');}
   var pr=Math.max(5,Math.min(95,Math.round(myW/(myW+Math.max(1,enW))*100)));
+  /* v3.25 骚话轮：玩家已夺至尊仙胎（方源只余八转）且我方达亚仙尊——这一格换成一句台词。
+     首轮与「方源受挫后再战」两种情境都算，句子按他实际出手过的招与场面挑。 */
+  var _fyTq='';
+  if((rd===1||wins>0)&&S.flags.supreme&&tauntRealmOK())_fyTq=tauntPick(tauntFoeInfo({enemyMoves:fyMoves,_tqLast:wins>0?1:0},'方源',null),tauntTier());
+  if(_fyTq)await say(_fyTq,'gold');
   var wr=await W('胜负转盘·决战方源','第'+rd+'轮 · 我方 '+myW+' vs 方源 '+enW+' · 占比 '+pr+':'+(100-pr),
-   [['我方压制',pr,undefined,'#1E8449'],['方源压制',100-pr,undefined,'#C0392B']],{cls:'battle'});
+   [[_fyTq||'我方压制',pr,undefined,'#1E8449'],['方源压制',100-pr,undefined,'#C0392B']],{cls:'battle'});
   if(wr===0){wins++;await say(wins>=2?'你压制住方源——自由残缺变轰然崩解！':'方源受挫，却以自由残缺变重组气机！',wins>=2?'gold':'battle');}
   else{
    await say('方源一击贯体——胜负已分，生死由命运最后裁定。','bad');
@@ -9685,6 +9747,7 @@ function addMove(m){
  if(!m||!m.name)return false;
  if(!S.moves)S.moves=[];
  if(hasMove(m.name))return false;
+ if(m.t==='spec')dexAdd('spec',m.name); /* v3.22：未来身/未来已至等直接授予的特殊杀招也登记图鉴 */
  if(!m.origin)m.origin=(m.t==='spec'||m.t==='wu')?'canon':'original';
  /* 只有原著/改编杀招触发替换；原创招式互不挤占。 */
  if(m.origin==='canon'||m.origin==='adapted'){
@@ -11737,6 +11800,23 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
   if(S.eraIdx===0)await drawPendingMortalEraLinks(mortalEventYears);
   /* v2.34：南疆余波独立事件盘已整体退役；不再在凡人阶段结束后额外抽取。 */
   if(S.life<=0)await ending('寿元尽消','寿数如烛，燃尽在登仙路上。');
+  /* v3.26：三转门槛不再「算完即判死」。差在三转以内的，还留最后一次闭死关——
+     只判一次，不循环、不重抽；补过之后仍不足三转才结算碌碌无为。 */
+  if(Math.floor(S.lv)<3){
+   await say('三转未满，大势的门槛就横在面前，可你再没有下一段游历了。','bad');
+   await say('这一世攒下的蛊材、人情、寿元，全压上去也只够闭一次死关——成与不成，都只此一回。','sys');
+   var _ltWay=await optW('三转门槛·最后一次闭死关',[['照老法子再坐一轮关，把没想透的都想过',60],['把蛊材连同寿元一起烧进去，硬冲经脉关隘',40]]);
+   if(_ltWay===0){spendLife(3);await say('你闭门三年，把余下的蛊材一炉一炉炼化，能借的力都借尽了。','sys');}
+   else{spendLife(8);await say('你把蛊材与寿元一并烧进经脉，八年里连窗都没开过一次。','sys');}
+   if(S.life<=0){await ending('寿元尽消','寿数如烛，燃尽在登仙路上。');}
+   /* 两条路各有取舍：硬冲关门（耗八年）幅度只到半转、成率较高；老法子能多推一转，成的却少。 */
+   if(await rollW(_ltWay===0?45:75,'闭死关·'+(_ltWay===0?'常规闭关盘':'烧材硬冲盘'))){
+    await mortalLvGain(_ltWay===0?1:0.5,'闭死关的最后一线');
+   }else{
+    if(_ltWay===1)await applyInjury();
+    await say('关隘始终没有开。你从蒲团上站起来的时候，手脚都是冷的。','bad');
+   }
+  }
   if(Math.floor(S.lv)<3)await ending('碌碌无为','三转未满，大势的门槛也没能摸到。');
   await say('历练门槛已过——蛊师'+lvName()+'，有资格冲击五转巅峰。');
   var brkRate={'十绝体':100,'甲等九成九':100,'甲等':98,'乙等':85,'丙等':75,'丁等':62}; /* 平衡B1 · v1.3.2：整体 +5~10pp（提升宿命大战参与率） */
@@ -12259,7 +12339,9 @@ function canonFresh(n){
 async function mortalLvGain(v,label){
  if(!v)return 0;
  var cap=(S.lv>=6)?9:5,before=S.lv,stepName;
- S.lv=Math.min(cap,S.lv+v);
+ /* v3.26：先算「够得着的增量」再落盘——够不到上限就是 0，不能把等级往下压（旧写法在 5.5/上限5 时会算成 -0.5，境界倒退）。 */
+ var _add=Math.max(0,Math.min(v,cap-before));
+ S.lv=before+_add;
  var got=Math.round((S.lv-before)*10)/10;
  stepName=got===1?'一转':(got===0.5?'半转':(got>0?got+'转':''));
  if(got>0)await say((label?label+'：':'')+'修行积累落回境界——蛊师等级+'+stepName+' → '+lvName()+'。','gold');
@@ -13765,7 +13847,7 @@ function auditGenericEventDispatch(){
 /* v1.76：关键标记生产/消费契约审计。
    标记属于单局状态；此审计只核对入口、读写配对与重开隔离，不改变事件权重或奖励。 */
 function auditMarkReferences(){
- var out={ok:true,checks:[],errors:[],warnings:[],contracts:[],staticScan:{literalWriteNames:142,literalWriteOccurrences:193,literalReadNames:186,literalReadOccurrences:484,literalReadViaDynamicWriter:['已见·*（44个具体事件名）'],literalWriteOnly:[],dynamicPrefixes:[],archiveOnlyPrefixes:[],archiveOnlyNames:['信道真传','风道真传']}},freshA=newState(),freshB=newState();
+ var out={ok:true,checks:[],errors:[],warnings:[],contracts:[],staticScan:{literalWriteNames:142,literalWriteOccurrences:193,literalReadNames:186,literalReadOccurrences:484,literalReadViaDynamicWriter:['已见·*（44个具体事件名）'],literalWriteOnly:[],dynamicPrefixes:[],archiveOnlyPrefixes:[]}},freshA=newState(),freshB=newState();
  function check(name,ok,detail){out.checks.push({name:name,ok:!!ok,detail:detail||''});if(!ok)out.errors.push(name);}
  var trialSrc=String(doKeyTrial),fengkokuSrc=String(fengkoku),runSrc=String(runGame),zunSrc=String(ERA_ZUN.wj.bonus),linkChoiceSrc=String(eraLinkChoice),extraSrc=String(eraMortalExtraDispatch),linkSrc=String(eraMortalLinkDispatch),genericSrc=String(genericEventDispatchAllowed),travelSrc=String(runGame),travailSrc=String(doTravail);
  var legacyWuji=LEGACY_GATE.filter(function(x){return x.name==='无极';})[0],legacyTaozhu=LEGACY_GATE.filter(function(x){return x.name==='陶铸';})[0];
@@ -13787,8 +13869,7 @@ function auditMarkReferences(){
  check('标记判定采用完整字符串匹配',String(hasMark).indexOf('S.marks.indexOf(m)>=0')>=0,'不使用子串匹配，避免相似标记误触发');
  out.staticScan.dynamicPrefixes=['已见·','支线选择·','种族初历·','种族传承·'];
  out.staticScan.archiveOnlyPrefixes=['支线收束·'];
- out.staticScan.archiveOnlyNames=['信道真传','风道真传'];
- out.staticScan.notes=['静态源码扫描（排除审计函数自身）：字面量写入142种/193处，字面量 hasMark 读取186种/484处；44个「已见·事件名」由动态前缀写入，其余字面量读取均有对应写入，字面量写入无孤立项。','无极真传、陶铸真传分别由成功路径补写；无极/陶铸路径 flags 仍独立保留。','「支线收束·」及彩蛋「信道真传/风道真传」是历史展示记录，不作为后续门控；动态名称按前缀契约审计。'];
+ out.staticScan.notes=['静态源码扫描（排除审计函数自身）：字面量写入142种/193处，字面量 hasMark 读取186种/484处；44个「已见·事件名」由动态前缀写入，其余字面量读取均有对应写入，字面量写入无孤立项。','无极真传、陶铸真传分别由成功路径补写；无极/陶铸路径 flags 仍独立保留。','「支线收束·」是历史展示记录，不作为后续门控；动态名称按前缀契约审计。'];
  out.contracts=[
   {mark:'无极真传',writer:'无极道场参悟成功分支',reader:'ERA_ZUN.wj.need / ERA_ZUN.wj.bonus',status:'paired'},
   {mark:'无极路径',writer:'S.flags.wujiSeen（到访参悟）',reader:'LEGACY_GATE',status:'path-flag'},
@@ -15125,6 +15206,361 @@ async function injuryTick(){
  if(S.flags.injured<=0){S.flags.injured=0;await say('伤势平复——杀招权重与战败判定恢复正常。','good');log('伤势解除。','sys');}
  else log((S.flags.injured>=2?'重伤':'轻伤')+'状态：剩余 '+S.flags.injured+' 回合。','sys');
 }
+/* ══ v3.25 · 骚话轮 ═════════════════════════════════════════════════════
+   我方已至亚仙尊及以上（S.flags.ya／S.flags.becameZun／S.lv≥8.5），对手仍在
+   亚仙尊之下（lvOfAnchor(eT)<8.5）——这种本该碾压的一轮里，把胜负盘「我方获胜／
+   我方压制」那一格换成一句台词：先抽、先把它完整播报出来，再照原权重与原概率走
+   原判定与数值结算。扇区占比、判定顺序、结算内容一律不动。
+   台词按「对手的实际情况」出句，先筛条件再随机：
+     对手用剑／对手持兵／对手空手／上一场对手已败在我手上／能问出对手名号／
+     对手所属的道／提到本世履历里真的出现过的原著人物名／通用压迫句兜底。
+   条件对不上一句都不出——绝不出现「对手空着手却说剑」。用过的句子记进 guTaunt
+   （本次唯一新增的存档键），同一局不重复上一句，并尽量避开最近 TAUNT_KEEP 句。 */
+
+var TAUNT_KEY='guTaunt', TAUNT_KEEP=9;
+var TAUNT_SWORD_RE=/剑/;
+var TAUNT_ARMS_RE=/刀|枪|戟|矛|斧|锤|棍|棒|鞭|弓|箭|弩|杖|幡|锥|镖|钩|锏|刃/;
+var TAUNT_BARE_RE=/拳|掌|肘|指|腿|脚|膝|身|劲|靠|拿|擒|摔|撞|扑|踢|抓|掐|拧|喝|抱|撞|击|刺|步/; /* 徒手／贴身招式的正面证据 */
+var TAUNT_DAOS={};                 /* 本文件 ENEMY_SCHOOL_ARCHETYPE 里的 44 个「道」名 */
+/* 只认「文件自己承认的具名对手」（FOE_COEF_BOSS／FOE_COEF_KEY）与下面这几个已核实原著人名；
+   匪／兽／散修／据点／带编号的杂兵一律不点名——宁可说通用压迫句，也不把杂兵叫成人物。
+   已核实（grep 本文件命中数）：龙公 224、冰塞川 52、古月方正 51、紫薇仙子 63、天鹤上人 20、无极魔尊 52。 */
+var TAUNT_PERSON=FOE_COEF_BOSS.concat(FOE_COEF_KEY,['龙公','冰塞川','古月方正','紫薇仙子','天鹤上人','无极魔尊']);
+var TAUNT_IP=['方源','白凝冰','凤九歌','星宿','幽魂','巨阳','紫薇仙子','冰塞川']; /* 均在本文件 chr() 中出现过 */
+(function(){var k;for(k in ENEMY_SCHOOL_ARCHETYPE)TAUNT_DAOS[k]=1;})();
+
+/* 台词库：[档位][条件组]；每条自带适用条件，抽句前先按条件筛，再在筛后的池里随机。
+   {n}=本局当前对手的名号（只取已登记具名对手）  {m}=这是第几次照面（读本世履历，写成中文数字）
+   {d}=对手所属的道  {n2}=本世履历里出现过的原著人物名。 */
+var TAUNT_LIB={
+ /* ── 亚仙尊 ── */
+ ya:{
+  sword:[
+   {t:'你这一剑出来之前，我已经站在它后面了。'},
+   {t:'剑是给同等人用的。你和我不是。'},
+   {t:'把剑抬平了再说话。'}
+  ],
+  arms:[
+   {t:'你手里那件东西，还没碰到我，就已经断了。'},
+   {t:'握着兵器，胆子就大了。'},
+   {t:'兵器在手里，也只是借来的力气。'}
+  ],
+  bare:[
+   {t:'空着手来，也算一种胆量。'},
+   {t:'你的拳落在我身上，我会数着。数到三。'},
+   {t:'连兵器都没有，你打算用什么碰到我。'},
+   {t:'空手也好。省得我还要把它从你手里拿走。'}
+  ],
+  hurt:[
+   {t:'方才那一场你已经败了。这一次我不必动。'},
+   {t:'你退回半步，就以为换了个结果。'},
+   {t:'上一场我留了手。你把留手当成了本事。'}
+  ],
+  name:[
+   {t:'{n}，上一次见你，你还没资格站在这里。'},
+   {t:'{n}，第{m}回了。你还是这个开场。',m:2},
+   {t:'{n}，这个名字我记着。别让我改成别的念法。'},
+   {t:'{n}，抬眼。站到这一步，先学会看我。'}
+  ],
+  dao:[
+   {t:'{d}走到你这一步，前面就没有路了。'},
+   {t:'你的{d}，在我眼里只到膝盖。'},
+   {t:'{d}我走过。你在后面慢慢跟着。'},
+   {t:'你这一道走到今天，见过我几次。'}
+  ],
+  ip:[
+   {t:'{n2}走到我面前也要先停一步。你步子太急。'},
+   {t:'{n2}的名字我听了多年。你的名字太新。'},
+   {t:'我见过{n2}。他说话比你短。'}
+  ],
+  common:[
+   {t:'你也配站在我面前。'},
+   {t:'你赢过我一次，所以这一次我不用全力。'},
+   {t:'我不用赢。我只要你别走。'},
+   {t:'把话说完。你说的每一句，都是我允许的。'},
+   {t:'你连让我认真起来的资格都还没有。'},
+   {t:'你抬手的角度，我看过三百次。'}
+  ]
+ },
+ /* ── 尊者 ── */
+ zun:{
+  sword:[
+   {t:'剑在我手里是兵器，在你手里是借来的胆子。'},
+   {t:'你拔剑的姿势我见过。那个人后来没有了名字。'},
+   {t:'天地是我写的。你在我写的字里拔剑。'}
+  ],
+  arms:[
+   {t:'你手里那件东西，本该供起来，不该拿来指我。'},
+   {t:'兵器在尊面前不算兵器，算礼节。'},
+   {t:'你那件兵器，我认得它的主人。'}
+  ],
+  bare:[
+   {t:'天地之间没有东西给你抓了。你只能空着手站着。'},
+   {t:'空手站着的人，我这一年见过三个，都埋在城外。'},
+   {t:'空手站在我面前，你已经没有下一步了。'}
+  ],
+  hurt:[
+   {t:'你败过一次。尊者的记性比你好。'},
+   {t:'上一回我抬的是手。这一回我抬眼皮。'},
+   {t:'你已经输给我一次。第二次比第一次短。'}
+  ],
+  name:[
+   {t:'{n}，第{m}回。你每次都觉得这次会不一样。',m:2},
+   {t:'{n}，这个名字我记着。我记着的，都不太长命。'},
+   {t:'{n}，你站着，只是让我念一遍名字。'},
+   {t:'{n}，跪不跪由你。站着说话的机会只给一次。'},
+   {t:'{n}，你既然来了，就看着。'}
+  ],
+  dao:[
+   {t:'{d}是我成尊之前的路。你还在我走过的地方排队。'},
+   {t:'{d}的尽头是一道门，不是一步。你走错了方向。'},
+   {t:'你的{d}到了尊面前，会自己低下头。'},
+   {t:'你的{d}在我成尊的路上，只算一处风景。'}
+  ],
+  ip:[
+   {t:'{n2}见过我，把话说得很短。你该学着点。'},
+   {t:'{n2}的名字在五域响了很久，也没响到我这一格。'},
+   {t:'{n2}走到我面前，会先停一步。你没有停。'}
+  ],
+  common:[
+   {t:'尊与不尊，不在你嘴上。'},
+   {t:'我成尊那一日，天地只让了一寸。那一寸，你站不上。'},
+   {t:'你该庆幸我成尊之前没遇见你。'},
+   {t:'你在我眼里和路上的尘土一样。尘土不配抬头。'},
+   {t:'我不用杀你。我站着，你就已经输了。'},
+   {t:'你的名字我不用记。天地会替我收着。'}
+  ]
+ },
+ /* ── 蛊仙：旧存档缺项／未标亚仙尊时的兜底档 ── */
+ gu:{
+  sword:[
+   {t:'你的剑，比你的胆子快。'},
+   {t:'再练三十年，你的剑才配让我看第二眼。'}
+  ],
+  arms:[
+   {t:'兵器拿反了。你连这个都没看出来。'},
+   {t:'你的兵器挡了我一下。只挡了一下。'},
+   {t:'兵器挡得住第一下，挡不住第二下。'}
+  ],
+  bare:[
+   {t:'空手来的人，一般是不懂规矩。'},
+   {t:'你手上什么都没有，这就对了。'},
+   {t:'手空着，就别站这么近。'}
+  ],
+  hurt:[
+   {t:'方才那一场是你输了。这一场也可以省下。'},
+   {t:'上一次你也是这么站着的，然后退了。'}
+  ],
+  name:[
+   {t:'{n}，我记得你。你多半不记得我。'},
+   {t:'{n}，第{m}回了。你还肯来。',m:2}
+  ],
+  dao:[
+   {t:'{d}这条路，我在前面，你在后面。'},
+   {t:'你的{d}还没走到我能看清的地方。'},
+   {t:'你的{d}，在这里不值一句话。'}
+  ],
+  ip:[
+   {t:'{n2}那种人见了我，也会把话说短。'},
+   {t:'{n2}的名字我听过。你的名字还没轮到。'}
+  ],
+  common:[
+   {t:'站远一点。你挡着我的路。'},
+   {t:'要打就快点。我赶时间。'},
+   {t:'你这一身修为，经不起我认真。'},
+   {t:'再往前走半步，就不用回去了。'},
+   {t:'你退后，我当你没来过。'}
+  ]
+ }
+};
+
+/* 人名白名单：只认本文件已登记的具名对手（FOE_COEF_BOSS／FOE_COEF_KEY）
+   与少数已核实原著人物名；其余（匪／兽／散修／带编号的杂兵）一律不点名，
+   免得把「夜路劫匪」这类杂兵叫成人物。 */
+function tauntIsPerson(p){
+ var i;
+ if(!p)return false;
+ for(i=0;i<TAUNT_PERSON.length;i++)if(p===TAUNT_PERSON[i])return true;
+ return false;
+}
+function tauntFoeName(label){
+ var base=String(label||'').split(/[（(]/)[0].trim(),parts,i,p;
+ if(!base)return '';
+ if(base.indexOf('·')>=0){
+  parts=base.split('·');
+  for(i=0;i<parts.length;i++){p=parts[i].trim();if(tauntIsPerson(p))return p;}
+  return '';
+ }
+ return tauntIsPerson(base)?base:'';
+}
+/* 敌招名：优先本回合敌方真的出手过的那几式（used），其次 opts.enemyMoves，
+   最后回退到该流派／兵种模板的静态池——只读表不洗牌，绝不消耗随机数、不改战局。 */
+function tauntMoveNames(opts,used){
+ var out=[],i,m,sch,kind,base,flav;
+ if(used&&used.length){for(i=0;i<used.length;i++)out.push(String(used[i]||''));return out;}
+ if(opts&&opts.playerElbow!=null)return ['肘击'];
+ if(opts&&opts.enemyMoves&&opts.enemyMoves.length){
+  for(i=0;i<opts.enemyMoves.length;i++){
+   m=opts.enemyMoves[i];
+   if(Object.prototype.toString.call(m)==='[object Array]')out.push(String(m[0]||''));
+   else if(m&&m.name)out.push(String(m.name));
+   else if(typeof m==='string')out.push(m);
+  }
+  return out;
+ }
+ sch=(opts&&opts.enemySchool)?String(opts.enemySchool).split('·')[0].trim():'';
+ kind=(sch&&ENEMY_SCHOOL_ARCHETYPE[sch])?ENEMY_SCHOOL_ARCHETYPE[sch]:'martial';
+ base=ENEMY_GENERIC_POOLS[kind]||ENEMY_GENERIC_POOLS.martial;
+ for(i=0;i<base.length;i++)out.push(String(base[i].name||''));
+ flav=sch?ENEMY_SCHOOL_FLAVOR[sch]:null;
+ if(flav)for(i=0;i<flav.length;i++)out.push(String(flav[i].name||''));
+ return out;
+}
+/* 与这个名号照过几次面：方源沿用本文件 livesFY() 的既有口径，其余按本世履历条目数。 */
+function tauntMeets(name){
+ var n=String(name||''),arr=[],i,c,k=0;
+ if(!n)return 0;
+ if(n.indexOf('方源')>=0){try{k=Number(livesFY('','').n)||0;}catch(e){}if(k>0)return k;}
+ try{arr=(typeof S!=='undefined'&&S&&S.chr&&S.chr.length)?S.chr:[];}catch(e){arr=[];}
+ for(i=0;i<arr.length;i++){c=String(arr[i]||'');if(c.indexOf(n)>=0)k++;}
+ return k;
+}
+function tauntFoeInfo(opts,label,used){
+ var info={name:'',dao:'',sword:false,arms:false,bare:false,hurt:false,meets:0};
+ var sch,kind,names=null,i,l=String(label||''),sw=false,ar=false,ba=false;
+ info.name=tauntFoeName(l);
+ if(info.name)info.meets=tauntMeets(info.name);
+ sch=(opts&&opts.enemySchool)?String(opts.enemySchool).split('·')[0].trim():'';
+ if(sch&&TAUNT_DAOS[sch])info.dao=sch;
+ names=tauntMoveNames(opts,used);
+ for(i=0;i<names.length;i++){
+  if(TAUNT_SWORD_RE.test(names[i]))sw=true;
+  if(TAUNT_ARMS_RE.test(names[i]))ar=true;
+  if(TAUNT_BARE_RE.test(names[i]))ba=true;
+ }
+ /* label 本身写着剑／兵器（如「白凝冰（试剑）」「龙公·乱龙拳」）也算证据。 */
+ if(TAUNT_SWORD_RE.test(l))sw=true;
+ if(TAUNT_ARMS_RE.test(l))ar=true;
+ kind=(sch&&ENEMY_SCHOOL_ARCHETYPE[sch])?ENEMY_SCHOOL_ARCHETYPE[sch]:'martial';
+ info.sword=sw;
+ info.arms=(ar&&!sw);
+ /* 「空手」要正面证据：他出手的招里真有拳掌肘劲这类贴身招，且没有剑／兵器名。
+    什么都认不出（法术、咒印、看不出来路）就不提空手，退回通用压迫句。 */
+ info.bare=(!sw&&!ar&&(ba||(!names.length&&kind==='martial')));
+ info.hurt=!!(opts&&Number(opts._tqLast)===1);      /* 同一场上一回合：敌方败在我手上 */
+ return info;
+}
+function tauntTier(){
+ var lv=Number(S&&S.lv);if(!isFinite(lv))lv=0;
+ if((S.flags&&S.flags.becameZun)||lv>=9)return 'zun';
+ if(lv>=8.5)return 'ya';
+ return 'gu';
+}
+function tauntRealmOK(){
+ var lv=Number(S&&S.lv);if(!isFinite(lv))lv=0;
+ return !!((S.flags&&(S.flags.ya||S.flags.becameZun))||lv>=8.5);
+}
+function tauntRecent(){
+ try{
+  var a=JSON.parse(localStorage.getItem(TAUNT_KEY)||'[]');
+  if(!a||!a.length)return [];
+  return a.slice(-TAUNT_KEEP);
+ }catch(e){return [];}
+}
+function tauntRemember(id){
+ try{
+  var a=tauntRecent();a.push(id);
+  while(a.length>TAUNT_KEEP)a.shift();
+  localStorage.setItem(TAUNT_KEY,JSON.stringify(a));
+ }catch(e){}
+}
+/* 原著人物名：只在本世履历里真的出现过这个名字时才算数的；对手自己不算。 */
+function tauntIpPick(info){
+ var arr=[],joined='',ok=[],i,nm;
+ try{arr=(S&&S.chr&&S.chr.length)?S.chr:[];}catch(e){arr=[];}
+ for(i=0;i<arr.length;i++)joined+=String(arr[i]||'')+'|';
+ for(i=0;i<TAUNT_IP.length;i++){
+  nm=TAUNT_IP[i];
+  if(info.name&&(info.name===nm||info.name.indexOf(nm)>=0||nm.indexOf(info.name)>=0))continue;
+  if(joined.indexOf(nm)>=0)ok.push(nm);
+ }
+ if(!ok.length)return '';
+ return ok[Math.min(ok.length-1,Math.floor(RNG()*ok.length))]||'';
+}
+function tauntSmallNum(n){
+ var k=Number(n),cn=['','一','二','三','四','五','六','七','八','九','十'];
+ if(!isFinite(k)||k<1)return '一';
+ k=Math.floor(k);
+ if(k<=10)return cn[k];
+ if(k<20)return '十'+cn[k-10];
+ return String(k);
+}
+function tauntRender(t,d){
+ var s=String(t||'');
+ if(!d)return '';
+ if(d.n2&&s.indexOf('{n2}')>=0)s=s.split('{n2}').join(String(d.n2));
+ if(d.n&&s.indexOf('{n}')>=0)s=s.split('{n}').join(String(d.n));
+ if(s.indexOf('{m}')>=0)s=s.split('{m}').join(tauntSmallNum(Number(d.m)>0?Number(d.m):1));
+ if(d.d&&s.indexOf('{d}')>=0)s=s.split('{d}').join(String(d.d));
+ if(/undefined|NaN|null|\{n|\{d|\{m/.test(s))return '';   /* 没填干净的句子一律不许上盘 */
+ return s;
+}
+function tauntPick(info,tier){
+ var tiers=(tier==='zun')?['zun','ya']:((tier==='ya')?['ya']:['gu','ya']);
+ var rec=tauntRecent(),spec=[],common=[],t,i,j,k,lib,arr,e,txt,ipPick=null,pool;
+ var dyn={n:info.name,m:info.meets+1,d:info.dao,n2:''};
+ var ok={sword:!!info.sword,arms:!!info.arms,bare:!!info.bare,hurt:!!info.hurt,name:!!info.name,dao:!!info.dao};
+ for(i=0;i<tiers.length;i++){
+  t=tiers[i];lib=TAUNT_LIB[t];if(!lib)continue;
+  for(k in lib){
+   arr=lib[k];if(!arr||!arr.length)continue;
+   if(k==='common'){
+    for(j=0;j<arr.length;j++){txt=tauntRender(arr[j].t,dyn);if(txt)common.push({id:t+'#common#'+j,txt:txt});}
+    continue;
+   }
+   if(k==='ip'){
+    if(ipPick===null)ipPick=tauntIpPick(info);
+    if(!ipPick)continue;
+    dyn.n2=ipPick;
+    for(j=0;j<arr.length;j++){
+     txt=tauntRender(arr[j].t,dyn);
+     if(!txt)continue;
+     if(info.name&&txt.indexOf(info.name)>=0)continue;   /* 别拿对手自己的名字去压对手 */
+     spec.push({id:t+'#ip#'+j,txt:txt});
+    }
+    dyn.n2='';
+    continue;
+   }
+   if(!ok[k])continue;
+   for(j=0;j<arr.length;j++){
+    e=arr[j];if(!e||!e.t)continue;
+    if(e.m&&info.meets<1)continue;                       /* 需要「第m次」的句子，没照过面就不出 */
+    txt=tauntRender(e.t,dyn);
+    if(txt)spec.push({id:t+'#'+k+'#'+j,txt:txt});
+   }
+  }
+ }
+ function fresh(list){var o=[],x;for(x=0;x<list.length;x++)if(rec.indexOf(list[x].id)<0)o.push(list[x]);return o;}
+ var fs=fresh(spec),fc=fresh(common),all=spec.concat(common);
+ if(fs.length&&(RNG()<0.75||!fc.length))pool=fs;
+ else if(fc.length)pool=fc;
+ if(!pool||!pool.length)pool=fresh(all);
+ if(!pool||!pool.length){var last=rec.length?rec[rec.length-1]:'';pool=all.filter(function(x){return x.id!==last;});}
+ if(!pool||!pool.length)pool=all;
+ if(!pool||!pool.length)return '';
+ var p=pool[Math.min(pool.length-1,Math.floor(RNG()*pool.length))];
+ if(!p)return '';
+ tauntRemember(p.id);
+ return String(p.txt||'');
+}
+/* 只有「我方≥亚仙尊、对手在亚仙尊之下」的碾压局面才出一句；其余一律返回空串。 */
+function tauntForBattle(eT,label,opts,used){
+ var en=Number(eT);
+ if(!isFinite(en)||en<=0)return '';
+ if(!tauntRealmOK())return '';
+ if(!(lvOfAnchor(en)<8.5))return '';
+ return tauntPick(tauntFoeInfo(opts,label,used),tauntTier());
+}
 /* ══ 09 BATTLE · 对决引擎 ═══════════════════════════════════════════ */
 async function battleRound(eT,label,onWin,opts){
  opts=opts||{};
@@ -15493,6 +15929,10 @@ function resetBattleFlags(){
 }
 async function duel(eT,label,opts){
  opts=opts||{};
+ /* v3.25 骚话轮：同一场（缠战／再战复用同一 opts）第二次交锋时，「上一场对手已败在你手上」
+    才算真；换 label 即重新计数。用 opts 上的临时字段，不落存档、不新增键。 */
+ if(opts._tqLabel!==label){opts._tqLabel=label;opts._tqLast=0;}
+ var _tqFoeMoves=[]; /* 本场敌方真的出手过的招式名，只给骚话判「用剑／持兵／空手」用 */
  if(!opts._preserveBattleState)resetBattleFlags();
  ensureBasicMove(); /* v1.34 修复：升仙后不应再补凡道「普攻」，统一走 ensureBasicMove（仙道攻击） */
  /* v2.50：只剩基础攻击（无杀招可出，或河内封禁杀招只剩肘击）时不再逐式落盘，整场自动结算。 */
@@ -15647,6 +16087,7 @@ async function duel(eT,label,opts){
    emi=await bw('敌方杀招轮·第'+(j2+1)+'式',label,immortalSpecs.map(function(m){return [combatMoveLabel({name:m.name,dir:m.dir}),m.weight];}),{small:true});
    efx={name:immortalSpecs[emi].name,val:Math.round(_baseIm*(immortalSpecs[emi].mul||1)*nf),dir:immortalSpecs[emi].dir||'攻'};
   }
+  if(efx&&efx.name)_tqFoeMoves.push(String(efx.name)); /* v3.25：记下本场敌方真的出手过的招式名 */
   if(efx.name==='打爽了，再抽两次'){ /* v1.2.6：凤九歌专属——命中追加两次抽取（每场限一次·防链） */
    if(!opts._redrawDone){opts._redrawDone=true;nE+=2;j2--;await say('凤九歌打得兴起——『打爽了，再抽两次』！','gold');}
    else await say('凤九歌兴犹未尽——弦音已落，本回合不再加抽。','battle');
@@ -15741,8 +16182,14 @@ async function duel(eT,label,opts){
  if(S.eraIdx===6){myW=Math.max(1,Math.round(myW*0.5));enW=Math.max(1,Math.round(enW*0.5));log('万蛊失窃——双方气机皆衰，权重同减其半。','battle');}
  var pr=Math.max(5,Math.min(95,Math.round(myW/(myW+enW)*100)));
  log('权重对比：我方 '+myW+' vs 敌方 '+enW+' → 转盘占比 '+pr+' : '+(100-pr),'battle');
- return await bw('胜负转盘',label+String.fromCharCode(183)+'我方 '+myW+' vs 敌方 '+enW+' · 占比 '+pr+':'+(100-pr),
-  [['我方获胜',pr,undefined,'#1E8449'],['敌方获胜',100-pr,undefined,'#C0392B']],{cls:'battle'})===0;
+ /* v3.25 骚话轮：我方已至亚仙尊及以上、对手仍在其下——把「我方获胜」那一格换成一句台词。
+    抽句只看对手的实际情况；先把它完整播报出来，再照原权重与原概率走原判定与数值结算。 */
+ var _tq=tauntForBattle(eT,label,opts,_tqFoeMoves);
+ if(_tq)await say(_tq,'gold');
+ var _tqWin=await bw('胜负转盘',label+String.fromCharCode(183)+'我方 '+myW+' vs 敌方 '+enW+' · 占比 '+pr+':'+(100-pr),
+  [[_tq||'我方获胜',pr,undefined,'#1E8449'],['敌方获胜',100-pr,undefined,'#C0392B']],{cls:'battle'})===0;
+ opts._tqLabel=label;opts._tqLast=_tqWin?1:0; /* 供同一场第二次交锋判「上一场对手已败」 */
+ return _tqWin;
 }
 function pickSpec(){
  var cands=['三气归来','前有古人','后有来者','光阴飞刃','无相手','大盗鬼手','阎帝','见面曾相识','魂爆','血神子'].filter(function(n){return !hasMove(n);}); /* v1.2.9增补⑤：移除【万我】（方源专属，玩家不可获取） */
@@ -16220,7 +16667,8 @@ async function lt2MortalCanonCheckpoints(){
    await say('你避开了【'+p.canon+'】的漩涡，把这段时日用在了自己身上。','sys');
    spendLife(2);
    if(S.life<=0){await ending('寿元尽消','寿数如烛，燃尽在登仙路上。');return;}
-   await mortalLvGain(1,'避开原著事件·自行修炼');
+   /* v3.26：不参与只给半转（原为一整转），避免「躲剧情」成为最稳的升境路。 */
+   await mortalLvGain(0.5,'避开原著事件·自行修炼');
    if(!hasMark('LT2时间线·'+p.id+'·未参与'))S.marks.push('LT2时间线·'+p.id+'·未参与');
    chr('个人修行·避开原著事件');
   }
@@ -21799,30 +22247,6 @@ async function backRound(eT,label,onWin,opts){
  await injuryTick();return false;
 }
 
-/* ── 11 EVENT · 彩蛋真传（尊者子层） ────────────────────────────────
-   · 总权重 1%：命中后跳过考验，直接发放——蛊仙等级提升至八转；
-     信道真传 → 信道流派境界提升至大宗师（6）；风道真传 → 风道流派境界提升至大宗师（6）。
-   · 隐藏数据：权重仅存于此表，不进入任何界面 / 转盘 / 结算 / 导出文案。 */
-var EGG_TRUES=[
- {name:'信道真传', school:'信道', w:0.5, realm:6},
- {name:'风道真传', school:'风道', w:0.5, realm:6}
-];
-var EGG_TRUE_TOTAL=1.0; /* % —— 尊者真传内部彩蛋真传总权重 */
-/* 抽中彩蛋真传后直接发放（跳过考验环节） */
-async function grantEggTrue(){
- var tot=EGG_TRUES.reduce(function(a,b){return a+b.w;},0);
- var r=RNG()*tot,acc=0,i=0;for(i=0;i<EGG_TRUES.length;i++){acc+=EGG_TRUES[i].w;if(r<acc)break;} /* v1.2.5 修复：R(tot) 恒真导致永远发放最后一条（风道）；改为真随机加权 */
- var e=EGG_TRUES[Math.min(i,EGG_TRUES.length-1)];
- await say('尊者残念深处，竟藏一缕异数——【'+e.name+'】直贯灵台，无需任何考验！','gold');
- S.lv=Math.max(S.lv,8.0);                                  /* 蛊仙等级提升至八转 */
- setRealm(e.school,e.realm||6);                            /* 对应流派境界提升至大宗师 */
- if(!hasMark(e.name))S.marks.push(e.name);
- learnXian(e.school,e.school+'·真传诀');
- await say('【'+e.name+'】——八转之身，'+e.school+'流派跃升大宗师之列！','gold');
- chr('得'+e.name);
- log('彩蛋真传【'+e.name+'】：等级→八转，'+e.school+'→大宗师。','gold');
-}
-
 /* ── 11 EVENT · 薄青真传 ──────────────────────────────────────────── */
 async function boqingTrue(){
  await say('薄青的剑道残念自遗府深处苏醒——万剑朝你而来，剑道道痕如瀑！','battle');
@@ -22018,28 +22442,25 @@ async function findLegacy(){
      await say('你稳住识海，把分魂碾碎——从溃散的魂念里，幽魂真传落到你手里。','gold');
     }
     if(zOk){
-     if(zun!=='幽魂魔尊'&&zun!=='盗天魔尊'&&R(EGG_TRUE_TOTAL/100)){await grantEggTrue();}
-     else{
-      var zsc=ZUN_SCHOOL[zun]||mainSchool().name;
-      if(!hasSchool(zsc)){var zMeta=(SCHOOLS.filter(function(z){return z[0]===zsc;})[0]||['','攻']);S.schools.push({name:zsc,g:zMeta[1],dir:zMeta[1],realm:1});}
-      S.schools.forEach(function(x){if(x.name===zsc)x.realm=Math.min(7,x.realm+2);});
-      if(zun==='狂蛮魔尊'){
-       if(!hasSchool('变化道'))S.schools.push({name:'变化道',g:'防',dir:'防',realm:1});
-       S.schools.forEach(function(x){if(x.name==='变化道')x.realm=Math.min(7,x.realm+2);});
-      }
-      var spList=ZUN_SPEC[zun],got=null;
-      if(spList){spList.forEach(function(x){if(!got&&!hasMove(x)&&specEraAllowed(x))got=x;});if(got){var spEnt=specEntry(got);var spSchool=(spEnt&&spEnt.school)||zsc;if(!SCHOOLS.some(function(z){return z[0]===spSchool;}))spSchool=zsc;learnSpec(got,spSchool,spEnt?spEnt.dir:'');if(!hasMove(got))got=null;}}
-      if(got)await say('尊者'+zunSrc+'传承【'+zun+'】——'+zsc+'境界+2，得【'+got+'】！','gold');
-      else{
-       if(!learnXian(zsc))S.tIdx=Math.min(8,S.tIdx+1);
-       await say('尊者'+zunSrc+'传承【'+zun+'】——'+zsc+'境界+2，另得一份推演心得。','gold');
-      }
-      var zmark=ZUN_MARK[zun]||(zun+'真传');
-      if(!hasMark(zmark))S.marks.push(zmark);
-      var zb=ZUN_BONUS[zun];
-      if(zb){zb.f();await say('尊者余泽：'+zb.t+'。','good');}
-      chr('得'+zun+'真传');
+     var zsc=ZUN_SCHOOL[zun]||mainSchool().name;
+     if(!hasSchool(zsc)){var zMeta=(SCHOOLS.filter(function(z){return z[0]===zsc;})[0]||['','攻']);S.schools.push({name:zsc,g:zMeta[1],dir:zMeta[1],realm:1});}
+     S.schools.forEach(function(x){if(x.name===zsc)x.realm=Math.min(7,x.realm+2);});
+     if(zun==='狂蛮魔尊'){
+      if(!hasSchool('变化道'))S.schools.push({name:'变化道',g:'防',dir:'防',realm:1});
+      S.schools.forEach(function(x){if(x.name==='变化道')x.realm=Math.min(7,x.realm+2);});
      }
+     var spList=ZUN_SPEC[zun],got=null;
+     if(spList){spList.forEach(function(x){if(!got&&!hasMove(x)&&specEraAllowed(x))got=x;});if(got){var spEnt=specEntry(got);var spSchool=(spEnt&&spEnt.school)||zsc;if(!SCHOOLS.some(function(z){return z[0]===spSchool;}))spSchool=zsc;learnSpec(got,spSchool,spEnt?spEnt.dir:'');if(!hasMove(got))got=null;}}
+     if(got)await say('尊者'+zunSrc+'传承【'+zun+'】——'+zsc+'境界+2，得【'+got+'】！','gold');
+     else{
+      if(!learnXian(zsc))S.tIdx=Math.min(8,S.tIdx+1);
+      await say('尊者'+zunSrc+'传承【'+zun+'】——'+zsc+'境界+2，另得一份推演心得。','gold');
+     }
+     var zmark=ZUN_MARK[zun]||(zun+'真传');
+     if(!hasMark(zmark))S.marks.push(zmark);
+     var zb=ZUN_BONUS[zun];
+     if(zb){zb.f();await say('尊者余泽：'+zb.t+'。','good');}
+     chr('得'+zun+'真传');
     }
    }
   }
@@ -23151,35 +23572,452 @@ var END_EPILOGUES={
  '魂宗初祖':'魂宗的第一块宗碑没有写满名字，只刻了一个初祖。后来宗门几度兴衰，门人仍在碑前添土，因为他们知道乱世里能把活人聚在一起，本身就是一件难事。',
  '以身补天':'裂缝合拢之后，世人只看见天地无恙。少数知情者把你的名字藏进补天录末页，旁边写着：世界看似完整，不代表没有人曾为它缺席。'
 };
-/* v1.38：专属评语优先于 opts.epilogue；其余旧结局继续走兼容兜底。 */
+/* v3.23：结算文本改为「结局类型 × 关键成因」组合式生成，并写入本局真实数据。
+   END_EPILOGUES 的 47 条专属评语原文保留优先（本就逐条不同）；
+   其余结局不再共用 8 条兜底模板，改按类型＋成因成句，兜底句也带本局数值。 */
 function endingEpilogue(name,quote,opts){
  if(opts&&typeof opts.epilogue==='string'&&opts.epilogue)return opts.epilogue;
- var n=String(name||''),q=String(quote||'');
+ var n=String(name||'');
  if(END_EPILOGUES[n])return END_EPILOGUES[n];
- if(/成尊|尊者|九转|仙胎/.test(n))return '后世论及此事，往往先谈此人所开之道，再谈其名号。岁月更迭，尊位会被新的传说遮蔽，留下的道统却仍有人修行。';
- if(/剑|薄青|斩道|剑源/.test(n))return '多年以后，剑修仍会在论剑时提起这一日。胜负早已写入旧史，真正留下来的，是那一剑曾照亮过的后来者。';
- if(/龙公|天庭|宿命|三气|气潮/.test(n))return '后来的史家把这一幕放进时代转折处记述。亲历者渐渐凋零，众人却仍从旧记中寻找当年局势改变的缘由。';
- if(/死|亡|败|殒|葬|困/.test(n))return '数年后，旧地换了主人。当地人偶尔提起此事，已说不清当事者的全名，只记得那段岁月曾有人走到这里。';
- if(/归|隐|退|别|离|终/.test(n))return '此后世事照常向前。有人记得离去的背影，有人只记得留下的空缺；时间没有替任何一方给出定论。';
- if(/方源|白凝冰|商心慈|古月|贾金生|乐土|元莲/.test(n+' '+q))return '多年以后，相关人物的名字仍偶尔出现在地方旧闻里。传言各有版本，唯有当日留下的痕迹，证明这段相逢并非虚言。';
- return '多年以后，此事被收入一卷不甚起眼的旧闻。亲历者各有说法，后世难复原当日全貌，只知道那一刻曾真实地改变过某些人的命数。';
+ return settleEpilogue(n,quote);
+}
+/* ══ v3.23 结算文本生成：结局类型 × 关键成因 ═════════════════════════════
+   原先只有 8 条正则兜底 + 47 条精确评语，大量结局（尤其战死）共用同一句。
+   现按「结局类型 × 关键成因」组合成句，并写入本局真实数据（对手／境界／资质／
+   出身／时代／年岁／与方源交手次数与胜负）。END_EPILOGUES 47 条专属评语原文保留优先。 */
+var ERA_TAG=['元始','星宿','无极','狂蛮','红莲','元莲','盗天','巨阳','幽魂','乐土','炼天'];
+var DEATH_FALL_QUOTE='不是每具尸骸都有名字，路边的尤其没有。'; /* 战斗死亡的通用遗言：有对手时换成本局专属句 */
+var LIVES_CN=['零','一','二','三','四','五','六','七','八','九','十'];
+function livesCN(n){n=Math.floor(Number(n)||0);if(n<0)return '零';if(n<=10)return LIVES_CN[n];if(n<20)return '十'+LIVES_CN[n-10];return String(n);}
+function settleHash(str){var h=2166136261,i;str=String(str||'');for(i=0;i<str.length;i++){h^=str.charCodeAt(i);h=(h*16777619)>>>0;}return h>>>0;}
+function settlePick(arr,seed){return arr[seed%arr.length];}
+/* 时代名：与 eraZunHint／ERA_ZUN 口径一致；炼天之世另标方源第几世 */
+function livesEraText(){
+ try{
+  if(typeof S==='undefined'||!S||typeof S.eraIdx!=='number')return '未记录';
+  if(S.eraIdx===10)return '炼天之世·方源第'+(S.fyLife>=2?'二':'一')+'世';
+  return (ERA_TAG[S.eraIdx]||ERAS[S.eraIdx]||'未记录')+'之世';
+ }catch(e){return '未记录';}
+}
+/* 战斗死亡名多为「地点·对手」；地点本身以「世」结尾的（如 乐土世·凡人善终）不是死法，排除 */
+function settleFoeOf(name){
+ var s=String(name||''),p=s.indexOf('\u00b7');
+ if(p<=0)return null;
+ var pre=s.slice(0,p),suf=s.slice(p+1);
+ if(!pre||!suf)return null;
+ if(/\u4e16$/.test(pre))return null;
+ return {place:pre,foe:suf};
+}
+/* 类型判定表：先判死法，再判成名／飞升／寿终／平凡／归隐／幸存／改命，最后按题材归类。
+   题材类（窃盗／传承／依附／远行／缝裂／星术／守成／异人／未成）会把结局名本身
+   当作「旧记条目名」写进句子里，保证两个不同结局不会读出同一句话。 */
+function settleKind(name,isDeath){
+ var n=String(name||'');
+ if(isDeath)return {k:'yun',txt:'陨落',cause:'死于非命'};
+ if(/宿命终毁|改变历史|跨越时空的胜负|以身补天|魂宗初祖|剑下留道|雷下收剑|剑折|历史留名|斩断循环/.test(n))return {k:'special',txt:'改写命数',cause:'留下别的东西'};
+ if(/尊路未|准尊|献祭未成|万劫未过|问道无答|会留的人|谷浅难藏|满注视逃|逃无可逃|毁约西风|契断北原|封传不启|缘深不取|未被选中|窃而有愧|心不被窃|形无定相|万劫/.test(n))return {k:'void',txt:'未成',cause:'终究没成'};
+ if(/登仙|飞升|羽化/.test(n))return {k:'fei',txt:'飞升',cause:'渡过天劫'};
+ if(/成尊|称尊|尊者|辅世|分庭|开宗|镇世|镇关|隐宗|隐世|传节|双峰|另途|弃影|影主|炼影|九转|仙胎|剑源|尊/.test(n))return {k:'zun',txt:'成尊',cause:'称尊'};
+ if(/寿元|寿数|老死|寿终|善终|安享晚年/.test(n))return {k:'shou',txt:'寿终',cause:'寿元耗尽'};
+ if(/劫后余生|重伤退场|谷底蛰伏|枕.{0,2}而眠|安眠|装死/.test(n))return {k:'live',txt:'幸存',cause:'活着退场'};
+ if(/凡人|碌碌|无名小卒|平凡|微尘|过客|皮上人生|前世无名/.test(n))return {k:'ping',txt:'平凡',cause:'一世走完'};
+ if(/归|隐|退|别|离|与世无争|寻无|洗手|弃名|弃籍|安度|独行/.test(n))return {k:'gui',txt:'归隐',cause:'收手退场'};
+ if(/偷|窃|盗|钥|匙|买卖|以名换星|以运代血|以魂赎身|以真传抗真|借星|借约|借魂|盟约|谷卷|双界之贼|纯盗|名册逆笔/.test(n))return {k:'steal',txt:'窃盗',cause:'取非其有'};
+ if(/缝|裂|洞|虚|两空|九虚|一线通幽|封而复开|背缝|携兽迁徙/.test(n))return {k:'rift',txt:'缝裂',cause:'走进缝里'};
+ if(/星|推演|入微|算|止戈|智星|术|阵|一台|一事|留白|光阴|时痕/.test(n))return {k:'star',txt:'星术',cause:'把命交给你算的东西'};
+ if(/守|护|止|存|全|复|保|散怨|善念|善人|慈悲|低潮|只留人力|残图/.test(n))return {k:'guard',txt:'守成',cause:'守住了什么'};
+ if(/传|留|记|谱|册|碑|史笔|真意|真传|遗泽|续世|残页|瓣上余生|前世传灯|林间留白/.test(n))return {k:'inherit',txt:'传承',cause:'把东西留给了后来者'};
+ if(/客卿|棋子|走卒|之臣|折腰|称孤|依附|门下|万物之灵/.test(n))return {k:'attach',txt:'依附',cause:'站在别人门下'};
+ if(/血|裔|兽|荒|酋|异人|非人|化形|族/.test(n))return {k:'breed',txt:'异人',cause:'没留在人族中间'};
+ if(/行|游|迁|徙|远|海阔|星辰|星尘|破洞|南下|宙道|弃名远行|入城藏形|北上/.test(n))return {k:'travel',txt:'远行',cause:'没有停下来'};
+ if(/长眠窟中|剑下亡魂|客死他乡|路边一条|身死道消|天意弃命|养料|化入虚无|渡劫失败|斩|殒|葬|困|死|亡|败|劫/.test(n))return {k:'yun',txt:'陨落',cause:'死于非命'};
+ return {k:'other',txt:'其余',cause:'结局未载'};
+}
+/* 本局快照：只读现有字段；缺失的标「未记录」，不伪造 */
+function settleFacts(){
+ var f={era:'未记录',eraShort:'未记录',lv:'未记录',lvNum:null,apt:'未记录',org:'未记录',age:null,school:'',fyN:0,fyW:0,fyL:0};
+ try{
+  if(typeof S==='undefined'||!S)return f;
+  f.era=livesEraText();
+  f.eraShort=((typeof S.eraIdx==='number')?(ERA_TAG[S.eraIdx]||'未记录'):'未记录')+'之世';
+  if(typeof lvName==='function')f.lv=lvName();
+  if(typeof S.lv==='number')f.lvNum=S.lv;
+  if(typeof aptName==='function')f.apt=aptName();
+  f.org=String((S.region||'')+(S.birth||''))||'未记录';
+  if(typeof S.age==='number')f.age=S.age;
+  try{var m=(typeof mainSchool==='function')?mainSchool():null;if(m&&m.name)f.school=String(m.name).replace(/道$/,'');}catch(e){}
+ }catch(e){}
+ return f;
+}
+/* 数据句：一定带本局数值（境界／资质／出身／年岁）；与方源交手并入同句，全篇不超过两句 */
+function settleDataSentence(f,seed,title){
+ var ageTxt=(f.age==null)?'年岁未记':(f.age+'岁');
+ var fy='';
+ if(f.fyN>0){
+  if(f.fyW<=0)fy='与方源照面'+livesCN(f.fyN)+'次，一次也没占过上风';
+  else if(f.fyL<=0)fy='与方源照面'+livesCN(f.fyN)+'次，他一次也没赢过你';
+  else fy='与方源照面'+livesCN(f.fyN)+'次，胜了'+livesCN(f.fyW)+'回';
+ }
+ var core=settlePick([
+  f.era+'那一世，你止步'+f.lv+'，空窍'+f.apt+'，出身'+f.org+'，收场那年'+ageTxt,
+  '你只停在'+f.lv+'，空窍'+f.apt+'，出身'+f.org+'，'+f.era+'替你记下的只有'+ageTxt,
+  '出身'+f.org+'，资质'+f.apt+'，一世修到'+f.lv+'，走的时候'+ageTxt
+ ],seed);
+ if(fy)core=core+'；'+fy;
+ if(title)core=core+'；'+settlePick(['旧记题作『'+title+'』','这一幕题作『'+title+'』','卷宗上写作『'+title+'』'],seed);
+ return core+'。';
+}
+/* 条目名：题材类结局用它保证「不同结局读出不同的话」；含标点或过长的名字直接引用不自然，退化为不嵌名 */
+function settleEntry(name){
+ var n=String(name||'').replace(/[\s]/g,'');
+ var p=n.indexOf('\u00b7');
+ if(p>0&&/\u4e16$/.test(n.slice(0,p)))n=n.slice(p+1); /* 去掉「乐土世·」这类时代前缀 */
+ if(!n||n.length>12)return null;
+ if(/[，。！？、；：「」『』（）()…—\u3000]/.test(n))return null;
+ if(/[A-Za-z0-9]/.test(n))return null;
+ return n;
+}
+/* 结局名的「条目名」：取最后一个「·」之后那一段（如 仙胎成尊·伐幽 → 伐幽），
+   时代前缀（以「世」结尾，如 乐土世）丢掉。用于让同类型的不同结局也读得出区别。 */
+function settleTitle(name){
+ var s=String(name||''),p=s.indexOf('\u00b7');
+ if(p>0&&/\u4e16$/.test(s.slice(0,p)))s=s.slice(p+1);
+ s=s.replace(/[\s]/g,'');
+ if(!s||s.length>12)return null;
+ if(/[，。！？、；：「」『』（）()…—\u3000]/.test(s))return null;
+ if(/[A-Za-z0-9]/.test(s))return null;
+ return s;
+}
+/* 这几类骨架句里没有可区分的信息，靠数据句末尾补一句「题作『X』」把不同结局分开 */
+function settleTitled(k){return k==='zun'||k==='shou'||k==='ping'||k==='gui'||k==='fei'||k==='live'||k==='void'||k==='special';}
+/* 骨架句：类型 × 成因 */
+function settleShell(k,fc,f,seed,name){
+ if(k.k==='yun'){
+  if(fc&&fc.foe)return settlePick([
+   fc.place+'那一场，你没有走出来；收走你性命的是'+fc.foe+'。',
+   fc.foe+'出手时你已无退路，'+fc.place+'成了这一世的尽头。',
+   '你最后一口气断在'+fc.foe+'手上，'+fc.place+'的风把血迹吹干了。'
+  ],seed);
+  var e=settleTitle(name)||settleEntry(name);
+  if(e)return settlePick([
+   '你倒在了半路上，旧记给你的这一笔题作『'+e+'』。',
+   '没有人替你收殓，史册上只留了『'+e+'』三个字。'
+  ],seed);
+  return settlePick([
+   '没有人替你收殓，你倒在了半路上。',
+   '这一世没能走到尽头，'+f.eraShort+'多了一段没人认领的旧事。'
+  ],seed);
+ }
+ if(k.k==='shou')return settlePick([
+  '寿数燃到尽头，你没能等到渡劫的那一天。',
+  '你的寿元停在半路，'+f.eraShort+'又多了一座无名坟。',
+  '这一世的火苗烧到最后，只剩下灰。'
+ ],seed);
+ if(k.k==='zun')return settlePick([
+  '你以【'+((f.school||'己身')+'道')+'】称尊，'+f.eraShort+'自此多了一个名号。',
+  '九转之相在你身上炸开，尊位落在'+f.eraShort+'的'+((f.school||'己身')+'道')+'上。',
+  '你坐上了尊位，'+((f.school||'己身')+'道')+'这一脉从此有了源头。'
+ ],seed);
+ if(k.k==='fei')return settlePick([
+  '天劫散尽，你踏出'+f.eraShort+'，再没回头。',
+  '最后一道雷落下时你没有退，' + f.eraShort+'从此少了一个人。'
+ ],seed);
+ if(k.k==='gui')return settlePick([
+  '你没有死在谁手里，只是把余下的年岁交给了'+f.eraShort+'。',
+  '你收了手，从'+f.eraShort+'走了出去，没有人拦。'
+ ],seed);
+ if(k.k==='live')return settlePick([
+  '你从死局里退了出来，'+f.eraShort+'留了你一条命。',
+  '这一世你没有死在当场，只是带着伤走开了。'
+ ],seed);
+ if(k.k==='ping')return settlePick([
+  '你没问道，也没问天，只把一世的日脚走完了。',
+  '这一世没有可讲的事，只有一堆过日子的零碎。'
+ ],seed);
+ if(k.k==='void')return settlePick([
+  '你离那一步只差一点，' + f.eraShort+'没有给你补上。',
+  '你做了该做的一切，最后什么也没有留下。'
+ ],seed);
+ if(k.k==='special')return settlePick([
+  f.eraShort+'的旧事里留着这一笔，写得不多。',
+  '旧史给你留了一行，墨色很淡。',
+  '这一世的账没有按原本的算法结清。'
+ ],seed);
+ var e2=settleTitle(name)||settleEntry(name);
+ var head=settlePick([
+  '关于你这一世，旧记只留了一个条目',
+  '你在'+f.eraShort+'留下的痕迹很浅，浅得只剩一个条目',
+  f.eraShort+'的旧记里，你占的就是一行'
+ ],seed);
+ return e2?(head+'：『'+e2+'』。'):(head+'，墨色很淡。');
+}
+/* 战斗死亡的通用遗言：按本局对手换句，不再所有死法共用一句 */
+function settleRegretQuote(name){
+ var fc=settleFoeOf(name);
+ if(!fc||!fc.foe)return DEATH_FALL_QUOTE;
+ return settlePick([
+  fc.foe+'没有给你留名，'+fc.place+'的风把该吹的都吹散了。',
+  '你死在'+fc.foe+'手上，没有人替你记下这一战。',
+  fc.place+'之后，你的名字连一句遗言也没能留下。'
+ ],settleHash('q|'+String(name||'')));
+}
+/* 组合式结算文本：骨架句（1 句）+ 数据句（1 句），同一局每次渲染同一句（hash 定序） */
+function settleEpilogue(name,quote){
+ var n=String(name||'');
+ var isDeath=(String(quote||'')===DEATH_FALL_QUOTE);
+ var f=settleFacts(),k=settleKind(n,isDeath),fc=(k.k==='yun')?settleFoeOf(n):null;
+ var fy=livesFY(n,fc?fc.foe:'');
+ f.fyN=fy.n;f.fyW=fy.w;f.fyL=fy.l;
+ var seed=settleHash(n+'|'+String(quote||'')+'|'+f.era);
+ var title=settleTitled(k.k)?settleTitle(n):null;
+ return settleShell(k,fc,f,seed,n)+settleDataSentence(f,seed,title);
+}
+/* 与方源交手次数与胜负：只从既有履历条目与结局名反推，不新增任何状态 */
+function livesFY(endingName,foe){
+ var n=0,w=0,i,c,arr=[];
+ try{arr=(typeof S!=='undefined'&&S&&S.chr&&S.chr.length)?S.chr:[];}catch(e){arr=[];}
+ for(i=0;i<arr.length;i++){
+  c=String(arr[i]||'');
+  if(c.indexOf('方源')<0)continue;
+  if(/同代|宿命未至|方源第[一二]世/.test(c))continue;
+  if(/方源战|压制方源|败于方源|击退方源/.test(c)){n++;if(/压制方源|击退方源/.test(c))w++;}
+ }
+ if(String(foe||'')==='方源'||/方源$/.test(String(endingName||'')))n++;
+ var l=n-w;if(l<0)l=0;
+ return {n:n,w:w,l:l};
+}
+
+/* ══ v3.23 LIVES · 历世录 ═══════════════════════════════════════════════
+   蛊界历世 · 记你抽过的每一世。
+   每完成一世写一条 localStorage 记录（独立键，不与 guAchv／guDex／guRunSave 冲突）；
+   倒序翻看、按时代与结局类型筛选、单条展开该世完整结算。
+   只读快照：不改判定、权重、事件与已有界面布局。 */
+var LIVES_KEY='guLives',LIVES_ACHV_KEY='guLivesAchv',LIVES_CAP=200;
+var LIVES_ACHV=[
+ ['lr_firstfall','初入轮回','第一次以「陨落」收场'],
+ ['lr_lv8','八转之上','某一世走到八转或更高'],
+ ['lr_apta','空窍不俗','某一世资质开出甲等或以上'],
+ ['lr_fy3','三会方源','某一世与古月方源交手三次以上'],
+ ['lr_era3','故地重游','同一时代累计历满三世'],
+ ['lr_child3','早夭三连','连续三世都在十岁前收场'],
+ ['lr_erafull','一代全收','在某一时代集齐全部结局类型'],
+ ['lr_h10','十世轮回','线索：与世数有关',1],
+ ['lr_h3w','力压方源','线索：与一位旧人的胜负有关',1],
+ ['lr_hfoe','宿敌缠身','线索：与同一个对手有关',1]
+];
+var LIVES_F={era:'',kind:''};
+function livesGet(){
+ try{var a=JSON.parse(localStorage.getItem(LIVES_KEY)||'[]');if(!a||!a.length)return [];return a;}catch(e){return [];}
+}
+function livesSave(a){
+ try{localStorage.setItem(LIVES_KEY,JSON.stringify(a));return true;}catch(e){return false;}
+}
+function livesAchvGet(){
+ try{var a=JSON.parse(localStorage.getItem(LIVES_ACHV_KEY)||'[]');if(!a||!a.length)return [];return a;}catch(e){return [];}
+}
+function livesAchvDef(id){for(var i=0;i<LIVES_ACHV.length;i++)if(LIVES_ACHV[i][0]===id)return LIVES_ACHV[i];return null;}
+function livesAchvUnlock(id){
+ try{
+  if(livesAchvGet().indexOf(id)>=0)return false;
+  var d=livesAchvDef(id);if(!d)return false;
+  var ul=livesAchvGet();ul.push(id);
+  try{localStorage.setItem(LIVES_ACHV_KEY,JSON.stringify(ul));}catch(e){}
+  log('历世成就——【'+d[1]+'】','gold');
+  var t=$('achvToast');
+  if(t&&t.classList){t.textContent='历世成就 · '+d[1];t.classList.add('show');if(_achvToastT)clearTimeout(_achvToastT);_achvToastT=setTimeout(function(){t.classList.remove('show');},1800);}
+  return true;
+ }catch(e){return false;}
+}
+function livesTimeTxt(t){
+ var n=Number(t);
+ if(!isFinite(n)||n<=0)return '时间未记录';
+ var d=new Date(n);
+ function p(x){return (x<10?'0':'')+x;}
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+/* 组装一条记录：能读到的字段全带，读不到的标「未记录」 */
+function livesBuild(endingName,shownQuote,epText,isDeath){
+ var o={};
+ try{
+  o.n=0;o.t=Date.now();
+  o.era=livesEraText();
+  o.eraTag=(typeof S!=='undefined'&&S&&typeof S.eraIdx==='number')?(ERA_TAG[S.eraIdx]||'未记录'):'未记录';
+  o.lv=(typeof lvName==='function')?lvName(S.lv):'未记录';
+  o.lvNum=(typeof S.lv==='number')?S.lv:null;
+  o.apt=(typeof aptName==='function')?aptName():'未记录';
+  o.org=(String(S.region||'')+String(S.birth||''))||'未记录';
+  o.age=(typeof S.age==='number')?S.age:null;
+  o.race=S.race||'未记录';
+  o.gender=S.gender||'未记录';
+  o.school=(function(){try{var m=(typeof mainSchool==='function')?mainSchool():null;return (m&&m.name)?String(m.name):'未记录';}catch(e){return '未记录';}})();
+  o.end=String(endingName||'未记录');
+  var k=settleKind(o.end,isDeath===true);o.kindTxt=k.txt;o.death=(isDeath===true);
+  var fc=(k.k==='yun')?settleFoeOf(o.end):null;
+  o.place=(fc&&fc.place)?fc.place:'';
+  o.foe=(fc&&fc.foe)?fc.foe:'';
+  o.cause=(fc&&fc.foe)?((fc.place?fc.place+'·':'')+fc.foe):k.cause;
+  var fy=livesFY(o.end,o.foe);o.fyN=fy.n;o.fyW=fy.w;o.fyL=fy.l;
+  o.kills=(S.kills&&S.kills.length)?S.kills.length:0;
+  o.q=String(shownQuote||'');
+  o.ep=String(epText||'');
+ }catch(e){}
+ return o;
+}
+function livesPush(endingName,shownQuote,epText,isDeath){
+ try{
+  var rec=livesBuild(endingName,shownQuote,epText,isDeath);
+  if(!rec||!rec.end)return null;
+  var arr=livesGet();
+  var lastN=0;
+  if(arr.length){var ln=Number(arr[arr.length-1].n);lastN=isFinite(ln)?ln:arr.length;}
+  rec.n=lastN+1;
+  arr.push(rec);
+  if(arr.length>LIVES_CAP)arr=arr.slice(arr.length-LIVES_CAP);
+  livesSave(arr);
+  livesAchvCheck(arr);
+  return rec;
+ }catch(e){return null;}
+}
+function livesAchvCheck(arr){
+ if(!arr||!arr.length)return;
+ var i,r,eraCount={},kindsByEra={};
+ var hasFall=false,lv8=false,apta=false,fy3=false,fy3w=false;
+ for(i=0;i<arr.length;i++){
+  r=arr[i]||{};
+  if(r.kindTxt==='陨落')hasFall=true;
+  if(typeof r.lvNum==='number'&&r.lvNum>=8)lv8=true;
+  if(/十绝体|甲等/.test(String(r.apt||'')))apta=true;
+  if(Number(r.fyN)>=3){fy3=true;if(Number(r.fyW)>=2)fy3w=true;}
+  eraCount[r.eraTag||'未记录']=(eraCount[r.eraTag||'未记录']||0)+1;
+  if(!kindsByEra[r.eraTag||'未记录'])kindsByEra[r.eraTag||'未记录']={};
+  kindsByEra[r.eraTag||'未记录'][r.kindTxt||'其余']=1;
+ }
+ if(hasFall)livesAchvUnlock('lr_firstfall');
+ if(lv8)livesAchvUnlock('lr_lv8');
+ if(apta)livesAchvUnlock('lr_apta');
+ if(fy3)livesAchvUnlock('lr_fy3');
+ if(fy3w)livesAchvUnlock('lr_h3w');
+ if(arr.length>=10)livesAchvUnlock('lr_h10');
+ for(i in eraCount)if(eraCount[i]>=3){livesAchvUnlock('lr_era3');break;}
+ var want=['陨落','寿终','成尊','飞升','归隐','平凡'];
+ for(i in kindsByEra){
+  var m=kindsByEra[i],full=true,j;
+  for(j=0;j<want.length;j++)if(!m[want[j]])full=false;
+  if(full){livesAchvUnlock('lr_erafull');break;}
+ }
+ var run=0;
+ for(i=arr.length-1;i>=0;i--){
+  var a=Number(arr[i]&&arr[i].age);
+  if(isFinite(a)&&a<=10){run++;}else{break;}
+ }
+ if(run>=3)livesAchvUnlock('lr_child3');
+ var same=0,cur='';
+ for(i=arr.length-1;i>=0;i--){
+  var fo=String((arr[i]&&arr[i].foe)||'');
+  if(!fo)break; /* v3.23 修订：遇到无对手的一世只截断连续段，不把计数清零 */
+  if(!cur){cur=fo;same=1;}
+  else if(fo===cur){same++;}
+  else{break;}
+ }
+ if(same>=3)livesAchvUnlock('lr_hfoe');
+}
+function livesRenderTabList(){
+ try{
+  var arr=livesGet(),i,j,erasSeen={},kindsSeen={};
+  for(i=0;i<arr.length;i++){
+   erasSeen[(arr[i]&&arr[i].eraTag)||'未记录']=1;
+   kindsSeen[(arr[i]&&arr[i].kindTxt)||'其余']=1;
+  }
+  var eraList=[];
+  for(i=0;i<ERA_TAG.length;i++)if(erasSeen[ERA_TAG[i]])eraList.push(ERA_TAG[i]);
+  for(j in erasSeen)if(ERA_TAG.indexOf(j)<0)eraList.push(j);
+  var kindOrder=['陨落','寿终','成尊','飞升','归隐','平凡','改写命数','其余'],kindList=[];
+  for(i=0;i<kindOrder.length;i++)if(kindsSeen[kindOrder[i]])kindList.push(kindOrder[i]);
+  for(j in kindsSeen)if(kindOrder.indexOf(j)<0)kindList.push(j);
+  var h='<button data-lt="all"'+((!LIVES_F.era&&!LIVES_F.kind)?' class="on"':'')+'>全部</button>';
+  for(i=0;i<eraList.length;i++)h+='<button data-lt="era:'+escHtml(eraList[i])+'"'+(LIVES_F.era===eraList[i]?' class="on"':'')+'>'+escHtml(eraList[i])+'</button>';
+  h+='<span style="flex-basis:100%;height:0;margin:0"></span>';
+  for(i=0;i<kindList.length;i++)h+='<button data-lt="kind:'+escHtml(kindList[i])+'"'+(LIVES_F.kind===kindList[i]?' class="on"':'')+'>'+escHtml(kindList[i])+'</button>';
+  $('livesTabs').innerHTML=h;
+ }catch(e){}
+}
+function livesRenderList(){
+ try{
+  var arr=livesGet(),out=[],i;
+  for(i=arr.length-1;i>=0;i--){
+   var r=arr[i]||{};
+   if(LIVES_F.era&&((r.eraTag||'未记录')!==LIVES_F.era))continue;
+   if(LIVES_F.kind&&((r.kindTxt||'其余')!==LIVES_F.kind))continue;
+   out.push(r);
+  }
+  if(!out.length){
+   $('livesList').innerHTML='<div class="livesRow" style="cursor:default;color:#8C8C8C">'+(arr.length?'没有符合这一筛选的一世。':'还没有记录——走完一世，这里就会多一条。')+'</div>';
+   return;
+  }
+  $('livesList').innerHTML=out.map(function(x){
+   var meta=[x.era||'未记录',x.lv||'未记录',x.apt||'未记录',x.cause||''];
+   var m2=[],k;
+   for(k=0;k<meta.length;k++)if(meta[k])m2.push(meta[k]);
+   var foot=livesTimeTxt(x.t)+' ｜ '+(x.cause||'成因未载');
+   if(Number(x.fyN)>0)foot+=' ｜ 与方源 '+Number(x.fyN)+' 战 '+Number(x.fyW)+' 胜';
+   return '<div class="livesRow"><div class="lrHead"><span class="lrNo">'+escHtml('第'+(x.n||'?')+'世')+'</span><span class="lrEnd">'+escHtml(x.end||'未记录')+'</span><span class="lrMeta">'+escHtml(x.kindTxt||'')+'</span></div>'+
+    '<div class="lrMeta">'+escHtml(m2.join(' · '))+'</div>'+
+    '<div class="lrBody">'+escHtml(String(x.q||'')+' '+String(x.ep||''))+'<div class="lrFoot">'+escHtml(foot)+'</div></div></div>';
+  }).join('');
+ }catch(e){}
+}
+function livesRenderAchv(){
+ try{
+  var ul=livesAchvGet();
+  $('livesAchvCnt').textContent=ul.length+'/'+LIVES_ACHV.length;
+  $('livesAchv').innerHTML=LIVES_ACHV.map(function(d){
+   var un=ul.indexOf(d[0])>=0;
+   var nm=(d[3]&&!un)?'???':d[1];
+   var ds=(d[3]&&!un)?(d[2]||'达成后揭晓'):d[2];
+   return '<div class="achvLine'+(un?'':' lock')+'"><b>'+(un?'●':'○')+' '+escHtml(nm)+'</b><span>'+escHtml(ds)+'</span></div>';
+  }).join('');
+ }catch(e){}
+}
+function livesRender(){
+ try{
+  var arr=livesGet(),i;
+  var cnt=arr.length?(Number(arr[arr.length-1].n)||arr.length):0;
+  var bestLv=-1,bestTxt='未记录';
+  for(i=0;i<arr.length;i++){
+   var ln=Number(arr[i]&&arr[i].lvNum);
+   if(isFinite(ln)&&ln>bestLv){bestLv=ln;bestTxt=(arr[i].lv||'未记录');}
+  }
+  var ul=livesAchvGet(),extra='';
+  if(!arr.length){
+   var legacy=false;
+   try{legacy=(String(localStorage.getItem('guAchv')||'').indexOf('fin')>=0);}catch(e){}
+   extra=legacy?' ｜ 旧档更早的世数未记录':' ｜ 旧档无记录，从这一版起记';
+  }
+  $('livesSum').innerHTML='共历 <b>'+cnt+'</b> 世 ｜ 最高 <b>'+escHtml(bestTxt)+'</b> ｜ 历世成就 <b>'+ul.length+'</b>/'+LIVES_ACHV.length+escHtml(extra);
+  livesRenderTabList();
+  livesRenderList();
+  livesRenderAchv();
+ }catch(e){}
 }
 async function ending(name,quote,opts){
  clearRunSave(); /* v2.79：终局即清档，避免下次启动继续一局已结束的人生 */
  opts=opts||{};
+ var _ep=endingEpilogue(name,quote,opts); /* v3.23：结算文本一次算好，图鉴与终局页共用 */
+ var _q=(String(quote||'')===DEATH_FALL_QUOTE)?settleRegretQuote(name):quote; /* v3.23：战斗死亡不再共用同一句遗言 */
  registerEnding(name,{
   line:opts.line||inferEndingLine(name),
   tier:(opts.tier!=null)?opts.tier:2,
-  hint:opts.hint||quote||'',
-  epilogue:endingEpilogue(name,quote,opts)
+  hint:opts.hint||_q||'',
+  epilogue:_ep
  });
  RESULT.end=name;closeRun('ending',name);dexAdd('end',name);achvFin(); /* v1.4.14 成就终局结算；v1.4.17 结局图鉴登记 */
  log('═══ 终局：'+name+' ═══','gold');
  VOICE.say('终局，'+name,{priority:true,vol:0.75});
  await say('命运的转盘，停在了终局——【'+name+'】。','gold');
  $('endTitle').textContent=name;
- $('endQuote').textContent=quote;
- $('endEpilogue').textContent=endingEpilogue(name,quote,opts);
+ $('endQuote').textContent=_q;
+ $('endEpilogue').textContent=_ep;
+ livesPush(name,_q,_ep,String(quote||'')===DEATH_FALL_QUOTE); /* v3.23：历世录写入本世记录（localStorage 独立键 guLives） */
  $('endAttrs').innerHTML=panelHTML();
  $('endChron').innerHTML=S.chr.map(function(c){return '<div>'+c+'</div>';}).join('')||'<div>—</div>';
  $('endMerits').textContent='战功：击杀天庭人物 '+S.kills.length+' 名 ｜ 龙公战：'+(RESULT.sq===3?'本体与三气归来尽破':(RESULT.sq?('已破三气归来 '+RESULT.sq+' 重'):(RESULT.bar?'击溃龙公本体':'未接战')));
@@ -24096,8 +24934,11 @@ var DEX_EVENT_CROSS_KIND=['红莲残瓣','光阴渡口','元莲画意','专心�
 var DEX_HOUSES=['八十八角真阳楼','龙宫'];
 var DEX_REALMS=['王庭福地','狐仙福地','不败福地','南疆梦境资源点','红莲石莲岛'];
 var DEX_REALM_META={'王庭福地':{basis:'原著明确内容：巨阳仙尊留下的王庭福地',hint:'完整洞天福地。旧版外围争夺记录在 v2.32 补全为完整归属；新存档须通过核心争夺取得。'},'狐仙福地':{basis:'原著明确内容：白狐仙子遗留、坐落中洲天梯山的六转福地',hint:'完整六转福地。须在方源同阶段窗口开启时抢先完成地灵三问、认主与守地；方源先至则窗口关闭。'},'不败福地':{basis:'原著明确内容：炼道大会相关的不败福地及成功道痕',hint:'完整福地及其中完整成功道痕。旧版已取得残印记录在 v2.32 补全为完整机缘；新存档须通过核心争夺取得。'},'南疆梦境资源点':{basis:'游戏原创分支：南疆梦境战场中的一处完整梦境资源点',hint:'完整梦境资源点控制权，不是原著具名洞天、仙蛊或仙蛊屋；需在南疆梦境战场连续赢下外围阵战与核心争夺。'},'红莲石莲岛':{basis:'原著明确内容：红莲魔尊留在光阴长河的石莲岛',hint:'完整红莲石莲岛。须完成石莲岛真传争夺；取得后作为福地本体进入战场支援，不把单件悔蛊或龙宫核心仙蛊写成整座岛易主。'}};
-var DEX_INHERITANCES=['红莲真传','狂蛮真传'];
-var DEX_INHERITANCE_META={'红莲真传':{basis:'原著明确内容：红莲魔尊留在光阴长河石莲岛的完整真传',hint:'完整真传包含红莲真意、大量宙道仙材、以春秋蝉为核心的仙道杀招、春秋必成杀招及未来身杀招；悔蛊原属红莲真传，后续在苍蓝龙鲸洞天镇魔悔哭海出现，须另行取得完整仙蛊本体。玩家必须成功登岛并赢得核心争夺。'},'狂蛮真传':{basis:'原著明确内容：狂蛮魔尊留下的多处真传；玩家取得路径为游戏原创分支',hint:'完整狂蛮真传记录。旧版已经取得的「狂蛮遗藏仙蛊屋残件」持有记录在 v2.32 补全为完整狂蛮真传；新存档需通过狂蛮真传事件取得，不再把仙蛊屋残件当作最终奖励。'}};
+var DEX_INHERITANCES=['红莲真传','狂蛮真传','元始真传','星宿真传','无极真传','元莲真传','盗天真传','巨阳真传','幽魂真传','乐土真传','炼天真传','狐仙真传','陶铸真传','王庭福地·运道真传','薄青真传','血海老祖真传','白相真传','万寿娘子真传','秦百胜真传','黑凡真传','太白云生真传','东方长凡真传'];
+/* v3.22：真传图鉴补全——除红莲/狂蛮两条完整真传仍走专属取得流程外，其余真传在取得印记时自动收录。 */
+var DEX_INHERIT_AUTO_SKIP={'红莲真传':1,'狂蛮真传':1};
+function dexSyncInheritMarks(){try{if(!S||!Array.isArray(S.marks))return;for(var i=0;i<S.marks.length;i++){var m=S.marks[i];if(!DEX_INHERIT_AUTO_SKIP[m]&&DEX_INHERITANCES.indexOf(m)>=0)dexAdd('inheritance',m);}}catch(e){}}
+var DEX_INHERITANCE_META={'红莲真传':{basis:'原著明确内容：红莲魔尊留在光阴长河石莲岛的完整真传',hint:'完整真传包含红莲真意、大量宙道仙材、以春秋蝉为核心的仙道杀招、春秋必成杀招及未来身杀招；悔蛊原属红莲真传，后续在苍蓝龙鲸洞天镇魔悔哭海出现，须另行取得完整仙蛊本体。玩家必须成功登岛并赢得核心争夺。'},'狂蛮真传':{basis:'原著明确内容：狂蛮魔尊留下的多处真传；玩家取得路径为游戏原创分支',hint:'完整狂蛮真传记录。旧版已经取得的「狂蛮遗藏仙蛊屋残件」持有记录在 v2.32 补全为完整狂蛮真传；新存档需通过狂蛮真传事件取得，不再把仙蛊屋残件当作最终奖励。'},'元始真传':{basis:'游戏内取得印记',hint:'尊者传承盘取得元始仙尊传承（气道）后收录。'},'星宿真传':{basis:'游戏内取得印记',hint:'尊者传承盘取得星宿仙尊传承（智道）后收录。'},'无极真传':{basis:'游戏内取得印记',hint:'疯魔窟无极道场参悟，或尊者传承盘取得无极魔尊传承（律道）后收录。'},'元莲真传':{basis:'游戏内取得印记',hint:'尊者传承盘取得元莲仙尊传承（木道）后收录。'},'盗天真传':{basis:'游戏内取得印记',hint:'仙蛊拍卖会→落魄谷存活，或尊者传承盘取得盗天魔尊传承（偷道）后收录。'},'巨阳真传':{basis:'游戏内取得印记',hint:'尊者传承盘取得巨阳仙尊传承（运道）后收录。'},'幽魂真传':{basis:'游戏内取得印记',hint:'尊者传承盘取得幽魂魔尊分魂传承（魂道）后收录。'},'乐土真传':{basis:'游戏内取得印记',hint:'尊者传承盘取得乐土仙尊传承（土道/人道）后收录。'},'炼天真传':{basis:'游戏内取得印记',hint:'尊者传承盘取得炼天魔尊传承（炼道）后收录。'},'狐仙真传':{basis:'游戏内取得印记',hint:'狐仙福地地灵认主或升仙重鉴（奴道）后收录。'},'陶铸真传':{basis:'游戏内取得印记',hint:'五界山脉混战中夺得陶铸真传后收录。'},'王庭福地·运道真传':{basis:'游戏内取得印记',hint:'王庭福地护住马鸿运与赵怜云、取得运道真传后收录。'},'薄青真传':{basis:'游戏内取得印记',hint:'发现真传·知名真传抽中薄青（剑道）后收录。'},'血海老祖真传':{basis:'游戏内取得印记',hint:'发现真传·知名真传抽中血海老祖（血道）后收录。'},'白相真传':{basis:'游戏内取得印记',hint:'白相福地考验，或知名真传抽中白相（冰雪道）后收录。'},'万寿娘子真传':{basis:'游戏内取得印记',hint:'发现真传·知名真传抽中万寿娘子（炼道）后收录。'},'秦百胜真传':{basis:'游戏内取得印记',hint:'发现真传·知名真传抽中秦百胜（魂道）后收录。'},'黑凡真传':{basis:'游戏内取得印记',hint:'发现真传·知名真传抽中黑凡（宙道）后收录。'},'太白云生真传':{basis:'游戏内取得印记',hint:'发现真传·知名真传抽中太白云生（宙道）后收录。'},'东方长凡真传':{basis:'游戏内取得印记',hint:'发现真传·知名真传抽中东方长凡（智道）后收录。'}};
 var DEX_IMMORTAL_GU=['龙宫核心·梦道仙蛊','悔蛊','定仙游','九转智慧蛊','慧剑蛊','扇风蛊','江山如故'];
 var DEX_IMMORTAL_GU_META={'龙宫核心·梦道仙蛊':{basis:'原著明确内容：龙宫核心有一只未具名梦道仙蛊',hint:'完整梦道仙蛊。原著没有给它具名；取得龙宫核心或趁龙公破梦截取后登记本体。旧版梦境令牌记录在 v2.32 补全为本体；单件仙蛊不自动等同整座龙宫。'},'悔蛊':{basis:'原著明确内容＋合理推断：八转仙蛊悔蛊属于红莲真传；后续在苍蓝龙鲸洞天镇魔悔哭海出现',hint:'完整八转仙蛊本体。红莲真传原有内容包含悔蛊，但原著后续在苍蓝龙鲸洞天镇魔悔哭海中出现；本游戏通过独立路线取得完整仙蛊本体，不在石莲岛战斗中凭空发放。'},'定仙游':{basis:'原著明确内容：六转宇道仙蛊，王庭福地与三叉山均有争夺',hint:'完整六转宇道仙蛊。持有后解锁核心杀招「定仙游」；同一局只判一次争夺，失败即关闭。'},'九转智慧蛊':{basis:'原著明确内容：九转智道仙蛊，王庭福地最后争夺',hint:'完整九转智道仙蛊。原著效用为开智激发灵感（智慧光晕），没有具名战斗杀招；本版只登记本体与图鉴，不硬造战斗招式。'},'慧剑蛊':{basis:'原著明确内容：八转剑道仙蛊，薄青真传三宝之一',hint:'完整八转剑道仙蛊。持有后解锁核心杀招「慧剑斩情」，并保留原有剑道杀招+20%效果。'},'扇风蛊':{basis:'原著明确内容：八转风道仙蛊，武庸所有',hint:'完整八转风道仙蛊。武庸具名风道杀招（送友风、无穷风等）是否以扇风蛊为核心尚无确证；本版只登记本体，不硬造招式。'},'江山如故':{basis:'原著明确内容：六转宙道仙蛊，太白云生所有，可将风水福地恢复到一定时间以前',hint:'完整六转宙道仙蛊。原著用途为福地回溯，不作战斗复合杀招；本版只登记本体与图鉴，不硬造战斗招式。'}};
 var DEX_HOUSE_META={
@@ -25558,7 +26399,7 @@ function syncToggles(){var _a=$('autoBtn');if(_a)_a.className='opSide'+(AUTO?' o
    启动脚本自此中断，runGame() 永不执行 → 页面停在静态外壳、所有按钮无响应（＝卡死）。
    教训：验收桩的 getElementById 会自动补建元素，这类「元素缺失」错误只能在真实浏览器暴露。 */
 function on(id,ev,fn){var el=$(id);if(el)el.addEventListener(ev,fn);}
-['autoBtn','fastBtn','restartBtn','voiceBtn','rigBtn','achvBtn','dexBtn'].forEach(function(id){
+['autoBtn','fastBtn','restartBtn','voiceBtn','rigBtn','achvBtn','dexBtn','livesBtn','endLivesBtn'].forEach(function(id){
  on(id,'pointerdown',function(e){e.stopPropagation();});
 });
 /* v1.4.13：指定落点状态刷新（AUTO/指定 互斥时复用）——盘中途开关即时刷新当前盘的可点状态与提示（已锁定/已开转的盘不动） */
@@ -25606,6 +26447,26 @@ on('achvBtn','click',function(e){e.stopPropagation();achvRender();$('achvOverlay
 on('achvClose','click',function(){$('achvOverlay').classList.add('hidden');});
 on('dexBtn','click',function(e){e.stopPropagation();dexRender();$('dexOverlay').classList.remove('hidden');}); /* v1.4.17 图鉴面板 */
 on('dexClose','click',function(){$('dexOverlay').classList.add('hidden');});
+/* v3.23 历世录：终局页与操作栏两个入口共用同一浮层 */
+on('livesBtn','click',function(e){e.stopPropagation();livesRender();$('livesOverlay').classList.remove('hidden');});
+on('endLivesBtn','click',function(e){e.stopPropagation();livesRender();$('livesOverlay').classList.remove('hidden');});
+on('livesClose','click',function(){$('livesOverlay').classList.add('hidden');});
+on('livesTabs','click',function(e){
+ var t=e.target,d=(t&&t.getAttribute)?t.getAttribute('data-lt'):'';
+ if(!d)return;
+ if(d==='all'){LIVES_F.era='';LIVES_F.kind='';}
+ else if(d.indexOf('era:')===0){var v=d.slice(4);LIVES_F.era=(LIVES_F.era===v)?'':v;}
+ else if(d.indexOf('kind:')===0){var v2=d.slice(5);LIVES_F.kind=(LIVES_F.kind===v2)?'':v2;}
+ livesRender();
+});
+on('livesList','click',function(e){
+ var row=e.target;
+ while(row&&row!==this&&!(row.className&&String(row.className).indexOf('livesRow')>=0))row=row.parentNode;
+ if(!row||row===this||!row.classList)return;
+ if(String(row.className).indexOf('livesRow')<0)return;
+ row.classList.toggle('open');
+});
+if(document.addEventListener)document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=$('livesOverlay');if(o&&!o.classList.contains('hidden'))o.classList.add('hidden');}});
 on('manualBtn','click',function(e){e.stopPropagation();$('manualOverlay').classList.remove('hidden');}); /* v3.20 游戏手册 */
 on('manualClose','click',function(){$('manualOverlay').classList.add('hidden');});
 on('lt2Btn','click',function(e){e.stopPropagation();if(!isLT2())return;lt2RenderOverview();$('lt2Overlay').classList.remove('hidden');}); /* v2.76 本世总览 */
@@ -25751,7 +26612,7 @@ try{
 }catch(e){try{console.error('[天机一转] 启动异常：',e);}catch(_){} try{runGame()['catch'](onRunError);}catch(_){}}
 
 
-/* v2.50⑥／v3.00：横屏按钮行保留「开转／春秋蝉／准定／本世／更多」；其余（快／AUTO／履历／成就／图鉴／第二世／播报／分享／提示）收进「更多」；竖屏不收纳，切回竖屏时还原。 */
+/* v2.50⑥／v3.00：横屏按钮行保留「开转／春秋蝉／准定／本世／更多」；其余（快／AUTO／履历／成就／图鉴／历世／第二世／播报／分享／提示）收进「更多」；竖屏不收纳，切回竖屏时还原。 */
 (function(){
  try{
  var LSQ='(orientation: landscape) and (min-width: 500px), (min-width: 500px) and (min-aspect-ratio: 5/4)';
@@ -25773,15 +26634,15 @@ try{
  function open(){ if(panel.classList) panel.classList.remove('hidden'); else panel.className=''; }
  function collect(){
  var mb=g('moreBody'); if(!mb) return;
- /* 收纳顺序：快 → 无春秋蝉 → AUTO → 准定 → 履历 → 成就 → 图鉴 → 第二世 → 播报 → 分享游戏文件 → 操作提示 */
+ /* 收纳顺序：快 → 无春秋蝉 → AUTO → 准定 → 履历 → 成就 → 图鉴 → 历世 → 第二世 → 播报 → 分享游戏文件 → 操作提示 */
  /* v3.00：横屏保留 春秋蝉(rerollBtn)/准定(rigBtn)/本世(lt2Btn) 在转盘下，不收入「更多」 */
- var seq=[g('fastBtn'),g('autoBtn'),g('chronBtn'),g('achvBtn'),g('dexBtn'),g('life2Btn'),g('voiceBtn'),g('shareActions'),g('keyHint')], i;
+ var seq=[g('fastBtn'),g('autoBtn'),g('chronBtn'),g('achvBtn'),g('dexBtn'),g('livesBtn'),g('life2Btn'),g('voiceBtn'),g('shareActions'),g('keyHint')], i;
  for(i=0;i<seq.length;i++){ if(seq[i] && seq[i].parentNode!==mb) mb.appendChild(seq[i]); }
  }
  var ROWBACK=[];
  function snap(){ /* 开局记下每个按钮原来的父节点与位置，供竖屏还原 */
  if(ROWBACK.length) return;
- var ids=['autoBtn','fastBtn','rerollBtn','rigBtn','chronBtn','achvBtn','dexBtn','lt2Btn','life2Btn','voiceBtn','keyHint','shareActions'],i,n; /* 按原始 DOM 顺序记录，还原时倒序插回 */
+ var ids=['autoBtn','fastBtn','rerollBtn','rigBtn','chronBtn','achvBtn','dexBtn','livesBtn','lt2Btn','life2Btn','voiceBtn','keyHint','shareActions'],i,n; /* 按原始 DOM 顺序记录，还原时倒序插回 */
  for(i=0;i<ids.length;i++){ n=g(ids[i]); if(n&&n.parentNode) ROWBACK.push([n,n.parentNode,n.nextSibling]); }
  }
  function restore(){ /* 竖屏：把按钮按原顺序放回原来的地方（先各自回到原父节点，再各自插回原来的位置） */
@@ -25803,7 +26664,7 @@ try{
  if(document.addEventListener) document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
  /* 点「第二世／成就／图鉴」后先把「更多」收起，免得浮层压住成就/图鉴浮层 */
  var mb0=g('moreBody');
- if(mb0 && mb0.addEventListener) mb0.addEventListener('click', function(e){ var t=e.target; if(t&&((t.id==='life2Btn'&&!LIFE2_CONFIRM_AT)||t.id==='achvBtn'||t.id==='dexBtn'||t.id==='lt2Btn')) close(); });
+ if(mb0 && mb0.addEventListener) mb0.addEventListener('click', function(e){ var t=e.target; if(t&&((t.id==='life2Btn'&&!LIFE2_CONFIRM_AT)||t.id==='achvBtn'||t.id==='dexBtn'||t.id==='livesBtn'||t.id==='lt2Btn')) close(); });
  if(window.addEventListener){ window.addEventListener('resize', apply); window.addEventListener('orientationchange', apply); }
  try{ if(window.matchMedia && window.matchMedia(LSQ).addEventListener) window.matchMedia(LSQ).addEventListener('change', apply); }catch(e){}
  apply();
