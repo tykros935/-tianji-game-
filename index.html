@@ -89,26 +89,9 @@ html,body{max-width:100%;overflow-x:hidden}body{-webkit-tap-highlight-color:tran
 .moveTypeTag.control{color:#8E44AD;background:rgba(142,68,173,.10)}
 .moveTypeTag.buff{color:#239B56;background:rgba(35,155,86,.10)}
 #pTitle{text-align:center;font-weight:800;letter-spacing:2px;color:#6B6455;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:6px}
-.pRow{display:flex;gap:6px;border-radius:6px;transition:background .25s ease,box-shadow .25s ease}
+.pRow{display:flex;gap:6px;border-radius:6px}
 .pRow b{flex:none;color:#161616;font-weight:700}
 .pRow span{color:#5A5548;word-break:break-all}
-.pAttrNote{display:block;margin-top:2px;color:#8A8375;font-size:10px;line-height:1.45;word-break:normal}
-/* 属性变化高亮：观众能立刻看出哪一项刚变了 */
-.pRow.changed{
-  background:rgba(168,123,31,.14);
-  box-shadow:inset 3px 0 0 #C79A2E;
-  animation:pRowFlash 1.6s ease-out 1;
-}
-.pRow.changed b{color:#8A6D1F}
-.pRow.changed span{color:#5A4A20;font-weight:700}
-@keyframes pRowFlash{
-  0%{background:rgba(232,197,106,.38);box-shadow:inset 3px 0 0 #E8C56A,0 0 12px rgba(232,197,106,.35)}
-  55%{background:rgba(168,123,31,.16);box-shadow:inset 3px 0 0 #C79A2E}
-  100%{background:rgba(168,123,31,.10);box-shadow:inset 3px 0 0 rgba(199,154,46,.7)}
-}
-@media (prefers-reduced-motion:reduce){
-  .pRow.changed{animation:none}
-}
 #logPanel{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:10px;min-height:100px;max-height:38vh;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:14px;line-height:1.8}
 .logLine{word-break:break-all;overflow-wrap:anywhere;padding:2px 0}
 .logLine.good{color:#1E7F4F}.logLine.bad{color:#B4372F}.logLine.gold{color:#A87B1F;font-weight:700}
@@ -698,21 +681,6 @@ html.perf-low #logCard{
 .theme-star #pTitle{color:var(--gold);border-bottom-color:rgba(212,175,55,.22)}
 .theme-star .pRow b{color:var(--ink)}
 .theme-star .pRow span{color:var(--faint)}
-.theme-star .pRow.changed{
-  background:rgba(212,175,55,.14);
-  box-shadow:inset 3px 0 0 var(--gold-hi);
-  animation:pRowFlashStar 1.6s ease-out 1;
-}
-.theme-star .pRow.changed b{color:var(--gold-hi)}
-.theme-star .pRow.changed span{color:#F0E7D6;font-weight:700}
-@keyframes pRowFlashStar{
-  0%{background:rgba(232,197,106,.32);box-shadow:inset 3px 0 0 #E8C56A,0 0 14px rgba(232,197,106,.4)}
-  55%{background:rgba(212,175,55,.16);box-shadow:inset 3px 0 0 var(--gold-hi)}
-  100%{background:rgba(212,175,55,.10);box-shadow:inset 3px 0 0 rgba(232,197,106,.65)}
-}
-@media (prefers-reduced-motion:reduce){
-  .theme-star .pRow.changed{animation:none}
-}
 .theme-star .logLine{color:var(--ink)}
 .theme-star .logLine.good{color:#7DC4A6}
 .theme-star .logLine.bad{color:#E08A80}
@@ -984,7 +952,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
 
 <div data-page-node-id="06MTSHCl9lMlhPRJB4sDDG" aria-hidden="true" id="bg"></div>
 <div data-page-node-id="q1OWYMl8C4Ivh3yFb5luMb" id="app">
-  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.25</span></div>
+  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.31</span></div>
   <div data-page-node-id="zA4TCOj4tPyemP5tqiqLWv" id="hud"></div>
 <div data-page-node-id="VezGIic3BKOD9HGorTILJx" id="tyRow"><span data-page-node-id="LWCgYCasIDqlVTD1AKoA5A" class="hudLabel"><!--pnid:3osUvEDpzj1CT9pc6L7eT1-->天意</span><span data-page-node-id="nh5ce8RaGqzS8UaAzbu6HU" id="tyNow">—</span></div>
   <div data-page-node-id="NE7Yz09BPRBUh4meKBxH15" id="sayBox" class=""></div>
@@ -1367,7 +1335,7 @@ var $=function(id){
 function $invalidate(id){if(id)delete _domCache[id];else _domCache=Object.create(null);}
 var RNG=Math.random; /* v1.1.2：种子机制已删除，随机源恢复为原生随机 */
 /* 版本号与更新日志（玩家可见）：标题、分享游戏文件、分享战报统一读取此值。 */
-var APP_VER='v3.25'; /* v3.25：骚话轮重做——台词照对手的实际情况出句（用剑/持兵/空手/上回合已败/名号/所属道/原著人物名） */
+var APP_VER='v3.31'; /* v3.31：属性面板精简——去掉强制下移、变化高亮与属性说明 */
 /* v2.45 更新：从十个时代池移除25条重复/空泛遭遇；移除11条时代余烬纯旁白入口；同步清理 ERA_MORTAL_EVENTS、ERA_MORTAL_EXTRA 与 DEX_ERA_EVENTS。 */
 /* v2.47 修正：恢复误删的尊者时代事件；本分支只保留炼天时期凡人事件删减。 */
 /* v2.50 全量归位：炼天时期专属事件全部恢复可玩。
@@ -1399,7 +1367,26 @@ function isReworkEvent(n){
 }
 /* CHANGELOG 结构：{v:版本号, items:[[tag, text], ...]}
    tag：new 新增 / fix 修复 / bal 平衡；v1.92 起累计补齐重构阶段日志。 */
-var CHANGELOG=[ {v:'v3.25',items:[
+var CHANGELOG=[ {v:'v3.31',items:[
+   ['fix','属性变动不再强制把页面滚动到属性面板：竖屏下数值变化不会再把画面拽到页面最底，转盘与叙事始终留在原处。'],
+   ['del','属性面板取消变化行的金色高亮闪烁（左侧金条＋脉冲动画），不再给变动的行打 .changed 标记。'],
+   ['del','属性面板每项下方的小字说明全部移除，只保留「名称＋数值」；各项数值本身、以及「蛊材」栏的「淬境」按钮均不受影响。'],
+   ['doc','版本升至 v3.31；APP_VER、标题版本标签与更新日志同步。']
+ ]}, {v:'v3.30',items:[
+   ['new','重做十一种异人的种族初历：围绕各族真实生活特征设计独立遭遇、选择与结果，不再共用「研习天赋／磨炼身心／寻找旧藏」模板。'],
+   ['new','重做十一种异人的种族传承：以炼坊复盘、魂魄沉眠、泪冰封存、风道推演、潮汐传承、旧档校勘、蛋晶维护、图腾记忆、灵植生态、共生菌圃与龙人旧档为核心，加入对应门槛与失败代价。'],
+   ['new','扩写异人来使与异人猎场：加入多阶段谈判、边界协商、伤者救援和足迹辨析；明确异人并非单一阵营，也不把所有异人写成猎物。'],
+   ['new','重做雪民村落·借宿与鲛人湾·鲛人泪：事件围绕泪冰、迁徙记忆、寒地生存、潮汐回流和巡潮者展开，选择结果不再只是泛用道缘或蛊材。'],
+   ['bal','异人剧情奖励改为按具体行动结算，加入失败、代价与无即时收益的选择；不以大量境界提升填充种族特色。'],
+   ['fix','同步保留种族初历、种族传承、异人猎场及区域事件的图鉴入口；版本号、标题与分享信息统一为 v3.30。']
+  ]}, {v:'v3.29',items:[
+   ['new','与方源的因果会影响他本人：忌惮时暗线会绕开或收紧，截过仙胎后他会把你算进必处理的一栏；再遇时的选项和口气也会不同。'],
+   ['new','本世总览可查看与方源的当前关系、本局结下的因果，以及他现在对你的态度。']
+  ]}, {v:'v3.27',items:[
+   ['new','与方源的关系按因果推进：擦过机缘、交过手、击退过他、截断仙胎，档位不同，他看你的方式也不同。']
+  ]}, {v:'v3.26',items:[
+   ['new','炼天第二世里，修为上来之后旁人的口气会变；和方源有过因果时，商队、交涉里也会听出风声。']
+  ]}, {v:'v3.25',items:[
    ['new','骚话轮重做：台词不再只看我方流派，改为照对手的实际情况出句——对手本回合真的用剑／持兵／空手、上一回合已经败在你手上、问得出名号、所属的道、本世履历里出现过的原著人物名，各有各的句子；条件对不上的句子一句都不会出现，实在没有可说的只走通用压迫句。共 82 句（亚仙尊 30／尊者 30／蛊仙 22），每句自带适用条件，先筛条件再随机。'],
    ['bal','触发与结算不变：我方已至亚仙尊及以上（S.flags.ya／已称尊／S.lv≥8.5）、对手仍在其下（lvOfAnchor(eT)<8.5）时，胜负盘「我方获胜／我方压制」那一格换成这句台词，先完整播报，再照原权重与原概率走原判定与数值结算。'],
    ['fix','抽句会多消耗 1～3 个随机数（v3.23 没有这一层），之后晃到的随机与原来略有不同；判定顺序、权重计算、结算内容一律不变。'],
@@ -2739,18 +2726,20 @@ var RACE_DESC={
  '雪民':'十大先天异人之一，天生冰雪道道痕，常居严寒之地。',
  '羽民':'十大先天异人之一，背生双翼，天生云道道痕，崇尚自由。',
  '鲛人':'十大先天异人之一，人身鱼尾，天生水道道痕，擅长海中生存与歌声。',
- '墨人':'十大先天异人之一，出身书山一脉，天生智道道痕。',
- '蛋人':'十大先天异人之一，体型幼小，胸膛内嵌生命之蛋。',
+ '墨人':'十大先天异人之一，出身书山一脉，具有信道道痕优势；书山传承与知识积累不等同于智道天赋。',
+ '蛋人':'十大先天异人之一，体型幼小，胸膛内嵌生命之蛋，具有宇道优势。',
  '兽人':'十大先天异人之一，天生变化道道痕；陆上部族后世近乎灭绝，东海尚有水生支系。',
  '小人':'十大先天异人之一，体型微小，天生木道道痕，擅长培育植株。',
  '菇人':'十大先天异人之一，天生毒道道痕，常见于南疆。',
  '龙人':'龙公以人族为基础创造的后天异人，天生奴道道痕；本游戏仅在炼天时代开放。'
 };
+/* 天生道痕：主天赋与次要道痕分开，避免把「少量金道」与石人的土道优势等量齐观。 */
 var RACE_SCHOOL={
- '毛民':['炼道'],'石人':['土道','金道'],'雪民':['冰雪道'],'羽民':['云道'],
- '鲛人':['水道','音道'],'墨人':['智道'],'兽人':['变化道'],'小人':['木道'],
+ '毛民':['炼道'],'石人':['土道'],'雪民':['冰雪道'],'羽民':['云道'],
+ '鲛人':['水道'],'墨人':['信道'],'蛋人':['宇道'],'兽人':['变化道'],'小人':['木道'],
  '菇人':['毒道'],'龙人':['奴道']
 };
+var RACE_SCHOOL_SECONDARY={'石人':['金道']};
 /* ══ v2.50 原著校正：异人寿命与人族分开计 ══════════════════════════════
 原著依据（全本比对）：
 · 人族：平均寿命一百岁，无灾无病最多活到一百岁；蛊师修行提升境界对寿元无直接帮助。
@@ -2788,15 +2777,36 @@ var RACE_MORTAL_EVENT={
 };
 var RACE_TRAVEL_WEIGHT={'人族':10,'毛民':16,'石人':13,'雪民':14,'羽民':12,'鲛人':15,'墨人':16,'蛋人':10,'兽人':8,'小人':13,'菇人':13,'龙人':15};
 function raceRegionAdjust(secs,race){
+ /* 五域人族长期主导；异人有各自的传统栖地，同时黑白两天及各类洞天是重要避居空间。
+    这些是游戏抽取倾向，不是原著人口比例，也不表示某族只能生活在某一域。 */
  var mul={
-  '毛民':{'北原':1.8,'西漠':1.6,'洞天福地':1.4},'石人':{'北原':1.8,'洞天福地':1.6},
-  '雪民':{'北原':3.2,'洞天福地':1.4},'羽民':{'西漠':2.0,'中洲':1.5,'洞天福地':1.3},
-  '鲛人':{'东海':5.0},'墨人':{'中洲':1.8,'西漠':1.4,'洞天福地':1.4},
-  '蛋人':{'洞天福地':1.4},'兽人':{'东海':4.0},'小人':{'洞天福地':2.0,'南疆':1.3},
-  '菇人':{'南疆':3.5},'龙人':{'中洲':3.0,'洞天福地':1.4}
+  '毛民':{'北原':1.35,'西漠':1.35,'洞天福地':2.1},
+  '石人':{'北原':2.0,'洞天福地':1.8},
+  '雪民':{'北原':3.0,'洞天福地':1.8},
+  '羽民':{'西漠':2.0,'中洲':1.25,'洞天福地':1.8},
+  '鲛人':{'东海':4.5,'洞天福地':1.5},
+  '墨人':{'西漠':1.8,'中洲':1.25,'洞天福地':1.8},
+  '蛋人':{'洞天福地':2.4},
+  '兽人':{'东海':3.5,'洞天福地':1.4},
+  '小人':{'南疆':1.35,'洞天福地':2.2},
+  '菇人':{'南疆':3.0,'洞天福地':1.5},
+  '龙人':{'中洲':2.0,'洞天福地':1.5}
  }[race]||{};
  return secs.map(function(x){return [x[0],x[1]*(mul[x[0]]||1),x[2],x[3]];});
 }
+var RACE_HOMELANDS={
+ '毛民':['北原','西漠','洞天福地'],
+ '石人':['北原','洞天福地'],
+ '雪民':['北原','洞天福地'],
+ '羽民':['西漠','洞天福地'],
+ '鲛人':['东海'],
+ '墨人':['西漠','洞天福地'],
+ '蛋人':['洞天福地'],
+ '兽人':['东海','洞天福地'],
+ '小人':['南疆','洞天福地'],
+ '菇人':['南疆','洞天福地'],
+ '龙人':['中洲','洞天福地']
+};
 function raceBirthOptions(race,region){
  if(race==='人族')return null;
  var home={
@@ -2804,10 +2814,36 @@ function raceBirthOptions(race,region){
   '鲛人':'鲛人海底聚落','墨人':'墨人城聚落','蛋人':'蛋人聚落','兽人':'兽人遗族聚落',
   '小人':'小人花谷聚落','菇人':'菇人菌圃聚落','龙人':'龙人族聚落'
  }[race]||'异人聚落';
- return [[region+'·'+home,70],['洞天福地·'+race+'聚落',20],['五域异人混居地',10]];
+ var fav=RACE_HOMELANDS[race]||[],isFav=fav.indexOf(region)>=0;
+ if(region==='洞天福地'){
+  return [['洞天福地·'+race+'聚落',55],['黑白两天·异人洞天聚落',30],['人族洞天内的附属异人聚落',15]];
+ }
+ if(isFav){
+  return [[region+'·'+home,50],['洞天福地·'+race+'聚落',30],['隐秘的'+race+'聚落',20]];
+ }
+ /* 非传统栖地不再默认出现一个公开、稳定的本族大聚落；以隐居、依附或被豢养的处境呈现。 */
+ return [['人族势力边缘·隐秘异人聚落',45],['洞天福地·'+race+'聚落',35],['依附人族势力的异人聚居地',20]];
 }
 function raceSchoolFactor(race,school){
- var a=RACE_SCHOOL[race]||[];return a.indexOf(school)>=0?3.2:1;
+ var a=RACE_SCHOOL[race]||[],b=RACE_SCHOOL_SECONDARY[race]||[];
+ if(a.indexOf(school)>=0)return 3.2;
+ if(b.indexOf(school)>=0)return 1.45;
+ return 1;
+}
+function raceEraEnvironmentText(race,era,region,birth,life){
+ var text='';
+ if(era===0){
+  text='元始之世，人族尚未成为五域主流，异人强族仍占据重要地位；人族修行者反而要在异族势力的夹缝中求存。';
+ }else if(era===10){
+  text='炼天之世，你降生时宿命蛊尚未被毁，五域仍由人族超级势力主导；异人在五域多处于弱势，常需隐居、依附强者或迁往边缘地带。黑白两天及各类洞天则保存着不少异人族群与蛊仙力量。宿命蛊被毁后，异人联盟才获得争取更大生存空间的机会，但旧有强弱格局并未立刻消失。';
+ }else{
+  text='人族崛起并长期主导五域后，异人整体生存空间受到挤压；部分族群退居偏远地域、隐秘聚落或洞天福地，也有人遭到驱逐、掠夺与豢养。';
+ }
+ if(region==='洞天福地')text+='你出生在洞天福地一类的隐秘空间，这里是异人保存族群、传承与强者的重要据点之一，但不同洞天的主人和处境并不相同。';
+ else if(era!==0)text+='你所在的是五域地域，周围的人族势力与当地异人聚落关系，将直接影响族群的安全；并非所有异人都能公开建立势力。';
+ if(race==='兽人'&&era>=4)text+='兽人陆上部族已近乎灭绝，你这一支更可能是东海水生遗族或极少数残脉。';
+ if(race==='龙人'&&era===10)text+='龙人是龙公创造的后天异人，族群命运与天庭及龙公的安排紧密相连，不能视作普通先天异人部族。';
+ return text;
 }
 
 /* ── 03 DATA · 公开数据 ─────────────────────────────────────────── */
@@ -2905,11 +2941,12 @@ function stanceEventWeightMul(name){
  return 1;
 }
 function raceGameplayHint(){
- var a=RACE_SCHOOL[S.race]||[];
+ var a=RACE_SCHOOL[S.race]||[],b=RACE_SCHOOL_SECONDARY[S.race]||[];
  var parts=[];
  if(raceIsAlien())parts.push('寿元档：'+raceLifeInfo().tier);
- if(a.length)parts.push('对应流派择派权重×3.2（'+a.join('、')+'）');
- if(raceIsAlien())parts.push('影响出生地域权重，并有本族初历与种族传承');
+ if(a.length)parts.push('主天赋流派择派权重×3.2（'+a.join('、')+'）');
+ if(b.length)parts.push('次要道痕倾向×1.45（'+b.join('、')+'）');
+ if(raceIsAlien())parts.push('影响出生地域与聚落抽取，并有本族初历与种族传承');
  else parts.push('人族无额外种族流派加权');
  return parts.join('；');
 }
@@ -3497,6 +3534,17 @@ var LT2_TRIGGER_RULES=[
  {n:'义天山大战',when:function(){return isLT2()&&lt2AnchorIndex()===2&&!S.flags.yiTianBattleFailed&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成')&&!hasMark('至尊仙胎·玩家');}},
  {n:'仙胎·吞窍蓄势',when:function(){return S.flags.supreme&&Math.floor(S.lv)>=6&&!hasMark('仙胎·吞窍蓄势');}},
  {n:'仙胎·战前布子',when:function(){return S.flags.supreme&&Math.floor(S.lv)>=7&&!hasMark('仙胎·战前布子');}},
+ /* v3.29：方源追杀——因果够深才会进触发盘，各一次 */
+ {n:'方源·暗线收紧',when:function(){
+   if(!isLT2()||hasMark('方源·暗线收紧')||Math.floor(S.lv)<6)return false;
+   var t=typeof lt2FangyuanTag==='function'?lt2FangyuanTag():'none';
+   return t==='enemy'||t==='rival'||!!(S.flags&&(S.flags.fyDefeated||S.flags.fyWary));
+ }},
+ {n:'方源·截道追杀',when:function(){
+   if(!isLT2()||hasMark('方源·截道追杀')||Math.floor(S.lv)<6)return false;
+   var t=typeof lt2FangyuanTag==='function'?lt2FangyuanTag():'none';
+   return t==='fetus'||!!(S.flags&&S.flags.supreme);
+ }},
  {n:'龙宫仙蛊屋·梦境暗潮',when:function(){return S.race==='龙人'&&S.lv>=8&&!S.flags.fateWarComplete&&!S.flags.dragonPalaceClaimed&&!hasMark('龙宫仙蛊屋·梦境暗潮已探');}},
  {n:'兽灾洞天·百兽化身',when:function(){return S.flags.fateWarComplete&&S.lv>=7&&!hasMark('兽灾洞天·百兽化身已历');}},
  {n:'观星台',when:function(){return hasZhiXing()&&!hasMark('观星台');}},
@@ -3628,6 +3676,216 @@ function ensureLT2State(){
  if(!st.daoAwards)st.daoAwards={};
  if(!st.daoDeep)st.daoDeep={};
  return st;
+}
+/* v3.26 炼天第二世·旁人观感 + 世界反应
+   文案短冷；六转后交涉口气/天庭选项会变；与方源交手/夺胎会改变旁人怎么提你。 */
+var LT2_STAND_TIERS=[
+ {id:0,name:'凡人',minLv:0,note:'还轮不到别人记你的名字。',up:''},
+ {id:1,name:'五转',minLv:5,note:'凡人里已是顶尖。再往上，便是仙凡之隔。',up:'五转巅峰。凡人能走的路，到此为止。'},
+ {id:2,name:'蛊仙',minLv:6,note:'已是蛊仙。与凡人之间，隔了一道天堑。',up:'六转成仙。天劫一过，你走的便是另一条路了。'},
+ {id:3,name:'七转',minLv:7,note:'七转蛊仙。这一域的人，要重新估量你。',up:'七转。名头传开之处，杀机也会跟着来。'},
+ {id:4,name:'八转',minLv:8,note:'八转大能。五域之中，已少有人敢小看。',up:'八转。这一步跨出去，侧目的就不止一域了。'},
+ {id:5,name:'亚仙尊',minLv:8.5,note:'亚仙尊之姿。方源看你，也得掂量胜负。',up:'八转巅峰，叠上准无上的道行——亚仙尊！你终于有了被真正强者正视的资格。'},
+ {id:6,name:'可争尊',minLv:9,note:'已有争一尊的资格。',up:'九转在望。棋盘上，开始有你落子的位置。'}
+];
+function lt2StandingTier(){
+ if(typeof isLT2!=='function'||!isLT2())return null;
+ var lv=Number(S.lv)||0,tier=LT2_STAND_TIERS[0],i;
+ for(i=0;i<LT2_STAND_TIERS.length;i++)if(lv+1e-9>=LT2_STAND_TIERS[i].minLv)tier=LT2_STAND_TIERS[i];
+ var id=tier.id;
+ if(S.flags&&S.flags.ya)id=Math.max(id,5);
+ if(S.flags&&S.flags.becameZun)id=Math.max(id,6);
+ if(S.flags&&S.flags.supreme)id=Math.max(id,Math.min(5,id+1));
+ if(typeof hasMark==='function'){
+  if(hasMark('击败方源')||hasMark('方源战·胜')||hasMark('正面击退方源')||hasMark('方源暂避锋芒'))id=Math.min(6,id+1);
+ }
+ var fyWins=Number((S.flags&&S.flags.fyWins)||0)+Number((S.flags&&S.flags.fangyuanWins)||0);
+ if(fyWins>=2)id=Math.min(6,Math.max(id,4)+1);
+ else if(fyWins>=1)id=Math.min(6,id+1);
+ if(lv>=9)id=Math.max(id,6);
+ else if(lv>=8.5||(S.flags&&S.flags.ya))id=Math.max(id,5);
+ else if(lv>=8)id=Math.max(id,4);
+ return LT2_STAND_TIERS[Math.min(LT2_STAND_TIERS.length-1,id)];
+}
+function lt2StandingNote(){var t=lt2StandingTier();return t?t.note:'';}
+/* 与方源的关系标签：影响旁人提你时的口气，不改战斗数值 */
+/* 与方源的因果阶梯（只读推导 + 写入记录）
+   none → footprint（抢过他路上的东西）→ noticed（他开始留意）→
+   rival（交过手）→ enemy（击退过/多次交手）→ fetus（截断仙胎）
+   各事件用 lt2RecordFangyuanCausal 记账，旁人传闻与开场对白都读这一套。 */
+function lt2FangyuanCausalState(){
+ if(typeof isLT2!=='function'||!isLT2())return null;
+ var f=S.flags||{}, st=(typeof ensureLT2State==='function'?ensureLT2State():null)||{};
+ var fy=st.fyCausal||{};
+ var fyWins=Number(f.fyWins||0)+Number(f.fangyuanWins||0)+Number(fy.wins||0);
+ var fights=Number(fy.fights||0)+fyWins;
+ var hm=typeof hasMark==='function'?hasMark:function(){return false;};
+ /* 截胎：最深因果 */
+ if(f.supreme||hm('至尊仙胎·玩家')||hm('至尊仙胎')||fy.fetus){
+  return {id:'fetus',name:'截断仙胎',
+   line:'仙胎在你手里。他眼里只剩杀意。',
+   rumor:'有人压低声音：你从古月方源手里截过至尊仙胎。',
+   note:'成尊最直的路被你截断。这不是恩怨，是死结。'};
+ }
+ /* 击退 / 多次交手 */
+ if(f.fyDefeated||f.fyWary||hm('方源战·胜')||hm('压制方源')||hm('正面击退方源')||hm('方源暂避锋芒')||hm('击败方源')||fyWins>=1||fy.enemy){
+  return {id:'enemy',name:'击退过他',
+   line:fyWins>=2||(fy.wins||0)>=2?'「又是你。」话音未落，人已动了。':'他记得塔下那一战。这一次，不会再留手。',
+   rumor:'有人避开你的目光：你和古月方源不止交过一次手。',
+   note:'他没死，只是退开。此后衡量你时，会多留一分忌惮。'};
+ }
+ /* 交过手（含败退） */
+ if(fights>=1||hm('与方源交手')||hm('正面迎战方源')||hm('方源战·重伤败退')||hm('方源战·险死还生')||fy.rival){
+  return {id:'rival',name:'交过手',
+   line:'他记得你。刀光过处，不会再认错人。',
+   rumor:'有人私下提过：你跟古月方源动过手。',
+   note:'无论胜负，名字已经写进他的账本。'};
+ }
+ /* 足迹冲突：狐仙、王庭等资源 */
+ if(f.huxianBlessedLandOwned||hm('狐仙福地·完整认主')||f.zhenyangTowerOwned||f.undefeatedBlessedLandOwned||hm('王庭福地·玩家')||fy.footprint){
+  return {id:'footprint',name:'抢过他路上的东西',
+   line:'他从你身上嗅到一点熟悉的气息——像是被截走过的机缘。',
+   rumor:'有人说，你动过古月方源原定的机缘。',
+   note:'福地、传承、仙蛊——他路上少了的，你捡过。'};
+ }
+ /* 同阶：亚仙尊以上，尚无直接恩怨 */
+ var rank=(lt2StandingTier()||{}).id||0;
+ if(rank>=5||f.ya){
+  return {id:'peer',name:'同阶估量',
+   line:'他看着你，像在衡量胜负。',
+   rumor:'有人把你和古月方源放在同一档里估量。',
+   note:'还没有私仇，但已经值得他正眼看。'};
+ }
+ if(rank>=3){
+  return {id:'noticed',name:'开始留意',
+   line:'他的目光在你身上停了一停。',
+   rumor:'',
+   note:'七转以上的名头，会进他的耳里。'};
+ }
+ return {id:'none',name:'尚无交集',
+  line:'他从你身边走过，连看都没看。',
+  rumor:'',
+  note:'两条线还没有缠上。'};
+}
+function lt2FangyuanTag(){
+ var c=lt2FangyuanCausalState();
+ return c?c.id:'none';
+}
+function lt2FangyuanStanding(){
+ var c=lt2FangyuanCausalState();
+ if(!c)return null;
+ var st=ensureLT2State(),fy=st.fyCausal||{},last=fy.lastKind||'';
+ var line=c.line;
+ /* B：同一档按最近事件微调开场句 */
+ if(c.id==='rival'&&last==='fight')line='他记得上一次。无论那一战谁先退，这一次他都不会认错人。';
+ if(c.id==='enemy'&&last==='win')line='他记得塔下那一战。这一次，他不打算再给你同样的空档。';
+ if(c.id==='fetus'&&last==='fetus')line='仙胎在你手里。他眼里只剩杀意。';
+ return {line:line,name:c.name,note:c.note,rumor:c.rumor};
+}
+/* 事件节点记账：交手/击退/足迹/截胎。可重复调用，只升不降。不在内部递归调用自身。 */
+function lt2RecordFangyuanCausal(kind,source){
+ if(typeof isLT2!=='function'||!isLT2())return null;
+ var st=ensureLT2State();
+ if(!st.fyCausal)st.fyCausal={fights:0,wins:0,footprint:false,rival:false,enemy:false,fetus:false,log:[]};
+ var fy=st.fyCausal,k=String(kind||''),src=String(source||'');
+ if(k==='footprint')fy.footprint=true;
+ if(k==='fight'||k==='rival'){fy.rival=true;fy.fights=Math.max(0,Number(fy.fights)||0)+1;}
+ if(k==='win'||k==='enemy'){fy.rival=true;fy.enemy=true;fy.fights=Math.max(1,Number(fy.fights)||0);fy.wins=Math.max(0,Number(fy.wins)||0)+1;S.flags.fyWins=Math.max(Number(S.flags.fyWins)||0,fy.wins);S.flags.fyDefeated=true;S.flags.fyWary=true;}
+ if(k==='fetus'){fy.fetus=true;fy.enemy=true;fy.rival=true;if(S.flags)S.flags.supreme=S.flags.supreme||true;}
+ fy.lastKind=k;fy.lastSrc=src;
+ fy.log.unshift({k:k,src:src,age:Number(S.age)||0});
+ if(fy.log.length>8)fy.log.length=8;
+ try{if(typeof chr==='function'){
+  if(k==='win'||k==='enemy')chr('方源战·胜');
+  if(k==='fight'||k==='rival')chr('与方源交手');
+  if(k==='fetus')chr('至尊仙胎·玩家');
+  if(k==='footprint')chr('方源足迹·偏移');
+ }}catch(e){}
+ return lt2FangyuanCausalState();
+}
+/* 方源本人的后续行为倾向：是否主动找你、布局是否改口。只改文案与选项权重，不改战斗数值。 */
+function lt2FangyuanBehavior(){
+ var c=typeof lt2FangyuanCausalState==='function'?lt2FangyuanCausalState():null;
+ if(!c)return {id:'none',seek:0,layout:'none',interludeSkip:58,interludeFight:42,act:'',layoutLine:''};
+ var id=c.id;
+ if(id==='fetus')return {id:id,seek:2,layout:'hunt',
+  interludeSkip:28,interludeFight:72,
+  act:'仙胎在你手里。他不会再把你当可绕开的变量。',
+  layoutLine:'方源此后的布局里，多了一条专门针对你的暗线——不是为了报仇那么简单，是为了把路抢回来。'};
+ if(id==='enemy')return {id:id,seek:1,layout:'avoid_edge',
+  interludeSkip:40,interludeFight:60,
+  act:'他吃过你一次正面拦截。再遇时，他会先估你的位置，再决定是否交手。',
+  layoutLine:'方源布下的暗线会刻意绕开你的锋芒，却也会在你伸手抢机缘时，突然收紧。'};
+ if(id==='rival')return {id:id,seek:1,layout:'watch',
+  interludeSkip:48,interludeFight:52,
+  act:'刀光见过一次，他不会认错人。避或战，他都会把你算进棋盘。',
+  layoutLine:'情报网里多了你的名字。不是必杀名单，是「遇到了要多看一眼」的那一栏。'};
+ if(id==='footprint')return {id:id,seek:0,layout:'account',
+  interludeSkip:55,interludeFight:45,
+  act:'你动过他路上的东西。他还未必亲自找你，账已经记下了。',
+  layoutLine:'他会把被截走的机缘从原计划里划掉，另找补口——你的名字，写在「欠一笔」下面。'};
+ if(id==='peer'||id==='noticed')return {id:id,seek:0,layout:'note',
+  interludeSkip:58,interludeFight:42,
+  act:'他还没有把你当成必须处理的对手。',
+  layoutLine:'你的名号进过他的耳里，暂时只是一笔备注。'};
+ return {id:id,seek:0,layout:'none',interludeSkip:58,interludeFight:42,act:'',layoutLine:''};
+}
+function lt2FangyuanCausalLogText(){
+ if(typeof isLT2!=='function'||!isLT2())return '';
+ var st=ensureLT2State(),fy=st.fyCausal,log=(fy&&fy.log)||[];
+ if(!log.length)return '';
+ return log.slice(0,3).map(function(x){return (x.src||x.k)+'（'+x.age+'岁）';}).join('；');
+}
+function lt2HeavenStanding(){
+ if(typeof isLT2!=='function'||!isLT2())return null;
+ var rel=typeof getSocialRelation==='function'?getSocialRelation('faction','天庭'):null;
+ var st=(rel&&rel.status)||'',rank=(lt2StandingTier()||{}).id||0;
+ if(/敌对|通缉|叛|击退|夺阵/.test(st))return {line:'天庭发过你的画像。再入中洲，便是死局。'};
+ if(/客卿|效忠|入庭|依附天庭/.test(st)||(S.flags&&S.flags.heavenGuest))return {line:'客卿能换资源，也能换来束缚。'};
+ if(/合作|协助|助力|守塔|守阵|并肩/.test(st))return {line:'帮过一次，不等于自己人。'};
+ if(/接触|有记录|见过|长河|记录/.test(st)||rank>=2)return {line:'紫薇推演时，会看见你的名字。'};
+ if(rank>=4)return {line:'八转以上，天庭不会不问敌我。'};
+ return {line:'天庭的笔，还没落到你头上。'};
+}
+/* 交涉收束/旁白用：旁人怎么看你（含方源相关传闻） */
+function lt2WorldReactLine(ctx){
+ if(typeof isLT2!=='function'||!isLT2())return '';
+ var rank=(lt2StandingTier()||{}).id||0,ctx=String(ctx||'');
+ var causal=typeof lt2FangyuanCausalState==='function'?lt2FangyuanCausalState():null;
+ var tag=causal?causal.id:(typeof lt2FangyuanTag==='function'?lt2FangyuanTag():'none');
+ var rumor=(causal&&causal.rumor)||'';
+ if(ctx==='heaven'){
+  if(rank>=5)return '对方措辞谨慎，不再拿试探新人的口气跟你说话。'+(rumor?' '+rumor:'');
+  if(rank>=2)return '对方知道你已是蛊仙，语气收了一收。'+(rumor?' '+rumor:'');
+  return rumor||'对方仍把你当可被调度的外围人手。';
+ }
+ if(ctx==='merchant'||ctx==='clan'||ctx==='generic'){
+  if(rank>=4)return '周围人先让开半步，再跟你说话。'+(rumor?' '+rumor:'');
+  if(rank>=2)return '对方称了一声「仙友」，买卖也规矩了许多。'+(rumor?' '+rumor:'');
+  if(rank>=1)return '对方多看了你两眼，却还谈不上敬畏。';
+  return rumor||'';
+ }
+ if(ctx==='character'){
+  if(tag==='fetus'||tag==='enemy')return rumor;
+  if(rank>=2)return '对方明显把你当成同道，而不是随便可呼来喝去的小辈。';
+  return '';
+ }
+ return rumor||'';
+}
+async function lt2StandingCheck(silent){
+ if(typeof isLT2!=='function'||!isLT2())return null;
+ var t=lt2StandingTier();if(!t)return null;
+ var st=ensureLT2State(),prev=st.standingId;
+ if(prev===undefined||prev===null){st.standingId=t.id;st.standingName=t.name;return t;}
+ if(t.id>Number(prev)){
+  st.standingId=t.id;st.standingName=t.name;
+  if(!silent&&t.up){
+   try{if(typeof say==='function')await say(t.up,'gold');if(typeof log==='function')log(t.up,'gold');if(typeof chr==='function')chr(t.name);}catch(e){}
+  }
+  return t;
+ }
+ if(t.id!==Number(prev)){st.standingId=t.id;st.standingName=t.name;}
+ return t;
 }
 function lt2GuSlots(lv){
  lv=Math.floor(Number(lv)||0);
@@ -4222,7 +4480,7 @@ var LIFE_GATE = [
 '红莲石莲岛·真传争夺',
  /* v1.55：第一世不得绕过抽取池，直接触发第二世原著主线历练或至尊仙胎专属历练。 */
  
- '仙胎·吞窍蓄势','仙胎·战前布子',
+ '仙胎·吞窍蓄势','仙胎·战前布子','方源·暗线收紧','方源·截道追杀',
  '逆流河历练','仙蛊拍卖会','义天山大战','三叉山大战','超级蛊阵争夺战',
  '龙鲸·悔蛊','光阴长河探索','东方长凡夺舍','梦境探索',
  '繁星洞天·星宿梦境','琅琊福地·炼炉',
@@ -4370,6 +4628,8 @@ var MORTAL_SCENES={
 
 MORTAL_SCENES['蛤蟆商队'].variants=[
  {cond:function(){return hasMark('商心慈同盟');},text:{opening:'商队刚在山寨外落脚，便有人认出了你身上的商家信物。领队没有声张，只让一名侍从递来一张写着暗记的货单。',context:'商家旧盟让你少了几分盘问，却没有替你免去辨货的责任。摊上既有常见蛊材，也有来历不明的原石，真假仍要自己判断。'}},
+ {cond:function(){return (typeof isLT2==='function'&&isLT2()&&typeof lt2FangyuanTag==='function'&&(lt2FangyuanTag()==='fetus'||lt2FangyuanTag()==='enemy'));},text:{opening:'商队落脚时，领队先是一愣，随即压低嗓子招呼伙计把好货收一收。有人认出你——或至少听过你和古月方源的那段因果。',context:'买卖还能做，只是眼神躲闪。没人敢在你面前叫价太凶，也没人敢问你和方源之间到底如何。'}},
+ {cond:function(){return S.lv>=8;},text:{opening:'山寨外支起商帐。摊主远远望见你，先收了嬉笑，再把人往两边让。八转大能过市，叫卖声也矮了半截。',context:'货还能看，价却更老实。有人想巴结，有人只想你快点走——免得强者一不高兴，整支商队都担不起。'}},
  {cond:function(){return S.lv>=6;},text:{opening:'山寨外支起一顶顶商帐。驼兽与巨型蛊虫拖着货箱入场；摊主远远看见你的仙身修为，原本热络的叫卖声忽然低了几分。',context:'老手仍在掂量原石，但更多人开始留意你的反应。商队不敢轻易招惹蛊仙，偶尔也会把压箱底的货物摆到你面前试探。'}}
 ];
 MORTAL_SCENES['野地采蛊'].variants=[
@@ -5375,7 +5635,7 @@ var KEY_TRIAL_ERA={
  '红莲石莲岛·真传争夺':{eras:[10]},
  
  
- '仙胎·吞窍蓄势':{eras:[10]},'仙胎·战前布子':{eras:[10]},
+ '仙胎·吞窍蓄势':{eras:[10]},'仙胎·战前布子':{eras:[10]},'方源·暗线收紧':{eras:[10]},'方源·截道追杀':{eras:[10]},
  '宿命大战':{eras:[10]}
 };
 /* v2.36：升仙后事件双盘分类。
@@ -7106,6 +7366,16 @@ function socialMemoryAside(name){
  else if(S.eraIdx===10&&/长生天|北原|劫运坛|冰塞川/.test(name)&&getSocialRelation('faction','长生天')){key='longevity:'+name;line='长生天方面记得你此前的往来：'+((getSocialRelation('faction','长生天')||{}).status||'接触')+'。';}
  else if(isSecondLife()&&/影宗|紫山|影无邪/.test(name)&&getSocialRelation('faction','影宗')){key='shadow:'+name;line='影宗残部对你的旧印象是：'+((getSocialRelation('faction','影宗')||{}).status||'接触')+'。';}
  else if(isSecondLife()&&/南疆|西漠|东海|五域/.test(name)&&getSocialRelation('faction','五域势力')){key='five:'+name;line='五域势力仍记得你此前的参与：'+((getSocialRelation('faction','五域势力')||{}).status||'接触')+'。';}
+ /* v3.26：炼天第二世补一句旁人反应（修为节点 + 与方源关系），不改既有关系状态句 */
+ if(typeof isLT2==='function'&&isLT2()&&typeof lt2WorldReactLine==='function'){
+  var _rx='';
+  if(/天庭|紫薇/.test(name))_rx=lt2WorldReactLine('heaven');
+  else if(/商家|商城|商队|蛤蟆|坊市|交易/.test(name))_rx=lt2WorldReactLine('merchant');
+  else if(/族|青茅|古月|白家|熊家/.test(name))_rx=lt2WorldReactLine('clan');
+  else if(key&&key.indexOf('bing:')===0||key&&key.indexOf('qingshu:')===0||key&&key.indexOf('fang:')===0||key&&key.indexOf('shang:')===0)_rx=lt2WorldReactLine('character');
+  else _rx=lt2WorldReactLine('generic');
+  if(_rx)line=(line?line+' ':'')+_rx;
+ }
  if(line){if(m.asideShown['aside:'+key])return Promise.resolve();m.asideShown['aside:'+key]=true;EVENT_PRESENCE_SHOWN=true;return say(line,'sys');}
  return Promise.resolve();
 }
@@ -7160,6 +7430,19 @@ async function socialMemoryChoice(name){
        status==='协助'?[['继续协助人道防线',40],['要求交换更完整情报',35],['声明此后只旁观',25]]:
        status==='情报交换'?[['续换战场情报',40],['要求对等开放线索',35],['停止情报往来',25]]:
        [['表明曾经接触',40],['要求先说明来意',35],['保持旁观',25]];
+  /* v3.26：六转后默认口风不同；八转/亚仙尊更敢谈对等；与方源有恩怨时多一条自保/撇清 */
+  if(typeof isLT2==='function'&&isLT2()&&typeof lt2StandingTier==='function'){
+   var _hr=(lt2StandingTier()||{}).id||0,_htag=typeof lt2FangyuanTag==='function'?lt2FangyuanTag():'none';
+   if(status!=='战后观察'&&status!=='战后重整'&&status!=='协助'&&status!=='情报交换'){
+    if(_hr>=5)opts=[['以对等身份谈利害',42],['要求天庭先亮底牌',33],['不接招，只旁观',25]];
+    else if(_hr>=2)opts=[['以蛊仙身份说明来意',42],['要求对等交换消息',33],['保持旁观',25]];
+   }
+   if(_htag==='fetus'||_htag==='enemy'||_htag==='rival'){
+    opts=opts.slice(0);
+    opts.splice(1,0,['撇清与古月方源的因果',28]);
+    /* 权重略作归一：不追求精确 100，optW 可吃非归一 */
+   }
+  }
  }else if(S.eraIdx===10&&getSocialRelation('faction','长生天')&&/长生天|北原|劫运坛|冰塞川/.test(name)){
   kind='faction';target='长生天';relation=getSocialRelation('faction',target);status=(relation&&relation.status)||'接触';title='旧账·长生天交涉';
   opts=status==='战后观察'?[['追问北原各部重整情况',40],['核实冰塞川追查黑楼兰的线索',35],['只收消息，不参与合纵',25]]:
@@ -7204,11 +7487,13 @@ async function socialMemoryChoice(name){
   if(relation.history.indexOf('重逢·'+name)<0)relation.history.push('重逢·'+name);
   if(relation.history.length>12)relation.history.shift();
   await say('旧识之间的话没有改变既有因果，却让你们对彼此此刻的态度有了新的判断。','sys');
+  try{if(typeof isLT2==='function'&&isLT2()&&typeof lt2WorldReactLine==='function'){var _cr=lt2WorldReactLine('character');if(_cr)await say(_cr,'sys');}}catch(e){}
  }else{
   var rel=opts[idx]?opts[idx][0]:'保持观望';
   relation=getSocialRelation('faction',target)||setSocialRelation('faction',target,status,name);
   relation.lastResponse=rel;relation.lastResponseAge=S.age;relation.lastResponseSource=name;
   await say('这次交涉留下新的往来记录，但不等于结盟、臣属或永久承诺。','sys');
+  try{if(typeof isLT2==='function'&&isLT2()&&typeof lt2WorldReactLine==='function'){var _fr=lt2WorldReactLine(target==='天庭'?'heaven':'generic');if(_fr)await say(_fr,'sys');}}catch(e){}
  }
  return true;
 }
@@ -7297,19 +7582,15 @@ function hud(){
   ['道心',S.flags.gotT?TAL_ORD[S.dhIdx]:'—'],['资质',S.flags.gotApt?aptName():'—']];
  $('hud').innerHTML=h.map(function(x){return '<span class="hudItem"><span class="hudLabel">'+x[0]+'</span><span class="hudVal">'+x[1]+'</span></span>';}).join('');
 }
-/* 属性变化高亮：记录上一次面板各字段文本，变了的行打 .changed */
-var _prevPanelVals={};
 function panelHTML(){
  var marks=S.marks.length?S.marks.join(' / '):'—';
  var sch=S.schools.map(function(s,i){return s.name+'('+GROUP_N[s.dir]+'·'+REALMS[s.realm]+realmPtsLabel(s)+(i===S.mainIdx?'·主修':'')+')';}).join('、')||'—';
  var mv=S.moves.map(function(m){return combatMoveTagHtml(m)+escHtml(m.name||'无名招式');}).join('、')||'—';
  var dx=(S.deducX==null)?'—':S.deducX;
  var lyn=S.age+'岁 · 出身'+S.region+S.birth+' · '+(S.identity||'')+(S.stance?'·'+S.stance:'');
- function row(k,v,note){
-  var vs=String(v==null?'':v);
-  var changed=(_prevPanelVals[k]!==undefined&&_prevPanelVals[k]!==vs);
-  _prevPanelVals[k]=vs;
-  return '<div class="pRow'+(changed?' changed':'')+'"'+(changed?' data-changed="1"':'')+'><b>'+k+'</b><span>'+v+(note?'<small class="pAttrNote">'+note+'</small>':'')+'</span></div>';
+ function row(k,v){
+  /* v3.30 精简版：不再记录变化、不再打 .changed 高亮、也不再渲染属性下方的说明文字 */
+  return '<div class="pRow"><b>'+k+'</b><span>'+(v==null?'':v)+'</span></div>';
  }
  var attrCap=[1,1,1,2,2,2,3,3,4][Math.max(0,Math.min(8,Number(S.tIdx)||0))];
  var attrDed=[1,1,2,3,3,4,4,5,6][Math.max(0,Math.min(8,Number(S.tIdx)||0))];
@@ -7329,7 +7610,7 @@ function panelHTML(){
   +row('道心',S.flags.gotT?TAL_ORD[S.dhIdx]:'—','影响心境考验与部分关键剧情；道心越高，魔音积累倍率越低（当前 ×'+dhSound.toFixed(2)+'），魔音值增长越慢。')
   +row('道德',S.flags.gotT?morName():'—','影响部分事件的善恶分支、初始立场权重，以及少数关键战的参战选择权重；不会直接增加杀招伤害。')
   +row('空窍资质',S.flags.gotApt?aptName():'—','影响开局蛊师等级与身份生成；十绝体还会影响升仙后的福地品阶，未开窍则止步凡人一生。')
-  +row('等级',S.flags.gotLv?lvName():'—')+row('蛊虫完善度',S.flags.gotLv?(wormName()+'（杀招协同 '+(Math.round((wormCombatFactor()-1)*100)>0?'+':'')+Math.round((wormCombatFactor()-1)*100)+'%）'):'—')
+  +row('等级',S.flags.gotLv?lvName():'—',(isLT2()&&S.flags.gotLv)?lt2StandingNote():undefined)+row('蛊虫完善度',S.flags.gotLv?(wormName()+'（杀招协同 '+(Math.round((wormCombatFactor()-1)*100)>0?'+':'')+Math.round((wormCombatFactor()-1)*100)+'%）'):'—')
   +(Number(S.lv)<6?row('蛊材',guCaiCount()+' 份'+(guCaiCount()>=MORTAL_GUCAI_PER_TEMPER&&guCaiTemperUsed()<MORTAL_GUCAI_TEMPER_MAX&&Number(S.lv)<5.5?' <button type="button" id="guCaiTemperBtn" style="margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid #D9C77A;background:#FFFDF3;color:#8A6D1F;font-size:12px;font-weight:700;cursor:pointer">淬境</button>':'（满3份可淬境）')):'')
   +row('杀招推演','凡'+S.deduc+' / 仙'+dx)
   +(isLT2()?row('仙材',lt2Xiancai()+'（升炼耗材 2/4/6，琅琊炉减1）'):'')
@@ -7352,25 +7633,24 @@ function panelHTML(){
 }
 function renderPanel(){
  dexSyncInheritMarks(); /* v3.22：真传印记同步图鉴 */
+ try{
+  if(typeof lt2StandingTier==='function'&&typeof isLT2==='function'&&isLT2()){
+   var _t=lt2StandingTier(),_st=ensureLT2State(),_prev=_st.standingId;
+   if(_t){
+    if(_prev===undefined||_prev===null){_st.standingId=_t.id;_st.standingName=_t.name;}
+    else if(_t.id>Number(_prev)){
+     _st.standingId=_t.id;_st.standingName=_t.name;
+     if(_t.up){try{log(_t.up,'gold');}catch(e){} try{if(typeof chr==='function')chr(_t.name);}catch(e){}}
+    }else if(_t.id!==Number(_prev)){_st.standingId=_t.id;_st.standingName=_t.name;}
+   }
+  }
+ }catch(e){}
  setStage(S.stage);
  if($('pBody'))$('pBody').innerHTML=panelHTML();
  hud();
  try{var _lb=$('lt2Btn');if(_lb)_lb.style.display=isLT2()?'':'none';}catch(e){}
  try{var _gb=$('guCaiTemperBtn');if(_gb){_gb.onclick=function(e){e.stopPropagation();if(typeof mortalGuCaiTemper==='function'){mortalGuCaiTemper().then(function(){renderPanel();}).catch(function(){});}};}}catch(e){}
- /* 变化行高亮约 2 秒后收回，避免一直亮着；横屏时把第一条变化滚进可视区 */
- try{
-  var pb=$('pBody');if(!pb)return;
-  var ch=pb.querySelectorAll('.pRow.changed');
-  if(ch&&ch.length){
-   try{ch[0].scrollIntoView({block:'nearest',behavior:'smooth'});}catch(_){}
-   setTimeout(function(){
-    try{
-     var list=pb.querySelectorAll('.pRow.changed');
-     for(var i=0;i<list.length;i++)list[i].classList.remove('changed');
-    }catch(_){}
-   },2000);
-  }
- }catch(e){}
+ /* v3.30 精简版：属性变动不再高亮闪烁，也不再强制滚动到属性面板（竖屏不再跳屏） */
 }
 /* v1.3.2：播报面板只保留最近 120 条 DOM 节点，完整履历仍在 LOGS / 履历浮层 */
 var LOG_DOM_MAX=120;
@@ -8411,6 +8691,8 @@ async function fangyuanBossBattle(opts){
  var fyDesc=S.flags.supreme?'八转之威':'亚仙尊之威';
  await say('一道身影自乱军中走出——古月方源（自由残缺变），'+fyDesc+'，EX 才情！','bad');
  if(S.flags.supreme)await say('他本不该止步于此——可那具至尊仙胎体，已经被你抢先一步夺走。','sys');
+ try{if(typeof lt2FangyuanStanding==='function'){var _fyS=lt2FangyuanStanding();if(_fyS&&_fyS.line)await say(_fyS.line,'sys');}}catch(e){}
+ try{if(typeof lt2StandingCheck==='function')await lt2StandingCheck(false);}catch(e){}
  await say(integrated?'此战凶险：正面败落未必当场身死，但生死只在一线之间。':'此战无退路：战败即当场殒落，没有重伤，也没有轻伤。','bad');
  ensureBasicMove();
  S.flags.wjUsed=false; /* v1.0.20 */
@@ -8568,20 +8850,20 @@ async function fangyuanBossBattle(opts){
     await ending('身死道消','天意已尽，方源再度将你斩杀。后续剧情终止。');
    }else if(fyResult===1){
     S.flags.injured=Math.max(S.flags.injured||0,2);S.pctMods-=0.12;spendLife(5);
-    if(integrated){chr('方源战·重伤败退');await say('你重伤败退，被联军拖下战场——方源没有追你，他还有宿命蛊要毁。','bad');return {outcome:'hurt'};}
+    if(integrated){try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('fight','方源战·重伤败退');else chr('方源战·重伤败退');}catch(e){chr('方源战·重伤败退');}await say('你重伤败退，被联军拖下战场——方源没有追你，他还有宿命蛊要毁。','bad');return {outcome:'hurt'};}
     await say('你重伤败退，暂时脱离战场；此局不再触发方源后续战斗。','bad');
     chr('方源战·重伤败退');await ending('重伤退场','你未能胜过方源，重伤之躯已无力再战。');
    }else{
     S.pctMods-=0.06;spendLife(2);
-    if(integrated){chr('方源战·险死还生');await say('你在最后一瞬避开致命处——虽险死还生，却已无力再插手这一战。','bad');return {outcome:'narrow'};}
+    if(integrated){try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('fight','方源战·险死还生');else chr('方源战·险死还生');}catch(e){chr('方源战·险死还生');}await say('你在最后一瞬避开致命处——虽险死还生，却已无力再插手这一战。','bad');return {outcome:'narrow'};}
     await say('你在最后一瞬避开致命处——虽险死还生，却已无力继续争夺宿命。','bad');
     chr('方源战·险死还生');await ending('劫后余生','你侥幸活下，却只能退出宿命大战。');
    }
   }
  }
  if(wins>=2){
-  if(integrated){S.flags.fyDefeated=true;chr('压制方源');await say('方源以自由残缺变重组气机，退入乱军——他没有死，只是暂时退开。宿命蛊仍在塔顶。','gold');return {outcome:'win'};}
-  chr('改变历史');await ending('改变历史','你亲手把五域的走向掰到了另一条路上。');
+  if(integrated){S.flags.fyDefeated=true;S.flags.fyWary=true;try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('win','宿命大战·方源战');else chr('压制方源');}catch(e){chr('压制方源');}await say('方源以自由残缺变重组气机，退入乱军——他没有死，只是暂时退开。宿命蛊仍在塔顶。','gold');try{var _fc=typeof lt2FangyuanCausalState==='function'?lt2FangyuanCausalState():null;if(_fc&&_fc.note)await say(_fc.note,'sys');}catch(e){}return {outcome:'win'};}
+  try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('win','方源决战');}catch(e){}chr('改变历史');await ending('改变历史','你亲手把五域的走向掰到了另一条路上。');
  }
  if(integrated)return {outcome:'lose'};
  await ending('宿命终毁','力竭而败，宿命重归旧轨。');
@@ -9371,12 +9653,12 @@ function applyFateWarHistoricalBranches(){
  if(owned('王庭福地','wangtingBlessedLandOwned')||owned('八十八角真阳楼','zhenyangTowerOwned')){
   setWorldFactionState('北原超级势力','王庭福地/八十八角真阳楼的玩家归属改变北原遗产争夺格局','宿命大战·北原机缘归属偏移','游戏原创历史偏移；具体资产以世界资产账本为准');
   if(owned('王庭福地','wangtingBlessedLandOwned'))setWorldPersonState('黑楼兰','王庭福地完整归属已被玩家改变·原定王庭路线受阻','宿命大战·北原机缘归属偏移','游戏原创历史偏移');
-  if(owned('八十八角真阳楼','zhenyangTowerOwned'))setWorldPersonState('方源','八十八角真阳楼完整本体已归玩家·原定运道机缘路线受阻','宿命大战·北原机缘归属偏移','游戏原创历史偏移');
+  if(owned('八十八角真阳楼','zhenyangTowerOwned'))setWorldPersonState('方源','八十八角真阳楼完整本体已归玩家·原定运道机缘路线受阻','宿命大战·北原机缘归属偏移','游戏原创历史偏移');try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('footprint','真阳楼');}catch(e){}
   lines.push('北原王庭福地或八十八角真阳楼的完整归属已写入本局历史；黑楼兰、方源与北原各部后续争夺必须以实际失去的资产为准。');
  }
  if(owned('不败福地','undefeatedBlessedLandOwned')){
   setWorldFactionState('天庭炼道大会防线','不败福地及完整成功道痕已归玩家·炼道资源布局改变','宿命大战·炼道机缘归属偏移','游戏原创历史偏移；完整福地及成功道痕归属以本局为准');
-  setWorldPersonState('方源','不败福地与完整成功道痕已归玩家·须另寻炼道资源','宿命大战·炼道机缘归属偏移','游戏原创历史偏移');
+  setWorldPersonState('方源','不败福地与完整成功道痕已归玩家·须另寻炼道资源','宿命大战·炼道机缘归属偏移','游戏原创历史偏移');try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('footprint','不败福地');}catch(e){}
   lines.push('不败福地及其中完整成功道痕已归你所有，方源与天庭不能再按原本归属调用这份资源。');
  }
  if(owned('龙宫核心·梦道仙蛊','dragonPalaceCoreGu')){
@@ -9427,6 +9709,9 @@ async function applyFateWarCausality(){
   f.fyWary=true;f.daoYuan=(f.daoYuan||0)+1;
   if(typeof setWorldPersonState==='function')setWorldPersonState('方源','被玩家正面击退·暂避锋芒','宿命大战·方源战','本局结果；方源未死，仍会以更险的布局推进');
   out.push('方源没有忘记塔下那一战——此后他衡量你时，会多留一分忌惮。道缘+1。');
+  try{if(typeof lt2FangyuanBehavior==='function'){var _b=lt2FangyuanBehavior();if(_b.layoutLine)out.push(_b.layoutLine);}}catch(e){}
+ }else if(typeof isLT2==='function'&&isLT2()){
+  try{if(typeof lt2FangyuanBehavior==='function'){var _b2=lt2FangyuanBehavior();if(_b2.id==='fetus'||_b2.id==='rival'||_b2.id==='footprint'){if(_b2.layoutLine)out.push(_b2.layoutLine);if(_b2.act)out.push(_b2.act);}}}catch(e){}
  }
  if(f.fengSaved){
   f.fengAlly=true;f.daoYuan=(f.daoYuan||0)+1;await wormUp(1);
@@ -9500,6 +9785,7 @@ async function fateWarAftermath(){
  var branchEchoes=applyFateWarHistoricalBranches();
  if(branchEchoes.length)await say(branchEchoes.join(''),'sys');
  setStage('宿命大战·战后余波');
+ try{if(typeof isLT2==='function'&&isLT2()&&typeof lt2FangyuanBehavior==='function'){var _fyBeh=lt2FangyuanBehavior();if(_fyBeh&&_fyBeh.layoutLine&&!S.flags.fyDefeated)await say(_fyBeh.layoutLine,'sys');}}catch(e){}
  if(S.flags.supreme){
   await say('宿命蛊碎片映照五域。'+(_dragonSlain?'龙公战死':'龙公重伤退走')+'，天庭元气大伤；紫薇仙子'+( _kills.indexOf('紫薇仙子')>=0?'已被你阵斩':'的处境迅速恶化')+'，秦鼎菱'+( _kills.indexOf('秦鼎菱')>=0?'同样没能走下场':'不得不主持残局')+'。五域界壁消散、地脉贯通——大时代到来。','gold');
   await say('与原轨迹不同：至尊仙胎体在你身上。方源此世少了那具最强容器，仍以分身、盟友与更狠的布局推动棋局，却必须用更多险棋换时间。','sys');
@@ -10309,6 +10595,21 @@ function lt2RenderOverview(){
  var st=ensureLT2State(),age=Number(S.age)||0,rows=[],id;
  function sec(title,body){rows.push('<div class="lt2Sec"><h4>'+title+'</h4>'+body+'</div>');}
  function r(k,v){return '<div class="lt2Row"><b>'+k+'</b><span>'+v+'</span></div>';}
+ try{
+  var _stTier=typeof lt2StandingTier==='function'?lt2StandingTier():null;
+  var _stH=typeof lt2HeavenStanding==='function'?lt2HeavenStanding():null;
+  var _stF=typeof lt2FangyuanStanding==='function'?lt2FangyuanStanding():null;
+  if(_stTier){
+   sec('旁人眼中',
+    r('节点',_stTier.name)+
+    r('观感',_stTier.note)+
+    r('天庭',_stH&&_stH.line?_stH.line:'—')+
+    r('与方源',(_stF&&(_stF.name?('【'+_stF.name+'】 '+(_stF.note||_stF.line||'')):(_stF.line||'')))||'—')+
+    r('本局因果',(typeof lt2FangyuanCausalLogText==='function'&&lt2FangyuanCausalLogText())||'—')+
+    r('他的态度',(typeof lt2FangyuanBehavior==='function'&&(lt2FangyuanBehavior().act||lt2FangyuanBehavior().layoutLine))||'—')
+   );
+  }
+ }catch(e){}
  var nextDizai='—';
  if(S.lv>=6&&st.lastDizaiAge!=null)nextDizai=Math.max(0,10-(age-st.lastDizaiAge))+' 年后';
  var attempts=[];
@@ -10769,7 +11070,7 @@ async function tribulationPromote(){
 /* v2.36.3 调试入口：由 #rework 直达（主界面入口已删除）。
    不走出身与时代流程，初始化一份可结算的临时状态，直接调用重制事件处理器。 */
 async function runReworkDebug(){
- S=newState();RESULT={end:null,bar:0};_prevPanelVals={};rerollInit();syncRerollBtn();
+ S=newState();RESULT={end:null,bar:0};rerollInit();syncRerollBtn();
  S.origin='天外之魔';S.world='现代世界';S.persona='科研怪人';
  S.eraIdx=10;S.fyLife=2;S.race='人族';S.region='南疆';S.birth='青茅山';S.gender='男';S.stance='中立';
  S.lv=8;S.wormIdx=2;S.tIdx=5;S.dhIdx=5;S.morIdx=5;S.aptIdx=2;
@@ -11142,8 +11443,29 @@ async function fwNeutral(){
 /* v2.86：方源战接入——正面迎战为高风险可选。胜则方源不死、暂退（合原著惯性）；
    重伤/险死则退出战场，宿命蛊仍会毁灭；当场身死才终局。 */
 async function fwFangyuanInterlude(ctx){
- var ask=await optW('方源·是否正面迎战',[['避其锋芒，按原定计划行事',58],['正面迎战方源（高风险·可能身死）',42]]);
- if(ask!==1){await say('你没有去挡那道身影——今夜要毁宿命蛊的不止你一个。','sys');return {outcome:'skip'};}
+ var beh=typeof lt2FangyuanBehavior==='function'?lt2FangyuanBehavior():{interludeSkip:58,interludeFight:42,id:'none',act:''};
+ var title='方源·是否正面迎战',opts;
+ if(beh.id==='fetus'){
+  title='方源·截道之仇';
+  opts=[['仍避其锋芒（他未必肯放过）',beh.interludeSkip],['正面迎战——仙胎之仇已结',beh.interludeFight]];
+  if(beh.act)await say(beh.act,'sys');
+ }else if(beh.id==='enemy'){
+  title='方源·再遇';
+  opts=[['暂避锋芒，按原定计划行事',beh.interludeSkip],['再度正面迎战（他已忌惮你）',beh.interludeFight]];
+  if(beh.act)await say(beh.act,'sys');
+ }else if(beh.id==='rival'){
+  opts=[['避其锋芒，按原定计划行事',beh.interludeSkip],['正面迎战方源（刀光见过，他认得你）',beh.interludeFight]];
+ }else if(beh.id==='footprint'){
+  opts=[['避其锋芒，按原定计划行事',beh.interludeSkip],['正面迎战方源（机缘账上有你一笔）',beh.interludeFight]];
+ }else{
+  opts=[['避其锋芒，按原定计划行事',beh.interludeSkip],['正面迎战方源（高风险·可能身死）',beh.interludeFight]];
+ }
+ var ask=await optW(title,opts);
+ if(ask!==1){
+  if(beh.id==='fetus'||beh.id==='enemy')await say('你没有去挡他。可他的气机在乱军里停了一停——像是记下了你避开的方向。','sys');
+  else await say('你没有去挡那道身影——今夜要毁宿命蛊的不止你一个。','sys');
+  return {outcome:'skip'};
+ }
  await say('你逆着溃散的人流，朝古月方源走去。','bad');
  var r=await fangyuanBossBattle({integrated:true,ctx:ctx});
  return r||{outcome:'lose'};
@@ -11321,7 +11643,7 @@ async function runGame(){
    log('读取中途存档：'+((typeof ERAS!=='undefined'&&ERAS[S.eraIdx])||'未知时代')+' · 方源第'+((S.fyLife|0)||1)+'世','sys');
    await say('【继续本局】'+((typeof ERAS!=='undefined'&&ERAS[S.eraIdx])||'')+'，寿元 '+(S.life|0)+'，修为 '+(S.lv||1)+' 转。','gold');
   }else{
-   S=newState();RESULT={end:null,bar:0};_prevPanelVals={};rerollInit();renderPanel();syncRerollBtn();
+   S=newState();RESULT={end:null,bar:0};rerollInit();renderPanel();syncRerollBtn();
    clearRunSave(); /* v2.79：新开一局，丢弃上一局的中途存档 */
   if(AUTO)log('AUTO 模式——春秋蝉不可用；需要逆流请先关 AUTO','sys');
   sayIntro('天圆地方，蛊纳乾坤。一缕天外之意坠入蛊界——此后生死荣辱，皆由命运转盘裁定。','gold');
@@ -11420,6 +11742,9 @@ setStage('出身');
   if(BIRTH_LINK.indexOf(S.birth)>=0){S.flags.link=true;await say(S.birth+'——此地与一位原著要角渊源颇深，你日后的际遇将更为频密。','gold');}
   chr('出身'+S.region+S.birth);
   await say('你在'+S.region+S.birth+'呱呱坠地。');
+  if(S.race!=='人族'){
+   await say(raceEraEnvironmentText(S.race,S.eraIdx,S.region,S.birth,S.fyLife),'sys');
+  }
 
   /* ── 10 STORY · 二 · 基础属性 ─────────────────────────────────────── */
   setStage('基础属性');
@@ -11592,8 +11917,14 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
   if(S.region==='中洲')pool.forEach(function(x){if(x.n==='剑道')x.w=x.w*1.3;});
   var bmap=BIRTH_SCHOOL[S.birth];if(bmap)pool.forEach(function(x){if(bmap.indexOf(x.n)>=0)x.w=x.w*3;});
   var bmap5=BIRTH_SCHOOL5[S.birth];if(bmap5){await say('此地道痕密布——【'+bmap5.join('、')+'】之痕尤重，你修此道的概率远超常人。','gold');pool.forEach(function(x){if(bmap5.indexOf(x.n)>=0)x.w=x.w*5;});}
-  var raceAffinity=RACE_SCHOOL[S.race]||[];
-  if(raceAffinity.length){await say('你的【'+S.race+'】血脉自带道痕倾向——'+raceAffinity.join('、')+'的择派权重提高。','gold');pool.forEach(function(x){x.w=x.w*raceSchoolFactor(S.race,x.n);});}
+  var raceAffinity=RACE_SCHOOL[S.race]||[],raceSecondary=RACE_SCHOOL_SECONDARY[S.race]||[];
+  if(raceAffinity.length||raceSecondary.length){
+   var _raceHint='你的【'+S.race+'】血脉道痕倾向：';
+   if(raceAffinity.length)_raceHint+=raceAffinity.join('、')+'为主天赋（择派权重×3.2）';
+   if(raceSecondary.length)_raceHint+=(raceAffinity.length?'；':'')+raceSecondary.join('、')+'为次要道痕倾向（×1.45）';
+   await say(_raceHint+'。','gold');
+   pool.forEach(function(x){x.w=x.w*raceSchoolFactor(S.race,x.n);});
+  }
   /* v1.14.36：容貌越高，魅情道入池权重越高（EX×3.0 … E×0.7） */
   pool.forEach(function(x){if(x.n==='魅情道')x.w=Math.max(0.1,x.w*lookCharmMul());});
   /* v1.2.7【杀道】抽取条件（2026-10-01 增补）：才情与道心必须均为 EX（序位 8）——
@@ -12056,7 +12387,7 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
   if(S.race==='石人')keyPool.forEach(function(x){if(/地脉|土道|道痕熔炉/.test(x.n))x.w*=1.6;});
   if(S.race==='雪民')keyPool.forEach(function(x){if(/雪人|冰雪|寒/.test(x.n))x.w*=1.8;});
   if(S.race==='鲛人')keyPool.forEach(function(x){if(/东海|龙宫|水道/.test(x.n))x.w*=1.7;});
-  if(S.race==='墨人')keyPool.forEach(function(x){if(/推演|智道|星算/.test(x.n))x.w*=1.6;});
+  if(S.race==='墨人')keyPool.forEach(function(x){if(/信道|书山|信念|誓约/.test(x.n))x.w*=1.6;});
   if(S.race==='兽人')keyPool.forEach(function(x){if(/兽潮|变化|兽骨/.test(x.n))x.w*=1.8;});
   if(S.race==='菇人')keyPool.forEach(function(x){if(/毒|菌/.test(x.n))x.w*=1.8;});
   if(S.race==='小人')keyPool.forEach(function(x){if(/木道|仙植|花谷/.test(x.n))x.w*=1.7;});
@@ -12069,6 +12400,9 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
    if(isSecondLife()){
     if(!hasMark('仙胎·吞窍蓄势')&&Math.floor(S.lv)>=6)keyPool.push({n:'仙胎·吞窍蓄势',w:16,g:function(){return S.flags.supreme&&Math.floor(S.lv)>=6&&!hasMark('仙胎·吞窍蓄势');}});
     if(!hasMark('仙胎·战前布子')&&Math.floor(S.lv)>=7)keyPool.push({n:'仙胎·战前布子',w:15,g:function(){return S.flags.supreme&&Math.floor(S.lv)>=7&&!hasMark('仙胎·战前布子');}});
+    /* v3.29 方源追杀触发：进关键历练池，由 scanTriggerBoards 优先截走 */
+    if(!hasMark('方源·暗线收紧')&&Math.floor(S.lv)>=6)keyPool.push({n:'方源·暗线收紧',w:14,g:function(){var t=typeof lt2FangyuanTag==='function'?lt2FangyuanTag():'none';return (t==='enemy'||t==='rival'||!!(S.flags&&(S.flags.fyDefeated||S.flags.fyWary)))&&!hasMark('方源·暗线收紧')&&Math.floor(S.lv)>=6;}});
+    if(!hasMark('方源·截道追杀')&&Math.floor(S.lv)>=6)keyPool.push({n:'方源·截道追杀',w:18,g:function(){var t=typeof lt2FangyuanTag==='function'?lt2FangyuanTag():'none';return (t==='fetus'||!!(S.flags&&S.flags.supreme))&&!hasMark('方源·截道追杀')&&Math.floor(S.lv)>=6;}});
    }
   }
   /* v2.36：升仙后事件双盘统一抽取。
@@ -13353,29 +13687,89 @@ function isBirthStoryName(name){
  return false;
 }
 async function raceStoryDispatch(name){
- var ev=RACE_MORTAL_EVENT[S.race];
- if(!ev||name!==ev[0]||hasMark('种族初历·'+S.race))return false;
- var desc={
-  '人族':'你在族中旧卷里读到人祖传说。人族并非天生统治五域，今日的秩序是漫长抗争的结果。',
-  '毛民':'毛民工坊炉火不熄，族中长者以炼蛊手法教你辨识仙材与凡材。',
-  '石人':'石人部族在地下沉眠，以魂魄底蕴与土金矿脉维系族群。石人只有纯粹的雄性，族中不见女性个体；老石人沉睡够久、魂魄底蕴积足，便从石中凝出新的族人。你随长者巡看地脉。',
-  '雪民':'雪原夜猎开始，族人采集淚冰并避开雪怪。冰雪道痕在寒风中共鸣。',
-  '羽民':'羽民聚落不愿受外族拘束，你随族人追逐高空云流，见识自由蛊的传闻。',
-  '鲛人':'海底祭歌响起，鲛人以歌声沟通海潮，东海诸族的盟约与争端同时浮现。',
-  '墨人':'书山旧卷残缺不全，墨人长者以智道推演补缀历史，教你从只言片语中找出线索。',
-  '蛋人':'族中长辈展示蛋晶石的形成与保存之法，生命精粹既是族群遗泽，也是珍贵资源。',
-  '兽人':'你接触到兽人遗族的旧俗与变化道传承。后世陆上部族衰亡，东海水生支系仍留有踪迹。',
-  '小人':'方寸之间自有天地。小人族带你辨认灵植与花蜜，木道培育之术细密而精巧。',
-  '菇人':'菌圃毒雾弥漫，菇人长者教你分辨可用菌材与致命毒素，毒道并非只知杀伐。',
-  '龙人':'龙人族中仍流传龙公创造族群的旧事。奴道天赋带来统御之能，也令族群命运与天庭纠葛。'
+ var ev=RACE_MORTAL_EVENT[S.race],r=S.race,c,ok,rate;
+ if(!ev||name!==ev[0]||hasMark('种族初历·'+r))return false;
+ var stories={
+  '毛民':'工坊里两炉蛊同时起火：一炉材料齐全，却因火候失控开始崩解；另一炉缺少主材，老匠人却坚持先救炉。你被允许在一旁做决定。毛民的本事不只是会炼，而是懂得在材料、蛊方与火候之间取舍。',
+  '石人':'地底沉眠的石人长者即将醒转。族人没有催促他，而是围在石室外检查石壳裂纹与魂魄灯火。你第一次明白，石人的成长并非寻常生灵的生老病死：沉眠、魂魄积累与石身变化都关系到族群延续。',
+  '雪民':'暴风雪封住了回村的冰谷，夜猎队却迟迟未归。村中只剩一枚保存着猎队气息的泪冰。长者要你判断该循足迹救人，还是先稳住冰窟里的火种。雪民的泪冰不是随手可采的材料，而是记忆与生存留下的痕迹。',
+  '羽民':'高崖上的聚落准备迁徙。年轻羽民想追随上升气流远行，年长者却担心迁徙会暴露巢地。你受托观察风道、核对旧航标，并给出一条能让族人自行决定的路线。羽民珍视自由，但自由也意味着承担迁徙风险。',
+  '鲛人':'海沟祭场的潮汐突然逆转，负责领唱的鲛人失去方向，整支巡游队被困在回流之间。你必须判断先救人、先稳潮，还是取走祭场边缘的海材。鲛人的歌声维系仪式与族群协作，却不能简单等同于天生音道道痕。',
+  '墨人':'一份从书山带出的旧卷出现两种互相矛盾的抄本。墨人记录者不肯凭印象裁定，要求你沿着印记、传抄次序和见证人逐一核验。书山的知识积累并非每个墨人天生具备，而是需要保存、辨析与传承。',
+  '蛋人':'族中保管的蛋晶出现细微裂纹，里面封存的生命精粹正在流失。长者不许你贸然打碎晶壳，只让你判断是修补封层、转移晶体，还是测量裂纹牵动的空间变化。蛋晶与生命精粹是珍贵遗泽，不能当作随处可取的资源。',
+  '兽人':'一支兽人旧部正在迁徙，队伍里既有坚持旧俗的长者，也有想与周边人族聚落交换物资的年轻人。前方兽群改变了路线，旧图腾标记也已残缺。你需要判断如何带队通过，而不是把所有兽人都看成猎场中的猎物。',
+  '小人':'一场骤雨淹没花谷，地表看似无恙，根系深处却已有灵植窒息。小人族请你进入狭窄根道，辨认哪几处必须先疏通。对巨人而言不起眼的水洼与缝隙，在这里足以改变整个聚落的存亡。',
+  '菇人':'菌圃中出现一圈颜色异常的菌丝，若处理不当，毒雾会顺着地下菌网扩散。菇人长者让你辨认毒源、隔离菌床，并决定是否保留少量样本。毒并非只用于杀伐，也可能是族群防护与药材体系的一部分。',
+  '龙人':'一处旧档案记下龙公创造龙人的只言片语，旁边却有后来天庭留下的封存印记。族中长者不愿让你把传闻当成完整族史，只让你决定是追查档案、保护族人身份，还是将线索交给外界。龙人的出身与天庭纠葛，使每一次追索都带有代价。'
  };
- await say(desc[S.race]||'你从本族传承中窥见一角旧史。','sys');
- var c=await optW('种族初历·'+S.race,[['研习本族天赋',40],['磨炼身心',35],['寻访族中旧藏',25]]);
- if(c===0){var raceSchools=RACE_SCHOOL[S.race]||[];await mortalGrowthReward(raceSchools[0]||'','种族初历');}
- else if(c===1){if(dhStep())await say('你在族群生活中磨砺心志——道心+1。','good');}
- else{S.flags.daoYuan=(S.flags.daoYuan||0)+1;await wormUp(1);await say('你寻得一份族中旧藏，蛊虫完善度+1，道缘+1。','gold');}
- S.marks.push('种族初历·'+S.race);chr('种族初历·'+S.race);renderPanel();return true;
+ var choices={
+  '人族':[['研读人祖传说与人道旧卷',40],['参与聚落互助',35],['寻访族中旧藏',25]],
+  '毛民':[['救火候失控的一炉',45],['补齐缺材，保住另一炉',35],['记录两炉差异，不贸然插手',20]],
+  '石人':[['协助检查石壳与魂灯',40],['守候长者醒转',35],['询问新生石人的凝成过程',25]],
+  '雪民':[['循泪冰气息进入冰谷救援',45],['先加固冰窟火种',35],['独自追查暴风雪源头',20]],
+  '羽民':[['测算高空风道',40],['修复旧航标',35],['支持年轻羽民立即远行',25]],
+  '鲛人':[['潜入回流救出巡游队',45],['协助领唱者校准潮汐节律',35],['收取祭场边缘海材',20]],
+  '墨人':[['逐枚核验抄本印记',45],['寻找仍在世的见证者',35],['封存争议卷册，等待复核',20]],
+  '蛋人':[['修补蛋晶封层',40],['测量裂纹牵动的空间变化',35],['将蛋晶转移至安全处',25]],
+  '兽人':[['带队绕开兽群迁徙',40],['修复图腾标记辨路',35],['与人族聚落谈判借道',25]],
+  '小人':[['进入根道疏通暗渠',45],['转移最脆弱的幼苗',35],['封住低洼区保全种源',20]],
+  '菇人':[['追查毒源并隔离菌床',45],['采样辨毒，寻找中和法',35],['焚毁异常菌丝阻止扩散',20]],
+  '龙人':[['追查档案封存印记',40],['保护族中旧档不外泄',35],['将线索交由可信之人保管',25]]
+ };
+ await say(stories[r]||'你在本族聚落中经历了一次重要变故。','sys');
+ c=await optW('种族初历·'+r,choices[r]||[['参与族中事务',40],['观察族群旧俗',35],['暂不介入',25]]);
+ if(r==='人族'){
+  if(c===0){await mortalGrowthReward('','人道初识');}
+  else if(c===1){if(dhStep())await say('你在聚落互助中磨砺心志——道心+1。','good');}
+  else{S.flags.daoYuan=(S.flags.daoYuan||0)+1;await wormUp(1);await say('你寻得一份族中旧藏，蛊虫完善度+1，道缘+1。','gold');}
+ }else if(r==='毛民'){
+  if(c===0){ok=await rollW(48+rlm('炼道')*5+S.tIdx*2,'毛民·救炉');if(ok){await wormUp(1);await say('你先稳住炉温，再拆掉失衡的辅材。炉火保住，蛊虫完善度+1。','gold');}else{S.tIdx=Math.min(8,S.tIdx+1);await say('你判断慢了一步，炉火虽未蔓延，却没能保住成品。你记住了这次火候失误，才情+1。','bad');}}
+  else if(c===1){if(await rollW(55+rlm('木道')*3+rlm('炼道')*3,'毛民·补材')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你从废料中辨出可替代的辅材，另一炉得以继续，道缘+1。','good');}else await say('替代材料与蛊方相冲，老匠人及时停炉，未造成更大损失。','');}
+  else{S.tIdx=Math.min(8,S.tIdx+1);await say('你完整记录两炉火候与材料变化，没有抢功，却留下了可复用的炼制心得。才情+1。','good');}
+ }else if(r==='石人'){
+  if(c===0){if(await rollW(50+rlm('土道')*4+rlm('魂道')*3,'石人·石壳检查')){await wormUp(1);await say('你找出石壳下的一处暗裂，及时补上。族人将一块适合炼蛊的矿材交给你，蛊虫完善度+1。','good');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('你误判了裂纹走向，魂灯受到惊扰。长者及时制止，道心-1。','bad');}}
+  else if(c===1){if(await rollW(60+rlm('魂道')*4,'石人·守候醒转')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('长者醒转后记得你守在石室外，向你讲述沉眠与魂魄积累的规矩。道缘+1。','gold');}else await say('长者仍未醒来，你只守过了漫长一夜。','');}
+  else{S.tIdx=Math.min(8,S.tIdx+1);await say('你听懂了石人新生并非寻常繁衍，而与石中凝成、魂魄底蕴及漫长沉眠相关。才情+1。','good');}
+ }else if(r==='雪民'){
+  if(c===0){if(await rollW(48+rlm('冰雪道')*5+S.tIdx*2,'雪民·泪冰救援')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你循着泪冰里残存的气息找到猎队。雪民没有把泪冰当作战利品，而将它重新封存。道缘+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('冰谷回流封死退路，你只救回一名伤者，自己也受了寒潮侵袭。道心-1。','bad');}}
+  else if(c===1){if(await rollW(65+rlm('冰雪道')*3,'雪民·稳火')){gainLife(2);await say('冰窟火种保住，村中老幼得以熬过风雪。你得到一份寒地蛊材，寿元恢复2年。','good');}else await say('冰层裂开，你们只能撤出外窟，火种损失了一部分。','bad');}
+  else{if(await rollW(45+rlm('冰雪道')*4,'雪民·追雪源')){S.tIdx=Math.min(8,S.tIdx+1);await say('你发现暴风雪是两股寒流相撞所致，并非有异兽作祟。才情+1。','good');}else await say('寒流吞没了你的标记，你只能返回村落。','');}
+ }else if(r==='羽民'){
+  if(c===0){if(await rollW(50+rlm('云道')*5,'羽民·风道')){S.pctMods+=0.02;await say('你测出一条更稳定的上升气流，族人可自行选择是否迁徙。权重+2%。','good');}else{S.pctMods-=0.02;await say('风道突变，你险些被卷离崖壁。权重-2%。','bad');}}
+  else if(c===1){await wormUp(1);await say('旧航标中藏着一枚保存完好的风性蛊材，修复后你获准取走一份。蛊虫完善度+1。','good');}
+  else{S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('年轻羽民自行踏上远行，长者没有阻拦。你没有替他们决定去留，只促成一次坦诚商议。道缘+1。','good');}
+ }else if(r==='鲛人'){
+  if(c===0){if(await rollW(50+rlm('水道')*5,'鲛人·逆潮救援')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你顺着回流切入，将巡游队带出海沟。领唱者向你致谢，道缘+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('回流将你推回礁壁，巡游队由族中强者救出。你受了震荡，道心-1。','bad');}}
+  else if(c===1){if(await rollW(55+rlm('水道')*4+S.tIdx*2,'鲛人·校潮')){S.tIdx=Math.min(8,S.tIdx+1);await say('你协助领唱者找回潮汐节拍，理解了歌声在族群协作中的作用。才情+1。','good');}else await say('潮汐仍未平复，仪式只能暂时中止。','');}
+  else{if(typeof gainGuCai==='function')gainGuCai(1);S.morIdx=Math.max(0,S.morIdx-1);await say('你取走祭场边缘无人认领的海材，却因此失去鲛人信任。蛊材+1，道德-1。','bad');}
+ }else if(r==='墨人'){
+  if(c===0){if(await rollW(55+rlm('信道')*5+rlm('智道')*2,'墨人·核验抄本')){S.tIdx=Math.min(8,S.tIdx+1);await say('你从印记与传抄次序中辨出较早的版本，但仍把结论标作待复核。才情+1。','good');}else{S.pctMods-=0.02;await say('两份抄本都经过后人改写，你没能确认真伪。权重-2%。','bad');}}
+  else if(c===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('见证者补上了缺失的一环。墨人记录者将你的名字记入核验簿，道缘+1。','good');}
+  else{await wormUp(1);await say('你将争议卷册封存，避免错误版本继续流传。记录者以一枚信道蛊材答谢，蛊虫完善度+1。','good');}
+ }else if(r==='蛋人'){
+  if(c===0){if(await rollW(52+rlm('宇道')*5+rlm('炼道')*2,'蛋人·封层修补')){await wormUp(1);await say('封层重新稳定，逸散的生命精粹止住了。你从修补余料中得到一份蛊材，完善度+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('裂纹沿封层扩散，长者接手封存。你因贸然下手而心神受挫，道心-1。','bad');}}
+  else if(c===1){if(await rollW(48+rlm('宇道')*6,'蛋人·空间测量')){S.tIdx=Math.min(8,S.tIdx+1);await say('你察觉裂纹并非单纯破损，而是牵动了晶体内外的空间尺度。才情+1。','good');}else await say('测量结果互相矛盾，你没有继续触碰晶体。','');}
+  else{gainLife(2);await say('你将蛋晶移入封闭石匣，虽未修复裂纹，却保住了剩余精粹。寿元恢复2年。','good');}
+ }else if(r==='兽人'){
+  if(c===0){if(await rollW(52+rlm('变化道')*4+rlm('力道')*2,'兽人·迁徙路线')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你引队绕过兽群，避免正面冲突。队伍保住了老幼与物资，道缘+1。','good');}else{S.morIdx=Math.max(0,S.morIdx-1);await say('兽群突然折返，队伍损失了一批物资。你虽带人脱身，仍难辞其咎，道德-1。','bad');}}
+  else if(c===1){if(await rollW(50+rlm('变化道')*4,'兽人·图腾辨路')){S.tIdx=Math.min(8,S.tIdx+1);await say('你从残缺图腾辨出旧迁徙方向，理解了兽人旧俗与变化道传承的联系。才情+1。','good');}else await say('图腾标记已被风雨磨平，你只能依靠现有地图。','');}
+  else{if(await rollW(55+rlm('信道')*3,'兽人·借道谈判')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('人族聚落同意开放一段道路，但双方约定互不越界。道缘+1。','good');}else{S.morIdx=Math.max(0,S.morIdx-1);await say('谈判因旧怨破裂，队伍只能另寻路线。道德-1。','bad');}}
+ }else if(r==='小人'){
+  if(c===0){if(await rollW(50+rlm('木道')*5,'小人·根道疏渠')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你清开根道暗渠，花谷免于整片烂根。族人赠你一份灵植种材，道缘+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('根道中段塌陷，你及时撤出，但未能救回全部植株。道心-1。','bad');}}
+  else if(c===1){if(typeof gainGuCai==='function')gainGuCai(1);await say('你将幼苗移入高处的微型土床，族人分给你一份适合培育蛊虫的种材。蛊材+1。','good');}
+  else{S.tIdx=Math.min(8,S.tIdx+1);await say('你封住低洼区，保住了最重要的种源。你也由此看见小人族对细微地势的判断远胜常人。才情+1。','good');}
+ }else if(r==='菇人'){
+  if(c===0){if(await rollW(52+rlm('毒道')*5,'菇人·隔离毒源')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你找出毒源菌床并切断菌丝通路，毒雾没有扩散。道缘+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('毒雾反扑，你及时服下解毒菌剂，却仍感到心神刺痛。道心-1。','bad');}}
+  else if(c===1){if(await rollW(50+rlm('毒道')*4+rlm('药道')*2,'菇人·辨毒采样')){S.tIdx=Math.min(8,S.tIdx+1);await say('你辨明毒性随菌丝成熟阶段变化，并找到可控的中和方法。才情+1。','good');}else await say('样本在采集时失活，无法得出可靠结论。','');}
+  else{if(await rollW(65+rlm('毒道')*3,'菇人·焚毁菌丝')){S.morIdx=Math.max(0,S.morIdx-1);await say('异常菌丝被焚毁，扩散风险解除，但部分药用菌床也一并损失。道德-1。','bad');}else await say('菌丝根系比预想更深，焚烧被迫中止。','');}
+ }else if(r==='龙人'){
+  if(c===0){if(await rollW(45+rlm('智道')*4+rlm('奴道')*3,'龙人·追档')){S.tIdx=Math.min(8,S.tIdx+1);await say('你确认档案确与龙公创造龙人有关，却无法从残页推断更多细节。才情+1。','good');}else{S.pctMods-=0.03;await say('封存印记触发警戒，你只能带着残缺线索离开。权重-3%。','bad');}}
+  else if(c===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你将档案重新封存，避免族人身份被外界利用。长者记下这份克制，道缘+1。','good');}
+  else{if(await rollW(55+rlm('信道')*4,'龙人·托管线索')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('可信之人答应保管线索，但不承诺替你追查。道缘+1。','good');}else{S.morIdx=Math.max(0,S.morIdx-1);await say('消息很快传到不该知道的人耳中，你不得不切断联络。道德-1。','bad');}}
+ }
+ S.marks.push('种族初历·'+r);chr('种族初历·'+r);renderPanel();return true;
 }
+
 /* v1.40：统一安全门控。异常视为不满足，避免叙事分支影响事件主流程。 */
 function g(test){try{return typeof test==='function'&&!!test();}catch(e){return false;}}
 var EVENT_PRESENCE_SHOWN=false; /* v1.41：同一事件只保留一条附加叙事，避免旁白叠层 */
@@ -13430,7 +13824,7 @@ var ERA_MORTAL_EXTRA=[
  {era:2,n:'道场封门',basis:'游戏原创设定',desc:'道场忽然封闭，外门弟子与役工都被赶下山。封门理由无人知晓，只留下几卷关于无极之道的残缺讲义。'},
  {era:3,n:'狂蛮兽图',basis:'原著明确内容（历史回响；场景为原创）',desc:'兽皮上绘着远古荒兽与部族迁徙路线。族中祭司说狂蛮魔尊崇尚变化与力量，后人便把他的传说画进了狩猎图腾。'},
  {era:3,n:'部族盟誓',basis:'合理推断',desc:'数个部族在水源旁立誓共猎，盟约却没有写明猎物如何分配。年轻人相信强者为尊，老人只想让盟约撑过寒季。'},
- {era:3,n:'异人猎场',basis:'游戏原创设定',desc:'猎场边缘发现异人留下的工具与足迹。部族首领命人追踪，猎队却担心这会引来更强大的对手。'},
+ {era:3,n:'异人猎场',basis:'游戏原创设定',desc:'猎场边缘同时出现部族猎队与异人迁徙者的痕迹。有人想夺取物资，有人担心族人遭袭，也有人只是想带伤者离开；玩家可救援、阻止追捕或核验足迹。异人并非统一阵营，也不全是猎物。'},
  {era:3,n:'变化道遗骨',basis:'游戏原创设定',desc:'山洞里留着一具形态扭曲的荒兽遗骨，骨面有变化道痕迹。它究竟是修行失败，还是某场古老战斗的遗留，无人能断定。'},
  {era:3,n:'迁徙踏痕',basis:'游戏原创设定（北原荒原与部族迁徙为时代环境；路线追踪与玩家护送为原创）',desc:'寒季将至，部族准备迁往新的水源地。旧路上兽迹与人迹交错，年轻猎手主张抄近道，老人却担心队伍会被兽群截断。你可以协助辨认足迹、护送老弱，或避开这场迁徙。',options:[['辨认兽迹，标出安全路线',40],['护送老弱先行',35],['不卷入迁徙，独自绕行',25]],outcomes:['你分清几处新旧兽迹，替队伍标出一条较稳妥的路线。','你陪着老弱走过最险的一段，队伍虽慢，却没有人在途中掉队。','你没有加入迁徙队伍，绕开了人兽混杂的旧路。']},
  {era:3,n:'兽骨分帐',basis:'游戏原创设定（部族狩猎与荒兽资源为原著世界背景；分配争执为原创）',desc:'猎队拖回一头荒兽，兽骨与兽肉却不足以让所有人满意。伤员认为自己应先得一份，年轻猎手则坚持按出力多少分配，争执眼看要演变成械斗。',options:[['核对猎获与伤员名册，重新分配',40],['替伤员争取一份',35],['记下争端，暂不站队',25]],outcomes:['你核对猎获与伤员名册，提出一套能让大多数人接受的分配办法。','你替伤员争取到应得的一份，也因此得罪了几名年轻猎手。','你没有当场站队，只把争端与各方说法记了下来。']},
@@ -13604,14 +13998,34 @@ async function eraMortalExtraDispatch(name){
   S.marks.push('已见·气脉分田');chr(name);renderPanel();return true;
  }
  if(S.eraIdx===0&&name==='异人来使'){
-  var a=await optW('异人来使',[['按市价交换蛊材',40],['查验货物与来路',35],['拒绝入寨，保持距离',25]]);
-  if(a===0){S.marks.push('异人来使·交易');await say('双方以粮食换取蛊材，交易没有让所有人满意，但至少暂时避免了冲突。','good');}
-  else if(a===1){S.marks.push('异人来使·查验');await say('你发现货箱底层藏着护卫用的兵刃。商队解释是为了防备荒兽；你要求兵刃留在寨外，双方虽有不快，交易仍在戒备中完成。','bad');}
-  else{S.marks.push('异人来使·拒绝');await say('你拒绝让陌生队伍进入聚落。商队转往别处，双方没有交手，却也没有建立信任。','sys');}
-  if(a===0)await wormUp(1);
-  else if(a===1)await mortalGrowthReward('智道','查验异人货物');
-  /* 拒绝入寨只结束往来，不凭空获得修行收益。 */
+  await say('异人使团停在聚落外，没有要求入寨。领队提出以蛊材换粮，随行者却坚持先谈水源与通行权。寨中有人主张趁其势弱压价，也有人担心拒绝后会失去唯一的外部货源。你被推到谈判桌前。','sys');
+  var a=await optW('异人来使·谈判',[['先核对货物，再按市价交换',40],['先谈水源与通行边界',35],['拒绝交易，要求使团离开',25]]);
+  if(a===0){
+   await say('你要求当场开箱，逐一核对蛊材年份与成色。使团接受查验，但指出聚落此前欠下的粮价也必须算清。','sys');
+   var a1=await optW('异人来使·验货',[['逐件验材，宁可少换',55],['接受对方担保，尽快成交',45]]);
+   if(a1===0){if(await rollW(55+rlm('智道')*4+S.tIdx*2,'异人来使·验材盘')){await wormUp(1);S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你挑出一批成色不足的蛊材，重新议价后仍完成交易。蛊虫完善度+1，道缘+1。','gold');}else await say('验货耗时太久，使团决定带货离开。双方没有翻脸，但这次交易告吹。','bad');}
+   else{if(await rollW(55+rlm('信道')*4,'异人来使·担保盘')){await wormUp(1);await say('双方以担保文书约束交割，交易完成。蛊虫完善度+1。','good');}else{S.morIdx=Math.max(0,S.morIdx-1);await say('担保文书留下了漏洞，聚落多付了一批粮食。道德-1。','bad');}}
+  }else if(a===1){
+   await say('使团说明，他们需要的不是聚落内的水源，而是一条能让族人和货队安全通过的旧道。寨中长者担心一旦开放通行，日后便难以收回。','sys');
+   var a2=await optW('异人来使·边界',[['划定时限与路线，允许通行',50],['要求对方先交出路线情报',30],['不让步，谈判到此为止',20]]);
+   if(a2===0){S.flags.daoYuan=(S.flags.daoYuan||0)+1;S.morIdx=Math.min(8,S.morIdx+1);await say('你们划定路线、时限与不得靠近的水源区。使团接受条件，双方各退一步。道缘+1，道德+1。','good');}
+   else if(a2===1){if(await rollW(50+rlm('信道')*4+rlm('智道')*2,'异人来使·换情报')){S.tIdx=Math.min(8,S.tIdx+1);await say('使团交出一份旧道情报，你没有得到蛊材，却知道了附近几支异人聚落的处境。才情+1。','good');}else await say('对方认为你只想套取情报，拒绝继续谈判。','bad');}
+   else await say('双方没有达成协议。使团离开时没有威胁聚落，只留下一个尚未解决的通行争议。','sys');
+  }else{S.morIdx=Math.max(0,S.morIdx-1);await say('你拒绝使团入寨，并安排人手确认其离开路线。聚落暂时避开风险，却也失去一次建立互信的机会。道德-1。','sys');}
   S.marks.push('已见·异人来使');chr(name);renderPanel();return true;
+ }
+ if(S.eraIdx===3&&name==='异人猎场'){
+  await say('荒原猎场边缘出现了两种足迹：一队部族猎手正追踪异人留下的车辙，另一边却有异人伤者在岩缝中藏身。猎场并非天然属于某一方；你还发现猎手中有人只是想夺取物资，也有人真担心族人遭袭。','sys');
+  var h=await optW('异人猎场·立场',[['先找到异人伤者，查明追捕缘由',40],['跟踪猎队，阻止越界追杀',35],['不介入族群冲突，只调查足迹',25]]);
+  if(h===0){
+   await say('伤者称他们只是护送一支迁徙队，途中遭遇荒兽后才留下车辙；但他不肯透露聚落位置。你必须决定救到什么程度。','sys');
+   var h1=await optW('异人猎场·救援',[['护送伤者离开猎场',55],['只给药材与水，保持距离',45]]);
+   if(h1===0){if(await rollW(48+rlm('变化道')*3+rlm('智道')*2,'异人猎场·护送盘')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你避开猎队视线，将伤者送到安全地带。对方没有透露聚落位置，只留下道缘+1。','good');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('猎队发现了你们。你带伤者脱身，却被迫丢下部分物资，道心-1。','bad');}}
+   else{if(typeof gainGuCai==='function')gainGuCai(1);await say('你留下药材和水，没有追问身份。伤者独自离开，蛊材+1。','good');}
+  }else if(h===1){
+   if(await rollW(50+rlm('力道')*3+rlm('变化道')*3,'异人猎场·阻猎盘')){S.morIdx=Math.min(8,S.morIdx+1);await say('你迫使猎队停下追踪，并要求他们先核实车辙来源。没有证据前，猎场暂时封闭。道德+1。','good');}else{S.morIdx=Math.max(0,S.morIdx-1);await say('猎队不肯听从，你只来得及带走一名被落下的异人。道德-1。','bad');}
+  }else{if(await rollW(55+rlm('智道')*4,'异人猎场·足迹辨析')){S.tIdx=Math.min(8,S.tIdx+1);await say('你辨出车辙是撤离路线，猎具则属于另一支队伍。猎场冲突并非单一阵营行动。才情+1。','good');}else await say('足迹被风沙覆盖，你无法判断双方先后。','');}
+  S.marks.push('已见·异人猎场');chr(name);renderPanel();return true;
  }
  /* v3.00：炼天第二世（era 10）凡人支线奖励收紧——办事/调查/稳局默认不给境界与道心。 */
  if(S.eraIdx===10){
@@ -14324,17 +14738,18 @@ function keyTrialCompletionMark(name){
   '不败福地·成功道痕争夺':'不败福地·成功道痕争夺','琅琊派·炼炉护阵':'琅琊派·炼炉护阵',
   '龙鲸乐土·悔哭海':'悔哭海·沈家线','紫薇仙子·星算追踪':'紫薇推算·脱身','冰塞川·劫运坛':'劫运坛·冰塞川',
   '红莲石莲岛·真传争夺':'红莲石莲岛·真传争夺',
-  '仙胎·吞窍蓄势':'仙胎·吞窍蓄势','仙胎·战前布子':'仙胎·战前布子'
+  '仙胎·吞窍蓄势':'仙胎·吞窍蓄势','仙胎·战前布子':'仙胎·战前布子',
+  '方源·暗线收紧':'方源·暗线收紧','方源·截道追杀':'方源·截道追杀'
  };
  return map[name]||'';
 }
 function auditEventSettlementClosure(){
- var out={ok:true,checks:[],errors:[],travelOnce:[],trialOnce:[]},travSrc=String(doTravail)+'\n'+String(doCanonImmortalTravel),trialSrc=String(doKeyTrial)+'\n'+String(doTravail)+'\n'+String(dtL5),poolSrc=String(genericEvent),i,n,m;
+ var out={ok:true,checks:[],errors:[],travelOnce:[],trialOnce:[]},travSrc=String(doTravail)+'\n'+String(doCanonImmortalTravel)+'\n'+String(raceInheritanceDispatch),trialSrc=String(doKeyTrial)+'\n'+String(doTravail)+'\n'+String(dtL5),poolSrc=String(genericEvent),i,n,m;
  function check(label,ok,detail){out.checks.push({name:label,ok:!!ok,detail:detail||''});if(!ok)out.errors.push(label);}
  for(n in (function(){return {'种族传承·人族':1,'种族传承·毛民':1,'种族传承·石人':1,'种族传承·雪民':1,'种族传承·羽民':1,'种族传承·鲛人':1,'种族传承·墨人':1,'种族传承·蛋人':1,'种族传承·兽人':1,'种族传承·小人':1,'种族传承·菇人':1,'种族传承·龙人':1,'琅琊·毛民炼道':1,'紫薇仙子·星算追踪':1,'冰塞川·劫运坛':1,
  '繁星洞天·星宿梦境':1,'琅琊福地·炼炉':1,
  '黑凡洞天·岁月遗藏':1,'龙宫仙蛊屋·梦境暗潮':1,'万年斗飞车·河战余波':1,'龙鲸洞天·功德方尖碑':1,'兽灾洞天·百兽化身':1};})()){
-  m=travelCompletionMark(n);out.travelOnce.push({event:n,mark:m,handlerHasMark:(n.indexOf('种族传承·')===0?/S\.marks\.push\('种族传承·'\+S\.race\)/.test(travSrc):travSrc.indexOf("'"+m+"'")>=0)});
+  m=travelCompletionMark(n);out.travelOnce.push({event:n,mark:m,handlerHasMark:(n.indexOf('种族传承·')===0?/S\.marks\.push\('种族传承·'\+(?:S\.race|r)\)/.test(travSrc):travSrc.indexOf("'"+m+"'")>=0)});
  }
  for(n in (function(){return {'落魄谷':1,'龙鲸乐土·悔哭海':1,'王庭福地·完整争夺':1,'八十八角真阳楼·核心夺取':1,'不败福地·成功道痕争夺':1,'琅琊派·炼炉护阵':1,'紫薇仙子·星算追踪':1,'冰塞川·劫运坛':1,'仙胎·吞窍蓄势':1,'仙胎·战前布子':1};})()){
   m=keyTrialCompletionMark(n);out.trialOnce.push({event:n,mark:m,handlerHasMark:trialSrc.indexOf("'"+m+"'")>=0});
@@ -14635,6 +15050,91 @@ async function doCanonImmortalTravel(n){
  return false;
 }
 
+async function raceInheritanceDispatch(n){
+ var r=S.race,c,d,ok,rate,school=(RACE_SCHOOL[r]||[])[0]||'';
+ if(n!=='种族传承·'+r)return false;
+ var intro={
+ '毛民':'你来到一处封存多年的毛民炼坊。这里没有现成蛊方，只有三份失败记录：一份错在材料，一份错在火候，一份错在炼制者急于求成。长老只允许你选一份复盘，若想带走成果，必须先证明自己看懂了失败的原因。',
+ '石人':'石人遗脉的传承不刻在石壁上，而藏在一位沉眠长者的魂灯与石身变化里。你只能选择一项进行参悟：魂魄积累、石身蜕变，或新生石人的凝成。任何强行唤醒与剥取石材的举动，都可能毁掉传承载体。',
+ '雪民':'雪民旧地的泪冰库并非宝库，而是族群保存的记忆与寒地生存经验。最深处的冰层已经出现裂隙，你必须决定先解读其中的旧痕，还是先修复封存。若只顾取材，整库泪冰都可能失去价值。',
+ '羽民':'一处高空旧巢保存着羽民迁徙路线与风道记录。传承者不要求你宣誓效忠，只要求你证明能读懂风向、判断落点，并尊重每个聚落自行迁徙的选择。',
+ '鲛人':'鲛人海祭的旧传承以潮汐、水压和海流为核心。歌声记录着队伍协作与仪式节律，却不是凭听一曲便能得到音道造诣。你必须在潮汐推演、海沟潜行和祭场守护之间作出选择。',
+ '墨人':'书山一脉留下的不是人人生而知晓的秘术，而是一套严苛的保存、校勘与传递方法。你得到三份互相牵连的旧档：一份有缺页，一份有伪印，一份来源可靠却不能公开。传承的关键在于如何处理知识，而非把所有秘密据为己有。',
+ '蛋人':'蛋人旧藏中的蛋晶石与生命精粹必须在稳定封层下保存。传承者只开放外围测验：辨认晶体空间结构、维护封存阵式，或转移一枚已失去活性的空晶。真正的生命精粹不可随意抽取。',
+ '兽人':'兽人旧部的传承分散在图腾、形态习俗与迁徙记忆之中。陆上旧部的衰落并不意味着所有兽人都已消失；你找到的是一支仍在延续自身传统的支系。传承者要求你先判断哪些旧俗值得保留，哪些必须随时代改变。',
+ '小人':'小人族的灵植传承藏在一片微型仙植园中。对外族而言只是几寸土壤，对小人却是一整套水脉、根系与授粉网络。你要在修复生态、培育新种和保护种源之间作出取舍。',
+ '菇人':'菇人传承地是一片共生菌圃，药菌、食菌与毒菌通过菌丝相连。传承者不让你直接采走最珍贵的菌种，而要你先识别共生关系，判断如何处置一株正在变异的母菌。',
+ '龙人':'龙人旧档与天庭封存记录彼此矛盾。龙公创造龙人是已知历史锚点，但档案并不能证明后世每一支龙人都拥有相同命运。你要决定追查来历、保护族群，还是寻找不依附天庭的修行道路。'
+ };
+ var opts={
+ '人族':[['研读人道旧卷，辨析人祖传说',40],['整理聚落制度与互助经验',35],['寻访不同流派的修行记录',25]],
+ '毛民':[['复盘材料相冲的失败炉',40],['推演火候失衡的炼程',35],['重构炼制者失误的蛊方',25]],
+ '石人':[['参悟魂魄积累法',40],['观察石身蜕变痕迹',35],['研究新生石人的凝成条件',25]],
+ '雪民':[['解读泪冰中的旧痕',40],['修复泪冰库裂隙',40],['取一小块边缘冰样',20]],
+ '羽民':[['推演高空风道与落点',40],['校正迁徙旧巢的航标',35],['整理各聚落自主迁徙记录',25]],
+ '鲛人':[['推演海沟潮汐与水压',40],['潜行至旧祭场核心',35],['守护一次完整海祭',25]],
+ '墨人':[['补全缺页并标注推断',40],['追查伪印来源',35],['封存不可公开的旧档',25]],
+ '蛋人':[['辨析蛋晶空间结构',40],['维护外围封存阵式',40],['转移失活空晶作对照',20]],
+ '兽人':[['整理图腾与迁徙记忆',40],['保留仍有意义的旧俗',35],['与外族建立互不依附的约定',25]],
+ '小人':[['修复灵植园水脉',40],['培育适应新环境的种苗',35],['封存最重要的种源',25]],
+ '菇人':[['辨析母菌共生关系',40],['分离变异菌丝',35],['保留少量样本长期观察',25]],
+ '龙人':[['追查龙公旧档的来源',40],['封存可能暴露族群的记录',35],['整理不依附天庭的修行线索',25]]
+ };
+ await say(intro[r]||'你追索本族传承，发现它并非轻易可得。','sys');
+ c=await optW(n,opts[r]||[['参悟旧传承',40],['核验族群旧闻',35],['谨慎收集材料',25]]);
+ if(r==='人族'){
+  if(c===0){if(await rollW(48+rlm('智道')*4+S.tIdx*2,'人族传承·人道旧卷')){S.tIdx=Math.min(8,S.tIdx+1);await say('你从不同版本的人祖传说中辨出后世附会与可互相印证的部分。才情+1。','good');}else await say('旧卷互有出入，你没有把传说强行拼成定论。','');}
+  else if(c===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你将聚落互助制度整理成册，供后来者参考。道缘+1。','good');}
+  else{if(await rollW(50+rlm('智道')*3,'人族传承·百家记录')){await wormUp(1);await say('你从各家修行记录中找到一份可用蛊材的炼制法。蛊虫完善度+1。','good');}else await say('记录大多残缺，你只整理出流派沿革，没有得到可用资源。','');}
+ }else if(r==='毛民'){
+  await say('失败记录的边角还留着炼制时的温度与材料变化。你必须决定是按原记录复现，还是先做小规模验证。','sys');
+  d=await optW('毛民炼坊·复盘',[['小规模复现关键步骤',60],['只修正最明显的一处错误',40]]);
+  rate=42+rlm('炼道')*5+S.tIdx*2+(d===0?0:8);
+  if(await rollW(Math.min(82,rate),'毛民传承·炼程复盘')){await wormUp(1);S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你没有照抄旧方，而是先验证关键步骤，终于找出失败根源。蛊虫完善度+1，道缘+1。','gold');}else{S.tIdx=Math.min(8,S.tIdx+1);await say('复现仍告失败，但你确认了旧记录中一处被忽略的变量。才情+1。','bad');}
+ }else if(r==='石人'){
+  if(c===0){if(await rollW(45+rlm('魂道')*6,'石人传承·魂魄积累')){S.dhIdx=Math.min(8,S.dhIdx+1);await say('你理解魂魄底蕴如何影响沉眠与新生，却没有尝试催醒长者。道心+1。','gold');}else await say('魂灯的变化远比你估计的复杂，你及时收手。','');}
+  else if(c===1){if(await rollW(48+rlm('土道')*5,'石人传承·石身蜕变')){await wormUp(1);await say('你辨认出石身蜕变时自然脱落的矿质层，得到一份可用蛊材。蛊虫完善度+1。','good');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('你将旧裂纹误作蜕变痕迹，参悟受挫。道心-1。','bad');}}
+  else{S.tIdx=Math.min(8,S.tIdx+1);await say('你确认石人新生与漫长沉眠、魂魄积累和石中凝成有关，才情+1。','good');}
+ }else if(r==='雪民'){
+  if(c===0){if(await rollW(48+rlm('冰雪道')*5,'雪民传承·泪冰旧痕')){S.tIdx=Math.min(8,S.tIdx+1);await say('泪冰中的旧痕记录了一次族群迁徙与牺牲。你读懂其中一段，却没有将其当作可随意开采的资源。才情+1。','good');}else await say('冰层反光扰乱了判断，你未能读出完整记忆。','');}
+  else if(c===1){if(await rollW(52+rlm('冰雪道')*4+rlm('炼道')*2,'雪民传承·修库')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('裂隙被重新封住，泪冰库得以继续保存。雪民长者向你开放一段旧地路线，道缘+1。','gold');}else{S.pctMods-=0.02;await say('裂隙暂时止住，却留下新的隐患。权重-2%。','bad');}}
+  else{if(typeof gainGuCai==='function')gainGuCai(1);await say('你只取边缘一块失去记忆气息的冰样，没有触碰核心泪冰。蛊材+1。','good');}
+ }else if(r==='羽民'){
+  if(c===0){if(await rollW(48+rlm('云道')*5+rlm('风道')*2,'羽民传承·风道推演')){S.pctMods+=0.03;await say('你推演出一条更安全的高空风道，往后行事更容易掌握主动。权重+3%。','gold');}else{S.pctMods-=0.02;await say('高空乱流打乱推演，你只能沿旧路返回。权重-2%。','bad');}}
+  else if(c===1){await wormUp(1);await say('旧航标的核心并非珍宝，而是一枚保存良好的风性蛊材。蛊虫完善度+1。','good');}
+  else{S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你整理的迁徙记录没有替任何聚落决定去留，却让各地羽民能互通风况。道缘+1。','good');}
+ }else if(r==='鲛人'){
+  if(c===0){if(await rollW(48+rlm('水道')*6,'鲛人传承·潮汐推演')){if(hasSchool('水道'))setRealm('水道',Math.min(7,Math.max(1,rlm('水道')+1)));else S.tIdx=Math.min(8,S.tIdx+1);await say('你从水压变化中推演出潮汐规律，水道修行有所精进。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('海沟压力超出预估，你及时退出，仍受了些冲击。道心-1。','bad');}}
+  else if(c===1){if(await rollW(42+rlm('水道')*5+rlm('体道')*2,'鲛人传承·潜行')){await wormUp(1);await say('你抵达旧祭场外围，取回一份被潮汐封存的水道蛊材。蛊虫完善度+1。','good');}else await say('暗流将你卷离路线，旧祭场核心仍不可及。','');}
+  else{S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你守完海祭全程，明白歌声承担的是仪式节律与群体协作。道缘+1。','good');}
+ }else if(r==='墨人'){
+  if(c===0){if(await rollW(50+rlm('信道')*5+rlm('智道')*2,'墨人传承·补页')){S.tIdx=Math.min(8,S.tIdx+1);await say('你补全缺页，并将推断与原文分栏记录。才情+1。','good');}else await say('缺页所指的原卷已失，你只能标注疑点，不能擅自补写。','');}
+  else if(c===1){if(await rollW(48+rlm('信道')*6,'墨人传承·追伪印')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('伪印来自后世一次篡改。你保留证据，没有公开指认，道缘+1。','gold');}else{S.pctMods-=0.02;await say('追查牵出一条仍在运作的假线索，你不得不暂时收手。权重-2%。','bad');}}
+  else{await wormUp(1);await say('你将旧档封存并留下查阅条件，避免它被断章取义。保管者赠你一份信道蛊材，完善度+1。','good');}
+ }else if(r==='蛋人'){
+  if(c===0){if(await rollW(45+rlm('宇道')*6,'蛋人传承·晶体结构')){S.tIdx=Math.min(8,S.tIdx+1);await say('你辨明蛋晶内外空间并不完全相称，却没有触碰生命精粹。才情+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('空间尺度在测量中不断偏移，你及时停下。道心-1。','bad');}}
+  else if(c===1){if(await rollW(50+rlm('阵道')*4+rlm('宇道')*3,'蛋人传承·封存阵式')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('外围封存阵式恢复稳定，族中允许你记录其阵纹。道缘+1。','good');}else await say('阵式缺失的关键节点无法复原，你没有强行启动。','');}
+  else{if(typeof gainGuCai==='function')gainGuCai(1);await say('失活空晶不再含有生命精粹，你将它带回作结构对照。蛊材+1。','good');}
+ }else if(r==='兽人'){
+  if(c===0){if(await rollW(50+rlm('变化道')*5+rlm('图腾道')*2,'兽人传承·图腾整理')){S.tIdx=Math.min(8,S.tIdx+1);await say('你分辨出图腾记载中哪些是迁徙史，哪些是后世附会。才情+1。','good');}else await say('图腾残缺太多，无法形成可靠结论。','');}
+  else if(c===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你保留了仍能维系族群的旧俗，也允许无用的规矩自然消失。道缘+1。','good');}
+  else{if(await rollW(48+rlm('信道')*4,'兽人传承·互不依附')){S.pctMods+=0.02;await say('双方约定互通消息而不互相统属。你因此获得更大的行事余地，权重+2%。','good');}else await say('旧怨使约定无法成立，你没有勉强双方。','');}
+ }else if(r==='小人'){
+  if(c===0){if(await rollW(50+rlm('木道')*5,'小人传承·水脉修复')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你修复了地下细水脉，灵植园恢复生机。道缘+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('水脉分支判断错误，几片根床受损。道心-1。','bad');}}
+  else if(c===1){if(await rollW(50+rlm('木道')*4,'小人传承·培育种苗')){await wormUp(1);await say('新种苗适应了变化后的土壤，族人将一份培育用蛊材交给你。完善度+1。','good');}else await say('种苗未能适应新环境，你记录失败原因后停止培育。','');}
+  else{gainLife(2);await say('你将种源封存在不同根床，降低一次灾害毁掉全部种源的风险。寿元恢复2年。','good');}
+ }else if(r==='菇人'){
+  if(c===0){if(await rollW(50+rlm('毒道')*5+rlm('木道')*2,'菇人传承·共生辨析')){S.tIdx=Math.min(8,S.tIdx+1);await say('你厘清药菌、食菌与毒菌之间的共生边界。才情+1。','good');}else await say('菌丝关系比表面颜色复杂，你暂时无法下结论。','');}
+  else if(c===1){if(await rollW(48+rlm('毒道')*5,'菇人传承·分离菌丝')){await wormUp(1);await say('变异菌丝被隔离，留下的菌材可用于炼蛊。完善度+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('分离过程中毒性回流，你及时撤出。道心-1。','bad');}}
+  else{S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你保留少量样本并记录观察条件，没有贪取整株母菌。道缘+1。','good');}
+ }else if(r==='龙人'){
+  if(c===0){if(await rollW(45+rlm('智道')*5+rlm('信道')*2,'龙人传承·档案追查')){S.tIdx=Math.min(8,S.tIdx+1);await say('你确认旧档的来源与龙公有关，但后世族群经历并非一条直线。才情+1。','good');}else{S.pctMods-=0.03;await say('天庭封存印记触发警戒，你只能带走有限线索。权重-3%。','bad');}}
+  else if(c===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你封存了可能暴露族人的记录，避免族群再次成为他人布局的筹码。道缘+1。','good');}
+  else{if(await rollW(48+rlm('奴道')*4+rlm('智道')*3,'龙人传承·自立修行')){if(hasSchool('奴道'))setRealm('奴道',Math.min(7,Math.max(1,rlm('奴道')+1)));else S.tIdx=Math.min(8,S.tIdx+1);await say('你找到一条不依附天庭身份、仍能继续修行的线索。奴道有所精进。','gold');}else await say('旧线索指向的道路早已断绝，你决定不再追索。','');}
+ }
+ S.marks.push('种族传承·'+r);chr(n);renderPanel();return true;
+}
+
 async function doTravail(n,force){
  if(!force){
   if(isRetiredTravelEvent(n)){await say('这段旧游历已从当前轮盘退役，不会触发。','sys');return false;}
@@ -14646,28 +15146,8 @@ async function doTravail(n,force){
  await socialMemoryChoice(n);
  if(await doCanonImmortalTravel(n))return true;
  if(await eraCharEventDispatch(n,'immortal'))return true; /* v2.07：各时代升仙后与原著人物交互 */
- if(n==='种族传承·'+S.race){
-  var text={
-   '人族':'你在古籍与人道遗篇中追索人祖传说。人族的灵性与组织能力，使其能不断学习、整合百家之长。',
-   '毛民':'毛民炼道工坊向你开放一处炉室，炼材、火候与蛊方互相印证。',
-   '石人':'石人遗脉带你深入地底矿脉，土金道痕与石身结构相互呼应。',
-   '雪民':'雪民旧地封存着淚冰与冰雪道传承，你在寒潮中辨认族群留下的印记。',
-   '羽民':'羽民带你寻访高空聚落，云流与自由蛊的线索在风中若隐若现。',
-   '鲛人':'鲛人王庭外围举行海祭，你从潮汐、歌声与海底蛊材中体会水音两道。',
-   '墨人':'墨人书山残卷可供参阅，你以智道推演补足一段断裂的传承。',
-   '蛋人':'蛋人旧藏保存着蛋晶石与生命精粹的秘密，资源珍贵且不可滥取。',
-   '兽人':'你循东海水生兽人支系的踪迹，接触残存变化道传承；陆上兽人已非昔日盛况。',
-   '小人':'小人族的花谷与灵植园向你开放，你学习以细微手段培育仙植。',
-   '菇人':'菇人菌圃中藏有毒道材料与辨毒之法，稍有不慎便会反噬自身。',
-   '龙人':'龙人旧族传承牵连龙公与天庭旧事，奴道天赋与族群命运始终相伴。'
-  };
-  await say(text[S.race]||'你追索本族传承，得到一段旧史与修行启发。','gold');
-  var rc=await optW('种族传承·'+S.race,[['研习道痕与传承',40],['交换族群情报',35],['搜集相关蛊材',25]]);
-  if(rc===0){var aff=RACE_SCHOOL[S.race]||[];if(aff.length&&hasSchool(aff[0])){setRealm(aff[0],Math.min(7,rlm(aff[0])+1));await say(aff[0]+'境界提升，族群天赋与修行相互印证。','good');}else{S.tIdx=Math.min(8,S.tIdx+1);await say('你对本族传承理解加深，才情+1。','good');}}
-  else if(rc===1){S.flags.daoYuan=(S.flags.daoYuan||0)+1;if(dhStep())await say('你换得一份可信情报，道缘+1、道心+1。','good');}
-  else{await wormUp(1);gainLife(2);await say('蛊材入手，蛊虫完善度+1，寿元恢复2年。','gold');}
-  S.marks.push('种族传承·'+S.race);chr('种族传承·'+S.race);renderPanel();return;
- }
+ if(await raceInheritanceDispatch(n))return true;
+
  /* v3.19：普通游历·寿蛊残须（非专属小延寿来源）。原著：寿蛊形如参须老树根，能增添新寿；真阳楼最易寻，但蜕下的残须可能流落市面。 */
  /* v3.19：找寻寿蛊——按 5/10/20/30 年分层；寿元将尽时由主流程直接触发本事件。 */
  if(n==='找寻寿蛊'){
@@ -14800,27 +15280,30 @@ async function doTravail(n,force){
  else if(n==='魂道残卷'){if(!hasSchool('魂道')){setRealm('魂道',1);await say('残卷里是魂道的入门路数——借幽魂之世的余韵，你入了门。','gold');}else{var rH=gainRealm('魂道',1);await say('残卷批注极深——'+realmGainMsg(rH),'gold');}}/* v1.2.9增补④ */
  /* v1.3.4：新游历三则 + 补接盗天之世游历路由 */
  else if(n==='异人交易'){
-  await say('夜市尽头有个蒙面人，摊上只摆四样东西，不标价，只问「你拿什么换」。','sys');
-  S.flags.daoYuan=(S.flags.daoYuan||0)+1;
+  await say('夜市尽头的摊主自称来自一处不愿公开位置的异人聚落。摊上四样东西都不标价：一枚蛊材、一页杀招残式、一份族群路线情报，以及一段关于寿元与道意的交换条件。他先问你能拿什么作价，再提醒你：交易一旦完成，双方都不会再追问来路。','sys');
   var _sm=lookSocialMul();
-  var t=await optW('异人交易',[['用完善度换杀招',Math.max(1,Math.round(35*_sm))],['用道心换蛊材',Math.max(1,Math.round(35*_sm))],['用寿元换道意',20],['拒不交易',30]]);
+  var t=await optW('异人交易',[['以蛊虫完善度换取杀招线索',Math.max(1,Math.round(30*_sm))],['以道心换取一批蛊材',Math.max(1,Math.round(30*_sm))],['以寿元换取一次修行指点',20],['先交换情报，不立刻交易',20]]);
   if(t===0){
-   if(S.wormIdx<6){S.wormIdx=Math.min(6,S.wormIdx+1);log('以完善度换杀招——完善度下降。','bad');}
-   if(!hasMove('暗噬')){learnSpec('暗噬','暗道');await say('蒙面人丢来一卷黑绢——【暗噬】入手。','gold');}
-   else{await wormUp(1);await say('杀招你已有，对方改付一只凡蛊。','good');}
+   await say('摊主没有直接交出杀招，而是先问你是否愿意接受一份不完整的残式。','sys');
+   var t1=await optW('异人交易·杀招残式',[['接受残式，承担补全风险',55],['只换取一份蛊材',45]]);
+   if(t1===0){if(S.wormIdx>0){S.wormIdx=Math.max(0,S.wormIdx-1);log('以蛊虫完善度换取杀招残式，完善度下降。','bad');}if(!hasMove('暗噬')){learnSpec('暗噬','暗道');await say('你以蛊虫完善度作价，得到一份尚待补全的暗道杀招【暗噬】。','gold');}else{await wormUp(1);await say('你已掌握暗噬，摊主改给一份可用蛊材，蛊虫完善度+1。','good');}}
+   else{if(typeof gainGuCai==='function')gainGuCai(1);await say('你没有接下残式，只换走一份蛊材。蛊材+1。','good');}
   }else if(t===1){
-   if(S.dhIdx>0){S.dhIdx--;await say('你割下一缕道心作价——心里空了一寸。','bad');}
-   await wormUp(2);await say('换来两只好蛊，完善度+2。','good');
+   if(S.dhIdx>0){S.dhIdx--;if(typeof gainGuCai==='function')gainGuCai(2);await say('你割舍一分道心，换来两份蛊材。蛊材+2，道心-1。','bad');}
+   else await say('摊主看出你已无道心可作价，交易没有成立。','');
   }else if(t===2){
    var _mr=mainSchool();
-   if(_mr&&_mr.realm>=7){await say('蒙面人看了看你的道，摇头：「你的主修已至尽头，这一句点不破什么。」他没要你的寿元。','');}
-   else if(S.life>5){
-    spendLife(5);
-    if(!(typeof isLT2MortalId==='function'&&isLT2MortalId()&&!R(0.35))){S.lv=Math.min(8.5,S.lv+0.5);log('等级+0.5 → '+lvName(),'good');}
-    var _m=mainRealmUp(1);
-    await say('你让出五年寿元，换他一句点破迷津——等级微晋，'+realmGainMsg(_m)+'（寿元-5）。','gold');
-   }else await say('蒙面人看了看你的气色，摇头：「你的寿元，不够换。」','bad');
-  }else{await say('你摇头离开。蒙面人也不追。','');}
+   if(_mr&&_mr.realm>=7){await say('摊主看了看你的主修境界，摇头道：「这一步不是几句指点能替你走的。」他没有收取寿元。','');}
+   else if(S.life>8){
+    await say('摊主先问你主修方向，再给出一段针对性的修行建议。你必须决定是否用寿元换这次指点。','sys');
+    var t2=await optW('异人交易·寿元作价',[['付出5年寿元，接受指点',60],['不付寿元，结束交易',40]]);
+    if(t2===0){spendLife(5);var _m=mainRealmUp(1);await say('你付出五年寿元，换得一次针对主修的指点——'+realmGainMsg(_m)+'（寿元-5）。','gold');}
+    else await say('你拒绝以寿元作价，摊主也没有强求。','');
+   }else await say('摊主看了看你的气色，摇头道：「你的寿元不够这笔交易。」','bad');
+  }else{
+   await say('你提出先交换各自掌握的路线情报，不涉及聚落具体位置。摊主答应透露一处废弃交易点，但不保证那里仍有东西。','sys');
+   if(await rollW(50+rlm('信道')*4+rlm('智道')*2,'异人交易·情报盘')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你从对方的说辞中辨出一条可信线索。没有货物易手，但你得到道缘+1。','good');}else await say('对方给出的情报已过时，你没有因此付出代价。','');
+  }
   chr('异人交易');
  }
  else if(n==='道缘机缘'){
@@ -16756,7 +17239,7 @@ var ERA_EVENT_REVIEW={
   '时代余烬·狂蛮':{actId:'legacy',kind:'时代余烬',status:'已核对',basis:'原著明确内容（狂蛮开创力道、变化道，并与兽人习俗及异人相关经历有后续揭示；凡人侧写为原创）',note:'纯叙事历史回响。部族迁徙、盐袋、火种与水源计算是凡人侧写，不补写狂蛮本人未载的凡人经历。'},
   '狂蛮兽图':{actId:'growth',kind:'人物/传承回响',status:'已核对',basis:'原著明确内容（狂蛮吞吃太古荒兽并形成荒兽图腾的传承设定；兽图残页为原创）',note:'原著后续提及荒兽图腾及狂蛮变化道手段；本事件的兽图、拓印和玩家发现过程为原创，不是原著明确存在的图谱。'},
   '部族盟誓':{actId:'conflict',kind:'日常遭遇',status:'已核对',basis:'游戏原创设定（部族与异人势力关系作为时代背景）',note:'部族间盟誓、迁徙协定及玩家斡旋均为原创，不改变原著族群历史与重大冲突。'},
-  '异人猎场':{actId:'conflict',kind:'日常遭遇',status:'已核对',basis:'原著明确内容（狂蛮相关经历涉及兽人/异人；本次猎场与玩家救援为原创）',note:'原著存在狂蛮与异人、兽人习俗相关的后续揭示；此处猎场、追捕和玩家介入均为原创，不将其指定为狂蛮本人参与的事件。'},
+  '异人猎场':{actId:'conflict',kind:'日常遭遇',status:'已核对',basis:'原著明确内容（狂蛮相关经历涉及兽人/异人；本次猎场与玩家救援为原创）',note:'原著后续揭示狂蛮与异人、兽人习俗相关；本事件中的猎场、追踪、伤者救援与玩家斡旋均为游戏原创。异人可能是迁徙者、猎手、商旅或旁观者，不统一视为猎物，也不代表原著某场具体战争。'},
   '变化道遗骨':{actId:'legacy',kind:'人物/传承回响',status:'已核对',basis:'游戏原创设定（变化道由狂蛮开创为原著明确；遗骨与残留道痕为原创）',note:'变化道开创有原著依据，但此处遗骨、洞穴和残留道痕均为游戏原创，不得称作狂蛮魔尊遗骸或原著真传。'},
   '兽图盟约':{actId:'ending',kind:'连续支线',status:'已核对',basis:'游戏原创设定（承接玩家选择；部族迁徙与旧兽图的背景推演）',note:'由「狂蛮兽图」前置选择解锁，祭司、盟约和路线标记均为原创后续；只收束玩家与部族的关系，不改变原著历史。'},
   '迁徙踏痕':{actId:'opening',kind:'日常遭遇',status:'已核对',basis:'游戏原创设定（北原荒原与部族迁徙为时代环境；路线追踪与玩家护送为原创）',note:'部族迁徙、兽迹辨认与护送老弱均为原创基层经历，不指定为狂蛮魔尊本人经历，也不把玩家写成其部族核心。'},
@@ -18377,13 +18860,18 @@ async function ltCaoyuan(){
  chr('草原·幼兽');
 }
 async function ltXuemin(){
- await say('风雪夜里，一个雪民村落收留了你。屋外雪狼在转，屋顶被风掀开了一角。','sys');
- var c=await optW('雪民村落·借宿',[['帮他们把屋顶压好',45],['帮他们赶雪狼',35],['只借宿，不出手',20]]);
- if(c===0){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你搬来石块和兽皮，把屋顶重新压住。雪民老人往火里添了一把柴。道缘+1。','good');}
- else if(c===1){
-  if(await rollW(50,'雪民·赶狼盘')){if(typeof gainGuCai==='function')gainGuCai(1);await say('你跟着雪民猎手出去，把狼群赶回了雪线。回来时，他们分了你一份兽材。蛊材+1。','good');}
-  else await say('狼群没被赶走，你们在屋外守了半夜。没人受伤，也没拿到什么。','');
- }else await say('你缩在火边睡了一夜，天亮时雪停了。','');
+ await say('风雪压低了雪民村落的冰顶。夜猎队带回一枚裂开的泪冰，里面封着一段旧日迁徙的气息；与此同时，屋外雪狼不断逼近。村中长者要先保人、保火，还是保住那枚泪冰，意见并不一致。','sys');
+ var c=await optW('雪民村落·借宿',[['帮猎队守住村口，护送伤者入屋',40],['修补冰顶与火窟，保住村中老幼',35],['协助长者封存裂开的泪冰',25]]);
+ if(c===0){
+  if(await rollW(48+rlm('冰雪道')*4+rlm('力道')*2,'雪民村落·守夜盘')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你没有追进风雪，而是和猎手守住村口，逐一将伤者接回。雪狼最终退走，长者记下你的援手。道缘+1。','gold');}
+  else{S.morIdx=Math.max(0,S.morIdx-1);await say('雪狼冲散了守夜队，你护住了两名伤者，却没能守住村口的兽材。道德-1。','bad');}
+ }else if(c===1){
+  if(await rollW(55+rlm('土道')*3+rlm('炼道')*2,'雪民村落·修窟盘')){gainLife(2);await say('冰顶重新压稳，火窟也没有熄灭。村中老人和幼者熬过了这一夜，雪民分给你一份寒地蛊材，寿元恢复2年。','good');}
+  else await say('冰层裂缝比预想更深，你们只能放弃外屋，将人转移到内窟。','bad');
+ }else{
+  if(await rollW(48+rlm('冰雪道')*4+rlm('信道')*2,'雪民村落·泪冰封存')){S.tIdx=Math.min(8,S.tIdx+1);S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你按长者所教，以寒气隔开裂纹，没有取走泪冰。封存的气息显出一段迁徙旧痕。才情+1，道缘+1。','gold');}
+  else{await say('裂纹仍在扩张，长者将泪冰封入深窟。你没有强行取材，至少保住了它剩下的部分。','');}
+ }
  chr('雪民村落·借宿');
 }
 async function ltNuer(){
@@ -18455,11 +18943,18 @@ async function ltHuajia(){
  chr('华家·海市');
 }
 async function ltJiaoren(){
- await say('鲛人湾的浅礁上，一个鲛人被渔网缠住了尾鳍。礁石缝里散着几颗发亮的鲛人泪。','sys');
- var c=await optW('鲛人湾·鲛人泪',[['先帮鲛人割开渔网',45],['捡几颗鲛人泪',35],['趁它动不了多抓一把',20]]);
- if(c===0){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你割开渔网，鲛人滑进水里，在礁边停了一下才游走。道缘+1。','good');}
- else if(c===1){if(typeof gainGuCai==='function')gainGuCai(1);await say('你捡了几颗鲛人泪。鲛人看着你，没有动。蛊材+1。','');}
- else{if(typeof gainGuCai==='function')gainGuCai(2);S.morIdx=Math.max(0,S.morIdx-1);await say('你趁它被网缠住，多抓了一把鲛人泪。它挣断渔网沉进水里，再没浮上来。蛊材+2，道德-1。','bad');}
+ await say('鲛人湾的回流区，一名鲛人巡潮者被旧渔网缠住尾鳍。几颗鲛人泪卡在礁缝里，潮汐却正在转向；若不先判断水势，贸然下水的人也会被卷进海沟。远处还有一艘渔船正在靠近。','sys');
+ var c=await optW('鲛人湾·鲛人泪',[['先观察潮汐，找安全角度救人',40],['引开渔船，再潜入割网',35],['趁乱收取礁缝中的鲛人泪',25]]);
+ if(c===0){
+  if(await rollW(50+rlm('水道')*5+rlm('智道')*2,'鲛人湾·辨潮救援')){S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你等回流减弱后才下水，成功割开渔网。巡潮者没有立刻离开，而是带你看了一处安全礁道。道缘+1。','gold');}
+  else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('潮向判断出现偏差，你被回流撞向礁壁。鲛人巡潮者最终由同伴救走，你只受了些震荡。道心-1。','bad');}
+ }else if(c===1){
+  if(await rollW(48+rlm('变化道')*3+rlm('智道')*3,'鲛人湾·引船盘')){await wormUp(1);await say('你将渔船引向外海浅滩，再从另一侧割开渔网。巡潮者收回散落的泪冰，只将一份海底蛊材作为谢礼。蛊虫完善度+1。','good');}
+  else{S.morIdx=Math.max(0,S.morIdx-1);await say('渔船察觉你的动作，反而加速靠近。你只得先撤离礁区，鲛人对外来者的戒心更深。道德-1。','bad');}
+ }else{
+  if(typeof gainGuCai==='function')gainGuCai(2);S.morIdx=Math.max(0,S.morIdx-1);
+  await say('你趁巡潮者受困收走礁缝中的鲛人泪与海材。鲛人最终挣脱渔网，却记住了你的面目。蛊材+2，道德-1。','bad');
+ }
  chr('鲛人湾·鲛人泪');
 }
 async function ltYucun(){
@@ -20231,6 +20726,69 @@ async function doKeyTrial(n,force){
   await fateWarMain();
   return;
  }
+ /* v3.29 方源追杀触发盘 */
+ if(n==='方源·暗线收紧'||n==='方源·截道追杀'){
+  var huntDeep=n==='方源·截道追杀';
+  var beh=typeof lt2FangyuanBehavior==='function'?lt2FangyuanBehavior():null;
+  if(huntDeep){
+   await say('杀意先到。你还没看清来人，一只残缺的手臂已经从影里探出——古月方源。','bad');
+   await say('仙胎在你空窍里轻轻一震。他不是来谈的。','sys');
+   if(beh&&beh.act)await say(beh.act,'sys');
+  }else{
+   await say('商路、洞天、甚至一处临时落脚的废墟——你刚稳住气息，对面的人影就抬起了头。','bad');
+   await say('古月方源。不是宿命塔下的那一战，却也不是偶遇。','sys');
+   if(beh&&beh.act)await say(beh.act,'sys');
+   else await say('他像在核对一笔账：交过手的，动过机缘的，都要收一收利息。','sys');
+  }
+  var hOpts=huntDeep
+   ?[['硬刚——截道之仇，躲不掉',40],['周旋脱身，宁弃眼前机缘',35],['把战场引向第三方势力',25]]
+   :[['正面接他一招',38],['周旋脱身',37],['把冲突引向旁人',25]];
+  var hi=await optW(huntDeep?'方源·截道追杀':'方源·暗线收紧',hOpts);
+  if(hi===0){
+   await say('你没有退。刀光对刀光。','bad');
+   var hr=await fangyuanBossBattle({integrated:true,ctx:huntDeep?'截道追杀':'暗线收紧'});
+   var hout=(hr&&hr.outcome)||'lose';
+   if(hout==='win'){
+    try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('win',n);}catch(e){}
+    await say(huntDeep?'他退进影里，袖中空空。仙胎仍在你这边——这一次，他连试探都带了杀意。':'他退开半步，像只是来确认你还活着、还值得忌惮。','gold');
+   }else if(hout==='hurt'||hout==='narrow'){
+    try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('fight',n);}catch(e){}
+    await say('你带着伤退开。他没有赶尽杀绝——不是仁慈，是还有更大的局。','bad');
+   }else if(hout==='skip'){
+    await say('这一战没有真正打满。','sys');
+   }else{
+    try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('fight',n);}catch(e){}
+   }
+  }else if(hi===1){
+   var escP=huntDeep?Math.min(72,38+(S.lv||0)*3+(S.tIdx||0)*2):Math.min(80,48+(S.lv||0)*3+(S.tIdx||0)*2);
+   if(await rollW(escP,'方源·脱身盘（'+escP+'%）')){
+    spendLife(huntDeep?3:1);
+    try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('fight',n);}catch(e){}
+    await say(huntDeep?'你弃下一处立足点，换得一条活路。杀意在身后擦过，没有再追——像是在说：下次不会只是试探。':'你翻进侧道，气机乱了一阵。他没有穷追，只留下一句几乎听不清的话：账，还没完。','bad');
+   }else{
+    await say('脱身失败。他已经封住退路。','bad');
+    var hr2=await fangyuanBossBattle({integrated:true,ctx:huntDeep?'截道追杀·脱身失败':'暗线收紧·脱身失败'});
+    var hout2=(hr2&&hr2.outcome)||'lose';
+    if(hout2==='win'){try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('win',n);}catch(e){}await say('你反而压了他一轮。他退时看了你一眼，像在改写心里的名单。','gold');}
+    else if(hout2==='hurt'||hout2==='narrow'){try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('fight',n);}catch(e){}await say('你重伤脱身。他没有补刀。','bad');}
+    else{try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('fight',n);}catch(e){}}
+   }
+  }else{
+   var thirdP=Math.min(78,50+(S.tIdx||0)*2+(S.flags&&S.flags.fyWary?6:0));
+   if(await rollW(thirdP,'方源·借势盘（'+thirdP+'%）')){
+    S.flags.daoYuan=(S.flags.daoYuan||0)+1;
+    try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('fight',n);}catch(e){}
+    await say('第三方的气机压过来的一瞬，他收了杀着。不是怕他们——是不想在这里把底牌翻光。道缘+1。','gold');
+   }else{
+    S.pctMods-=0.04;spendLife(2);
+    try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('fight',n);}catch(e){}
+    await say('你想借的人没有到场。你挨了一记，狼狈退开（权重-4%）。','bad');
+   }
+  }
+  if(!hasMark(n))S.marks.push(n);
+  chr(n);
+  return;
+ }
  /* v2.32：南疆梦境战场——争夺完整梦境资源点，不把梦境写成仙蛊或洞天。 */
  /* v2.32：红莲石莲岛核心争夺——完整取得石莲岛真传；悔蛊由苍蓝龙鲸洞天独立取得。 */
  if(n==='红莲石莲岛·真传争夺'){
@@ -20410,6 +20968,7 @@ async function doKeyTrial(n,force){
   S.flags.huxianBlessedLandOwned=true;
   if(typeof setWorldAssetOwner==='function')setWorldAssetOwner('狐仙福地','玩家','狐仙福地·完整认主','原著狐仙福地完整洞天；玩家在与方源同阶段窗口完成认主与守地');
   if(typeof setWorldPersonState==='function')setWorldPersonState('方源','狐仙福地完整归属已被玩家夺取，原定福地成仙捷径受阻','狐仙福地·完整认主','游戏原创历史偏移');
+  try{if(typeof lt2RecordFangyuanCausal==='function')lt2RecordFangyuanCausal('footprint','狐仙福地·完整认主');}catch(e){}
   if(typeof setWorldFactionState==='function')setWorldFactionState('仙鹤门','夺地失败，对玩家怀恨','狐仙福地·完整认主','游戏原创历史偏移');
   S.flags.worldAssets=S.flags.worldAssets||{};
   S.flags.worldAssets['狐仙福地']={id:'狐仙福地',name:'狐仙福地',state:'完整狐仙福地',owner:'玩家',source:'狐仙福地·完整认主',acquiredAge:S.age,basis:'原著完整狐仙福地；玩家于同阶段窗口完成地灵认主与守地'};
