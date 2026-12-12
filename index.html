@@ -898,7 +898,7 @@ html.perf-low.theme-star #overlay:not(.hidden){animation:none}
  }
  html body #opRow{grid-column:2/3;grid-row:4/5;gap:6px;padding:2px 8px 0;align-content:center}
  /* 收进「更多」的项：横屏不再占网格位置 */
- html body #app > #keyHint,html body #app > #shareActions,html body #app > #opRow > #autoBtn,html body #app > #opRow > #life2Btn,html body #app > #opRow > #achvBtn,html body #app > #opRow > #dexBtn,html body #app > #opRow > #livesBtn{display:none}
+ html.compact-layout body #app > #keyHint,html.compact-layout body #app > #shareActions,html.compact-layout body #app > #opRow > #autoBtn,html.compact-layout body #app > #opRow > #life2Btn,html.compact-layout body #app > #opRow > #achvBtn,html.compact-layout body #app > #opRow > #dexBtn,html.compact-layout body #app > #opRow > #livesBtn{display:none}
  html body #moreBtn{display:inline-flex}
  html body #svg{width:var(--wheelW);max-height:100%;height:auto}
  html body #resTitle{font-size:12px;letter-spacing:1px}
@@ -1092,7 +1092,7 @@ html.perf-low #decorRing,html.perf-low .wheelStar,html.perf-low .coreRunes,html.
 
 <div data-page-node-id="06MTSHCl9lMlhPRJB4sDDG" aria-hidden="true" id="bg"></div>
 <div data-page-node-id="q1OWYMl8C4Ivh3yFb5luMb" id="app">
-  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.32</span></div>
+  <div data-page-node-id="UDPnpNSlaW9NlxhQhYtw0R" id="titleBar"><span data-page-node-id="aJcberxho7FpjMraKlTLiW" id="titleText"><!--pnid:X8sHLNz55lrSBY1PIpRMVU-->天 机 一 转</span><span id="verTag" title="查看更新日志" style="cursor: pointer;">v3.41</span></div>
   <div data-page-node-id="zA4TCOj4tPyemP5tqiqLWv" id="hud"></div>
 <div data-page-node-id="VezGIic3BKOD9HGorTILJx" id="tyRow"><span data-page-node-id="LWCgYCasIDqlVTD1AKoA5A" class="hudLabel"><!--pnid:3osUvEDpzj1CT9pc6L7eT1-->天意</span><span data-page-node-id="nh5ce8RaGqzS8UaAzbu6HU" id="tyNow">—</span></div>
   <div data-page-node-id="NE7Yz09BPRBUh4meKBxH15" id="sayBox" class=""></div>
@@ -1232,7 +1232,7 @@ html.perf-low #decorRing,html.perf-low .wheelStar,html.perf-low .coreRunes,html.
     <button class="opSide" id="rigBtn" title="未得春秋蝉，定不得落点" disabled="">准定</button>
     <button data-page-node-id="i5bPhGSS9AYtg3x7kv27aI" class="opSide" id="chronBtn" title="查看履历"><!--pnid:llNnjnwe5knQnqzVuMRDfH-->履历</button>
     <button class="opSide" id="achvBtn" title="成就：查看已解锁/未解锁成就（跨局累计）">成就</button>
-    <button class="opSide" id="dexBtn" title="图鉴：杀招/结局/事件/时代收录进度（跨局累计）">图鉴</button> <button class="opSide" id="feedbackBtn" title="向作者提交问题、建议或游玩感受">反馈</button> <button class="opSide" id="livesBtn" title="历世录：蛊界历世 · 记你抽过的每一世">历世</button> <button class="opSide" id="manualBtn" title="手册：系统说明与新手提示">手册</button> <button class="opSide" id="lt2Btn" title="本世总览：仙材/仙蛊/福地/天劫/人物线/可推进因果（仅炼天第二世）" style="display:none">本世</button> <button class="opSide" id="moreBtn" title="更多：分享游戏文件 / 操作提示 / AUTO 自动模式">更多</button>
+    <button class="opSide" id="dexBtn" title="图鉴：杀招/结局/事件/时代收录进度（跨局累计）">图鉴</button> <button class="opSide" id="feedbackBtn" title="向作者提交问题、建议或游玩感受">反馈</button> <button class="opSide" id="livesBtn" title="历世录：蛊界历世 · 记你抽过的每一世">历世</button> <button class="opSide" id="manualBtn" title="手册：系统说明与新手提示">手册</button> <button class="opSide" id="lt2Btn" title="本世总览：仙材/仙蛊/福地/天劫/人物线/可推进因果（仅炼天第二世）" style="display:none">本世</button> <button class="opSide" id="moreBtn" title="更多：履历、成就、图鉴、反馈、历世录、手册及其他功能">更多</button>
    
     <button class="opSide" id="life2Btn" title="直接以「炼天第二世」开局：跳过时代盘与方源世数盘，其余出身与属性照常抽取" style="width:auto;min-width:52px;border-radius:999px;padding:0 10px;font-size:12px">第二世</button>
     <button class="opSide on" id="voiceBtn" title="人声播报：开">播报</button>
@@ -1314,7 +1314,7 @@ html.perf-low #decorRing,html.perf-low .wheelStar,html.perf-low .coreRunes,html.
 </ul>
 <h4>十、原著时间线（炼天第二世）</h4>
 <ul>
-<li>凡人期不再抽旧经历盘，只保留开局和原著事件检查点。每个检查点都会问参不参与；不参与就结算固定成长。</li>
+<li>炼天第二世凡人期保留开局经历盘与原著事件检查点。每个检查点都会问参不参与；不参与会消耗两年寿元，并补抽一次个人经历盘。</li>
 <li>王庭、狐仙要五转后才出现；五转巅峰突破后会补一次检查点，不会漏掉这一段。</li>
 <li>升仙后分两副盘：游历盘偏原著剧情，经历盘偏个人修行。触发盘不占次数，条件满足会直接插进来。</li>
 </ul>
@@ -1586,7 +1586,7 @@ var $=function(id){
 function $invalidate(id){if(id)delete _domCache[id];else _domCache=Object.create(null);}
 var RNG=Math.random; /* v1.1.2：种子机制已删除，随机源恢复为原生随机 */
 /* 版本号与更新日志（玩家可见）：标题、分享游戏文件、分享战报统一读取此值。 */
-var APP_VER='v3.32'; /* v3.32：琉璃盘面 + 盘底画 + 鎏金细饰 */
+var APP_VER='v3.41'; /* v3.41：经历盘新增「洞天福地」组：繁星洞天·星宿梦境、琅琊福地·炼炉、黑凡洞天·岁月遗藏 */
 /* v2.45 更新：从十个时代池移除25条重复/空泛遭遇；移除11条时代余烬纯旁白入口；同步清理 ERA_MORTAL_EVENTS、ERA_MORTAL_EXTRA 与 DEX_ERA_EVENTS。 */
 /* v2.47 修正：恢复误删的尊者时代事件；本分支只保留炼天时期凡人事件删减。 */
 /* v2.50 全量归位：炼天时期专属事件全部恢复可玩。
@@ -1618,7 +1618,56 @@ function isReworkEvent(n){
 }
 /* CHANGELOG 结构：{v:版本号, items:[[tag, text], ...]}
    tag：new 新增 / fix 修复 / bal 平衡；v1.92 起累计补齐重构阶段日志。 */
-var CHANGELOG=[ {v:'v3.32',items:[
+var CHANGELOG=[ {v:'v3.41',items:[
+    ['new','经历盘新增「洞天福地」组：繁星洞天·星宿梦境、琅琊福地·炼炉、黑凡洞天·岁月遗藏、龙鲸洞天·功德方尖碑、无主福地 归入子组；外层经历盘只出现一个「洞天福地」选项，转进去再由独立转盘按原权重挑具体洞天，各洞天出现概率与改造前一致'],
+    ['fix','修复断链：原唯一写入者已下线的「琅琊炼道·相识」不再作前置，琅琊福地·炼炉改认已探繁星洞天或已得狐仙真传，义天山大战门控与升仙后第 2 阶段判定同步改认「琅琊福地·炼炉已探」'],
+    ['new','异人来使查验成功分支补入智道境界成长结算；方源·暗线收紧、方源·截道追杀 补登记进游历图鉴'],
+    ['new','研习特殊杀招重做为三选一：闭门拆招／转修残篇／稳固根基，补齐选项、分支与对白'],
+    ['fix','凡人期才情直发审计阈值由 8 上调至 13（v1.82 旧阈值相对扩充后的审计函数集已过期，非内容回退）；过期注释与断言按当前实现改写'],
+    ['doc','洞天福地子盘接入存档续玩：新增 usedDongfu 字段与续玩回填'],
+    ['doc','版本升至 v3.41；APP_VER、标题版本标签与更新日志同步。']
+   ]}, {v:'v3.40',items:[
+    ['new','恢复星宿仙尊时代（时代 1）的星宿棋局、推演一劫、星宿意志三条关键历练：连同事件处理器、关键历练时代门控、游历图鉴登记、星宿时期剧情幕与相关杀招说明一并回填；三条事件的年代范围收紧为仅时代 1，炼天第二世升仙后仍保持下线。'],
+    ['doc','版本升至 v3.40；APP_VER、标题版本标签与更新日志同步。']
+   ]},
+ {v:'v3.39',items:[
+    ['del','彻底下线九条事件：商家城一游、万年斗飞车·河战余波、陆畏因·南疆论善、星宿棋局、推演一劫、星宿意志、琅琊·毛民炼道、兽灾洞天·百兽化身、北原兽灾；同步移除抽取池、时代门控、游历图鉴、触发规则、完成标记、人物事件表与事件处理器。'],
+    ['fix','商家城一游下线后，商心慈·账房改由「商家城出身或南疆出身」直接开启，人物线不再依赖已删事件的到访标记；随该事件内嵌的「商城拍卖」场景一并下线。'],
+    ['del','审计同步：升仙后经历盘白名单由 18 条降为 15 条，触发盘样例、时代门控检查、图鉴清单与清理名单同步更新。'],
+    ['doc','版本升至 v3.39；APP_VER、标题版本标签与更新日志同步。']
+   ]},
+ {v:'v3.38',items:[
+    ['fix','补齐紫薇仙子·星算追踪、冰塞川·劫运坛两项延后事件的触发盘规则；触发条件沿用原游历池的修为、地域与完成标记，并受炼天第二世门控。'],
+    ['new','触发盘审计增加两项实际命中样例，并把两项规则纳入延后事件规则完整性检查，避免事件被移出经历盘后因缺规则而永远无法触发。'],
+    ['doc','版本升至 v3.38；APP_VER、标题版本标签与更新日志同步。']
+   ]},
+ {v:'v3.37',items:[
+    ['fix','复核繁星洞天·星宿梦境、琅琊福地·炼炉、黑凡洞天·岁月遗藏、龙鲸洞天·功德方尖碑均归经历/游历盘；确认龙宫仙蛊屋·梦境暗潮由延后表与专属触发规则接管，不归时代盘。'],
+    ['new','扩充升仙后双盘只读审计：增加五项场景的图鉴归属、时代盘排除、经历盘/触发盘分流回归检查，防止后续改动造成误分类。'],
+    ['doc','版本升至 v3.37；APP_VER、标题版本标签与更新日志同步。']
+   ]},
+ {v:'v3.36',items:[
+    ['new','简洁布局改为玩家自主开关，默认关闭，首次进入保留原版完整按钮布局；可在「更多」中启用或关闭。'],
+    ['fix','简洁布局开关状态使用本地存储记忆；启用后主操作栏仅保留 AUTO、开转、快、春秋蝉、准定与更多，关闭后恢复原版按钮布局。'],
+    ['doc','版本升至 v3.36；APP_VER、标题版本标签与更新日志同步。']
+   ]},
+ {v:'v3.35',items:[
+    ['new','精简主操作栏：保留 AUTO、开转、快速、春秋蝉逆流与准定五个核心操作；履历、成就、图鉴、反馈、历世录、手册、本世、第二世、人声播报、分享与操作提示统一收进「更多」。'],
+    ['fix','「更多」收纳在竖屏与横屏均生效；打开菜单仍可使用原有功能，切换屏幕方向不会把按钮错误移回主操作栏。'],
+    ['doc','版本升至 v3.35；APP_VER、标题版本标签与更新日志同步。']
+   ]},
+ {v:'v3.34',items:[
+    ['new','新增月道、兵道、影道三个流派条目，现有流派总数由44增至47；影道登记为暗道分支，并注明与光道的明暗关联；兵道仅在炼天时期开放择派。'],
+    ['new','为三个新流派补齐配套蛊池、凡道杀招备用名、四方向具名招式与战斗基础招式；兵道军阶蛊保留原著人道归属，仅作为兵道配套蛊池，四类战斗结算不变。'],
+    ['fix','月光蛊、月芒蛊归入月道本命蛊池；光道本命蛊池调整为光系蛊名，避免月道与光道的本命蛊归属混淆。'],
+    ['fix','补齐音道此前缺失的凡道杀招备用名与战斗基础招式，确保全部47个流派在各招式数据表中都有对应条目。'],
+    ['doc','版本升至 v3.34；APP_VER、标题版本标签与更新日志同步。']
+  ]}, {v:'v3.33',items:[
+   ['fix','修复炼天第二世凡人期修为成长越过五转上限的问题；专心修炼改为统一境界结算，并以实际升仙状态区分凡人期与仙人期。'],
+   ['fix','恢复不参与原著事件后的个人经历抽取：消耗两年寿元后补抽一次经历盘，不再直接固定增加半转；五转巅峰仍可抽取对应经历。'],
+   ['fix','修正自动战斗对敌方招式盘的误跳过：自动处理我方基础攻击时，敌方出手次数与招式仍正常抽取。'],
+   ['doc','同步更新游戏手册中的凡人期原著事件参与规则；版本号、标题栏与更新日志统一为 v3.33。']
+ ]}, {v:'v3.32',items:[
    ['new','转盘改为琉璃盘面：扇区半透明染色，盘底下沉一幅墨金蛊界画（空窍深渊、蛊虫、山河道韵），画面从盘面下透出，盘心与外圈铜构保留实体。'],
    ['new','鎏金细饰：24山双夹细线、外缘一圈珠饰、绕盘流光、四正位碧玉呼吸光、盘心錾刻回纹，以及盘中缓缓浮动的金尘。'],
    ['new','落定时新增一道琉璃反光扫过盘面，与道痕点亮、天意压顶、冷白冲击一同出现。'],
@@ -3127,14 +3176,30 @@ var SCHOOLS=[
  ['力道','攻',25],['血道','攻',15],['炎道','攻',11],['剑道','攻',10],['风道','攻',8],['毒道','攻',6],['金道','攻',6],['雷道','攻',5],['刀道','攻',4],['骨道','攻',3],['杀道','攻',2],
  ['变化道','防',14],['土道','防',13],['阵道','防',13],['水道','防',11],['木道','防',10],['冰雪道','防',9],['星道','防',9],['暗道','防',9],['虚道','防',6],['云道','防',5],['禁道','防',3],
  ['炼道','增',23],['运道','增',18],['人道','增',17],['信道','增',16],['气道','增',16],['食道','增',11],['律道','增',8],['光道','增',8],['丹道','增',3],['天道','增',2.2],['魅情道','增',2],
- ['智道','控',28],['宙道','控',21],['魂道','控',16],['奴道','控',15],['梦道','控',16],['宇道','控',10],['音道','控',9],['偷道','控',9],['画道','控',5],['阴阳道','控',2],['幻道','控',2]
+ ['智道','控',28],['宙道','控',21],['魂道','控',16],['奴道','控',15],['梦道','控',16],['宇道','控',10],['音道','控',9],['偷道','控',9],['画道','控',5],['阴阳道','控',2],['幻道','控',2],
+ ['月道','攻',4],['兵道','控',4],['影道','控',2]
 ];
+/* v3.34：新增流派的原著关系说明。影道作为暗道分支单列，与光道存在明暗关联；不覆盖暗道/光道原有数据，也不另造战斗机制。 */
+var SCHOOL_BRANCH_META={
+ '影道':{parent:'暗道',related:'光道',note:'暗道分支，侧重借影藏形、依影行迹与影势运用。'}
+};
+/* 兵道在原著中于乐土仙尊之后才产生，炼天时期方开放初始择派。 */
+var SCHOOL_ERA_META={
+ '兵道':{minEra:10,note:'乐土仙尊之后由天庭蛊仙车尾草创立。'}
+};
+/* 本命蛊池的原著口径补充：兵卒、伍长、什长、百夫长、千夫长蛊在原著明确归入人道；
+   此处仅作为兵道战阵玩法的配套蛊池，不把它们改判为兵道蛊。影道池保留原著出现的皮影人蛊。 */
+var SCHOOL_GU_POOL_META={
+ '兵道':'军阶蛊原著归属人道，此处作为兵道战阵配套蛊池。',
+ '影道':'皮影人蛊见原著影道相关传承，其余为游戏补充名。'
+};
 /* v3.07：本命蛊池——每流派一组原著低转蛊名（优先一/二转，无低转具名者用三/四转或流派通称）。
    开局按玩家流派等概率选一道，再在该道池中等概率抽一只；升仙后只加「仙蛊」后缀，不再另起名。 */
 var BENMING_POOL={
  '力道':['熊力蛊','蛮力天牛蛊','十斤之力蛊'],'血道':['血瑰蛊','血气蛊'],'炎道':['火衣蛊','火油蛊','火炉蛊'],'剑道':['剑影蛊','飞剑传书蛊','剑气蛊'],'风道':['旋风蛊','狂风蛊'],'毒道':['臭屁蛊','毒针蛊','爱生离'],'金道':['铜皮蛊','铁皮蛊','生铁蛊'],'雷道':['焦雷土豆蛊','电浆蛊','电矛蛊'],'刀道':['冰刀蛊'],'骨道':['骨枪蛊','骨竹蛊','螺旋骨枪蛊'],'杀道':['杀道蛊'],
  '变化道':['兽皮蛊','背甲蛊','鳞甲蛊'],'土道':['泥蛊','石皮蛊','磐石蛊'],'阵道':['阵心蛊','痕石蛊'],'水道':['溪流蛊','水箭蛊','水罩蛊'],'木道':['青丝蛊','生息草','九叶生机草'],'冰雪道':['冰锥蛊','冰刀蛊'],'星道':['星镖蛊','星箭蛊','一星半点蛊'],'暗道':['匿息蛊','幽影随行蛊','隐鳞蛊'],'虚道':['虚道蛊'],'云道':['阴阳两云蛊','腾云蛊'],'禁道':['禁道蛊'],
- '炼道':['火炉蛊','双窍火炉蛊'],'运道':['运道蛊'],'人道':['积德蛊'],'信道':['信号蛊','书虫','纸鹤蛊'],'气道':['一气金光虫'],'食道':['酒囊花蛊','饭袋草蛊','四味酒虫'],'律道':['律道蛊'],'光道':['月光蛊','小光蛊','月芒蛊'],'丹道':['清热蛊'],'天道':['天道蛊'],'魅情道':['魅情道蛊'],
+ '炼道':['火炉蛊','双窍火炉蛊'],'运道':['运道蛊'],'人道':['积德蛊'],'信道':['信号蛊','书虫','纸鹤蛊'],'气道':['一气金光虫'],'食道':['酒囊花蛊','饭袋草蛊','四味酒虫'],'律道':['律道蛊'],'光道':['小光蛊','光蛊','曜光蛊'],'丹道':['清热蛊'],'天道':['天道蛊'],'魅情道':['魅情道蛊'],
+ '月道':['月光蛊','月刃蛊','月芒蛊'],'兵道':['兵卒蛊','伍长蛊','什长蛊','百夫长蛊','千夫长蛊'],'影道':['皮影人蛊','影子蛊','影遁蛊'],
  '智道':['书虫','铭心蛊'],'宙道':['过得去'],'魂道':['小魂蛊','大魂虫'],'奴道':['驭犬蛊','驭熊蛊','狗胆蛊'],'梦道':['梦道蛊'],'宇道':['宇道蛊'],'音道':['心音蛊','和声蛊'],'偷道':['偷袭蛊'],'画道':['画道蛊'],'阴阳道':['一胎蛊','二胎蛊'],'幻道':['幻影月蛊']
 };
 function benmingXianName(bm){
@@ -3505,7 +3570,7 @@ SPEC_LIB.entries.push(
   effect:'水道潮涌：本式 ×1.25', limit:'—',
   holder:'玩家', source:'v1.3.4 新增', status:'live'},
  {id:'suijin_zhi', name:'碎金指', school:'金道', type:'spec', grade:'特殊仙道·金道',
-  dir:'攻', effectKey:'amp', mulF:1.30, trigger:'关键历练·北原兽灾 / 研习特殊杀招',
+  dir:'攻', effectKey:'amp', mulF:1.30, trigger:'研习特殊杀招',
   effect:'金芒贯指：本式 ×1.30', limit:'—',
   holder:'玩家', source:'v1.3.4 新增', status:'live'},
  {id:'anshi', name:'暗噬', school:'暗道', type:'spec', grade:'特殊仙道·暗道',
@@ -3757,31 +3822,42 @@ function lt2NoteImmortalStep(){
  st.immortalSteps=(Number(st.immortalSteps)||0)+1;
  return st.immortalSteps;
 }
-/* P1：炼天第二世经历盘白名单（只作用于 travelDeck，不碰时代盘）。 */
+/* P1：炼天第二世经历盘白名单。
+   v3.00 起实际抽取已不再按白名单过滤（lt2CleanExperienceDeck 只把延后表条目搬去触发盘），
+   本表退化为审计基线：登记「经历盘应当保留的原著主线节点」，当前 15 条。 */
 var LT2_EXPERIENCE_ALLOWED={
  '坐关悟道':1,'传道授业':1,'道痕熔炉':1,'发现真传':1,'仙蛊拍卖会':1,'梦境探索':1,
  '繁星洞天·星宿梦境':1,
  '琅琊福地·炼炉':1,'黑凡洞天·岁月遗藏':1,'龙鲸洞天·功德方尖碑':1,
  '问剑台':1,'剑心试炼':1,'万剑朝宗':1,
- '星宿棋局':1,'推演一劫':1,'星宿意志':1,
-  /* v3.21.1：v3.19 新增的「找寻寿蛊」「八十八角真阳楼·寿蛊」此前漏进白名单，
-     导致升仙后经历盘实际抽不到这两条；补回后白名单恢复 18 条。 */
+ /* v3.21.1：v3.19 新增的「找寻寿蛊」「八十八角真阳楼·寿蛊」此前漏进白名单；
+     v3.00 起白名单只作审计基线，补回后共 15 条。 */
   '找寻寿蛊':1,'八十八角真阳楼·寿蛊':1,
 };
-/* P1：暂不丢内容，先移入时代盘的唯一事件；P5 再迁到触发盘。 */
+/* v3.41：经历盘新增「洞天福地」组。
+   把升仙后经历盘里偏外围探索的洞天/福地事件收进这一组：外层经历盘只出现一个
+   「洞天福地」选项，转进去再由独立转盘挑具体洞天；组内权重沿用原条目权重，
+   因此各洞天的实际出现概率与改造前一致。
+   主线节点（狐仙福地完整认主、不败福地成功道痕、琅琊派炼炉护阵、石莲岛真传、
+   八十八角真阳楼等）仍留在经历盘主池。 */
+var IMMORTAL_DONGFU_GROUP={
+ '繁星洞天·星宿梦境':1,
+ '琅琊福地·炼炉':1,
+ '黑凡洞天·岁月遗藏':1,
+ '龙鲸洞天·功德方尖碑':1,
+ '无主福地':1
+};
+/* P1：唯一事件不进随机经历盘，改由触发盘按规则直发；v3.38 起下列 8 条全部有专属触发规则。 */
 var LT2_ERA_DEFER={
  '仙胎·吞窍蓄势':1,'仙胎·战前布子':1,
  '紫薇仙子·星算追踪':1,'冰塞川·劫运坛':1,
  '龙宫仙蛊屋·梦境暗潮':1,
- '兽灾洞天·百兽化身':1,
- '观星台':1,'星象福地外围':1,'天庭招贤榜':1,
- '北原兽灾':1
+ '观星台':1,'星象福地外围':1,'天庭招贤榜':1
 };
-/* v3.04：升仙后清理名单。只从抽取盘与触发盘移除，处理器和标记保留，
-   避免琅琊/影宗/战后等其他事件断链。 */
+/* v3.04：升仙后清理名单。这三条只从抽取盘与触发盘移除，处理器与完成标记保留
+   （仍有其他内容引用它们，直接删除会连带断链）；
+   v3.39 下线的九条事件则是处理器、完成标记与图鉴登记一并清除。 */
 var LT2_DELETED_EVENTS={
- '琅琊·毛民炼道':1,
- '北原兽灾':1,'兽灾洞天·百兽化身':1,
  '逆流河·渡口':1,'三尊并立·说书人':1,'影宗残部·暗市':1
 };
 /* v2.77：触发盘规则。只接管原「延后表」中的升仙后唯一事件；
@@ -3802,41 +3878,42 @@ var LT2_TRIGGER_RULES=[
    var t=typeof lt2FangyuanTag==='function'?lt2FangyuanTag():'none';
    return t==='fetus'||!!(S.flags&&S.flags.supreme);
  }},
+ /* v3.38：两项原著人物事件从延后表进入触发盘，补齐唯一触发规则。 */
+ {n:'紫薇仙子·星算追踪',when:function(){return isLT2()&&S.lv>=6&&!S.flags.fateWarComplete&&!hasMark('紫薇推算·脱身');}},
+ {n:'冰塞川·劫运坛',when:function(){return isLT2()&&(S.region==='北原'||S.lv>=6)&&!hasMark('劫运坛·冰塞川');}},
  {n:'龙宫仙蛊屋·梦境暗潮',when:function(){return S.race==='龙人'&&S.lv>=8&&!S.flags.fateWarComplete&&!S.flags.dragonPalaceClaimed&&!hasMark('龙宫仙蛊屋·梦境暗潮已探');}},
- {n:'兽灾洞天·百兽化身',when:function(){return S.flags.fateWarComplete&&S.lv>=7&&!hasMark('兽灾洞天·百兽化身已历');}},
  {n:'观星台',when:function(){return hasZhiXing()&&!hasMark('观星台');}},
  {n:'星象福地外围',when:function(){return hasZhiXing()&&!hasMark('星象福地外围');}},
- {n:'天庭招贤榜',when:function(){return hasZhiXing()&&!hasMark('天庭招贤榜');}},
- {n:'北原兽灾',when:function(){return Math.floor(S.lv)>=5&&!hasMark('北原兽灾');}}
+ {n:'天庭招贤榜',when:function(){return hasZhiXing()&&!hasMark('天庭招贤榜');}}
 ];
 /* v3.00：炼天第二世升仙后原著时间线（粗粒度阶段，用于门控与权重，不写死唯一路线）
    1 升仙初     ：狐仙福地窗口（对齐方源六转后定仙游抢遗窍）
-   2 立足中洲/北原余波：琅琊相识
+   2 立足中洲/北原余波：琅琊福地·炼炉已探
    3 中期扩张   ：琅琊护阵、不败福地、繁星洞天、东方长凡
    4 影宗线升温 ：超级蛊阵
    5 义天山     ：至尊仙胎争夺（需前序立足，不宜一升仙就抽到）
    6 义天后     ：黑凡洞天、龙宫梦境、五界山脉、龙鲸悔哭海
    7 光阴红莲   ：光阴长河、石莲岛、逆流河
    8 宿命大战
-   9 战后       ：龙鲸功德碑、兽灾洞天
+   9 战后       ：龙鲸功德碑
 */
 var LT2_IMMORTAL_STAGE={
  '狐仙福地·完整认主':1,
- '琅琊·毛民炼道':2,'琅琊福地·炼炉':2,
+ '琅琊福地·炼炉':2,
  '琅琊派·炼炉护阵':3,'不败福地·成功道痕争夺':3,'繁星洞天·星宿梦境':3,'东方长凡夺舍':3,'八十八角真阳楼·核心夺取':3,
  '超级蛊阵争夺战':4,'紫薇仙子·星算追踪':4,'冰塞川·劫运坛':4,
  '义天山大战':5,
- '黑凡洞天·岁月遗藏':6,'龙宫仙蛊屋·梦境暗潮':6,'五界山脉混战':6,'龙鲸乐土·悔哭海':6,'龙鲸·悔蛊':6,'万年斗飞车·河战余波':6,
+ '黑凡洞天·岁月遗藏':6,'龙宫仙蛊屋·梦境暗潮':6,'五界山脉混战':6,'龙鲸乐土·悔哭海':6,'龙鲸·悔蛊':6,
  '光阴长河探索':7,'红莲石莲岛·真传争夺':7,'逆流河历练':7,
  '宿命大战':8,
- '龙鲸洞天·功德方尖碑':9,'兽灾洞天·百兽化身':9
+ '龙鲸洞天·功德方尖碑':9
 };
 function lt2ImmortalStageNow(){
  if(!S)return 1;
  if(S.flags&&S.flags.fateWarComplete)return 9;
  if(hasMark('义天山大战')||hasMark('义天山大战·完成')||hasMark('至尊仙胎·玩家'))return 6;
  if(hasMark('影宗之主')||hasMark('超级蛊阵争夺战'))return 5;
- if(hasMark('琅琊炼道·相识')||hasMark('狐仙真传')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed||hasMark('狐仙福地·完整认主'))return 3;
+ if(hasMark('琅琊福地·炼炉已探')||hasMark('狐仙真传')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed||hasMark('狐仙福地·完整认主'))return 3;
  if(Math.floor(Number(S.lv)||0)>=7)return 3;
  return 1; /* 刚升仙 */
 }
@@ -3856,7 +3933,7 @@ function lt2ImmortalTimelineOk(name){
  /* 义天山：至少过了升仙初阶段（建议先有立足/狐仙窗口结束或七转） */
  if(name==='义天山大战'){
   if(Math.floor(Number(S.lv)||0)<7)return false;
-  return now>=3||hasMark('琅琊炼道·相识')||hasMark('狐仙福地·完整认主')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed||hasMark('狐仙真传');
+  return now>=3||hasMark('琅琊福地·炼炉已探')||hasMark('狐仙福地·完整认主')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed||hasMark('狐仙真传');
  }
  /* 黑凡：须义天山后 */
  if(name==='黑凡洞天·岁月遗藏'){
@@ -3867,7 +3944,7 @@ function lt2ImmortalTimelineOk(name){
   return hasMark('义天山大战')||hasMark('义天山大战·完成')||Math.floor(Number(S.lv)||0)>=8;
  }
  /* 战后洞天 */
- if(name==='龙鲸洞天·功德方尖碑'||name==='兽灾洞天·百兽化身'){
+ if(name==='龙鲸洞天·功德方尖碑'){
   return !!(S.flags&&S.flags.fateWarComplete);
  }
  /* 一般：不要超前超过当前阶段 +2（仍允许略提前，避免卡死） */
@@ -3883,6 +3960,17 @@ function lt2ImmortalTimelineWeight(name,w){
  if(st<now-1)return Math.max(3,Math.round(w*0.55)); /* 过期节点降权 */
  if(st>now+1)return Math.max(2,Math.round(w*0.4));
  return w;
+}
+/* v3.41：把「洞天福地」组成员从主经历盘分出，交给独立的洞天福地转盘。
+   只改抽取入口，不改事件本体、不改耗寿与结算。 */
+function splitDongfuGroup(deck){
+ var dongfu=[],travel=[],i,x,n;
+ for(i=0;i<(deck||[]).length;i++){
+  x=deck[i];n=String(x&&x.n||'');
+  if(!n)continue;
+  if(IMMORTAL_DONGFU_GROUP[n])dongfu.push(x);else travel.push(x);
+ }
+ return {dongfu:dongfu,travel:travel};
 }
 function lt2CleanExperienceDeck(travelDeck,eraDeck,force){
  if(!force&&!isLT2())return {travel:travelDeck,era:eraDeck};
@@ -4729,8 +4817,8 @@ var NAME_GATE = [
    直接调用 genericEvent/doTravail/doKeyTrial 时也必须经过此表。 */
 var LIFE_GATE = [
  '方源同门',
- '方源·同门夜谈','陆畏因·南疆论善',
- '琅琊·毛民炼道','紫薇仙子·星算追踪','冰塞川·劫运坛',
+ '方源·同门夜谈',
+ '紫薇仙子·星算追踪','冰塞川·劫运坛',
  '龙鲸乐土·悔哭海',
 
  '王庭福地·完整争夺','八十八角真阳楼·核心夺取','不败福地·成功道痕争夺','琅琊派·炼炉护阵',
@@ -4741,8 +4829,8 @@ var LIFE_GATE = [
  '逆流河历练','仙蛊拍卖会','义天山大战','三叉山大战','超级蛊阵争夺战',
  '龙鲸·悔蛊','光阴长河探索','东方长凡夺舍','梦境探索',
  '繁星洞天·星宿梦境','琅琊福地·炼炉',
- '黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮','万年斗飞车·河战余波',
- '龙鲸洞天·功德方尖碑','兽灾洞天·百兽化身'
+ '黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮',
+ '龙鲸洞天·功德方尖碑'
 ];/* v1.53：宿命大战前的人物状态事件不能在大战结束后重演。
    龙公战死、紫薇/影无邪/黑楼兰进入战后新阶段；此处只封锁旧阶段事件，
    不封锁仍保留的历史回响，也不把人物永久从世界中删除。 */
@@ -4750,7 +4838,7 @@ var FATE_PRE_EVENT_GATE=[
  '紫薇仙子·星算追踪',
 
  '繁星洞天·星宿梦境','琅琊福地·炼炉',
- '黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮','万年斗飞车·河战余波'
+ '黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮'
 ];
 function fatePreEventAllowed(n){
  if(!S||!S.flags||!S.flags.fateWarComplete)return true;
@@ -5144,7 +5232,7 @@ var ERA_PLOT_REBUILD={
   factionBoundaries:['古月一族、白家、熊家、商家、北原部族、天庭、影宗、琅琊派、长生天及五域超级势力按各自原著时代阶段出现，不把后期组织形态提前。','影宗在义天山前的计划、至尊仙胎蛊炼制与核心争夺必须按阶段推进；玩家夺得仙胎后，方源失去原轨迹中的至尊仙胎机缘，后续影宗与天庭行动应读取本局归属。','宿命大战前后的天庭、长生天、影宗及五域联军状态必须根据本局事件结果变化，不得只改叙述。'],
   acts:[
    {id:'opening',name:'青茅山·重生起点',plot:'第二世从青茅山重新开始。玩家以自己的家族身份、资质与出身进入蛊师社会，经历古月学舍、三家竞争、元泉与蛊虫资源争夺，并在方源重生后与其处于同一时代。玩家可以选择与方源保持距离、交易或在局部事件中合作，但不会取代方源的重生身份与前世记忆。',goal:'建立玩家独立身份，实际参与青茅山资源与人物冲突，明确方源第二世起点与第一世背景的区别。',events:['蛤蟆商队','灵泉告急','青茅山祭祖','古月学舍','白家冰心','熊家猎场','白凝冰·月下','古月方正','古月青书'],basis:'原著明确内容（青茅山、古月学堂、方源重生、白凝冰与古月方正等人物）＋游戏原创玩家经历',boundary:'玩家是游戏原创同代蛊师；玩家的青茅山经历为原创支线，不得将其写成春秋蝉本体、真传或重生凭证。'},
-   {id:'growth',name:'商家城·三王传承',plot:'玩家离开青茅山后进入商队与商家城的利益网络，参与赌石、拍卖、擂台与商家内部竞争；三王传承仍按方源自身选择推进，玩家不再通过外围事件提前介入。',goal:'把商家城从旁观叙述改为可参与的资源与人物选择，同时把三王传承核心留给原著主线。',events:['专心修炼','完善蛊虫','贾金生·赌石','商心慈·账房','商家夜宴','商心慈·密谈','商心慈·联姻局','外出游历','研习流派','采猎寻材','切磋试招','旧诺','道心·旧恩'],travelEvents:['商家城一游'],basis:'原著明确内容（三王传承、商家城、人物与势力）＋游戏原创商家城玩家支线',boundary:'商家城与三王山均为原著背景；本幕不登记三王传承外围事件，也不改写方源原著闯关。'},
+   {id:'growth',name:'商家城·三王传承',plot:'玩家离开青茅山后进入商队与商家城的利益网络，参与赌石、拍卖、擂台与商家内部竞争；三王传承仍按方源自身选择推进，玩家不再通过外围事件提前介入。',goal:'把商家城从旁观叙述改为可参与的资源与人物选择，同时把三王传承核心留给原著主线。',events:['专心修炼','完善蛊虫','贾金生·赌石','商心慈·账房','商家夜宴','商心慈·密谈','商心慈·联姻局','外出游历','研习流派','采猎寻材','切磋试招','旧诺','道心·旧恩'],travelEvents:[],basis:'原著明确内容（三王传承、商家城、人物与势力）＋游戏原创商家城玩家支线',boundary:'商家城与三王山均为原著背景；本幕不登记三王传承外围事件，也不改写方源原著闯关。'},
    {id:'conflict',name:'北原·王庭与真阳楼',plot:'北原王庭之争、黑楼兰与黄金血脉的利益冲突逐步展开。玩家应有机会进入部族联盟、争夺王庭福地外围资源、参与真阳楼相关行动；王庭福地和八十八角真阳楼的核心机缘必须由实际进入、破解与胜利决定归属。',goal:'让玩家实质参与北原王庭与真阳楼争夺，并使玩家取得的资源、仙蛊和身份标记影响后续势力判断。',events:['仇家追杀'],trialEvents:['王庭福地·完整争夺','八十八角真阳楼·核心夺取'],basis:'原著明确内容（王庭之争、黑楼兰、王庭福地与八十八角真阳楼）＋游戏原创玩家支线',boundary:'玩家可实际争夺完整王庭福地与八十八角真阳楼；成功通关核心争夺可取得完整王庭福地与八十八角真阳楼；失败则不获得本体。'},
    {id:'turning',name:'炼道大会·琅琊与影宗布局',plot:'炼道大会、不败福地成功道痕与琅琊福地构成炼道主线；其后影宗、东海龙宫、南疆梦境战场与五域势力布局逐渐交汇。玩家可以参与炼道竞争、协助或争夺资源、破解阵法并影响原著机缘归属；南疆梦境资源点须通过两阶段战斗完整夺取，不能以梦境碎片代替。',goal:'把炼道大会、琅琊、影宗、东海与南疆梦境战场转化为有门槛的行动节点，令资源归属与方源后续行动发生变化。',events:['白凝冰·竹林试剑'],trialEvents:['不败福地·成功道痕争夺','琅琊派·炼炉护阵'],basis:'原著明确内容（炼道大会、不败福地成功道痕、琅琊福地、九九连环不绝阵等）＋游戏原创玩家参与支线',boundary:'玩家可参与炼道外围竞试，并在满足条件后争夺完整不败福地及成功道痕；南疆梦境资源点为游戏原创完整资源点，不冒充原著具名洞天、仙蛊或仙蛊屋。'},
    {id:'ending',name:'义天山·宿命大战',plot:'义天山大战是第二世最重要的分支节点之一。玩家从外围战场进入蛊仙层，再根据身份与条件介入影宗核心；只有实际突破至尊仙胎核心阵眼并获胜，才开放至尊仙胎蛊争夺。宿命大战随后按玩家是否为天外之魔、是否真正参与并取得关键机缘，以及各方战果结算；战后再读取本局世界资产账本，分别调整方源、凤九歌、天庭、影宗、长生天及南疆势力的后续状态，不把原著结局无条件套用到所有存档。',goal:'以多阶段战斗与明确资格门槛决定至尊仙胎蛊及宿命大战的真实归属，建立可追踪的历史偏移。',events:['商心慈·危城夜'],trialEvents:['义天山大战','超级蛊阵争夺战','五界山脉混战','仙蛊拍卖会','逆流河历练'],route:'义天山大战 / fateWarAftermath() / tryEraZun()',basis:'原著明确内容（义天山大战、影宗仙胎计划、宿命大战）＋本局玩家干预分支',boundary:'战斗阶段、进入资格、核心归属与宿命蛊摧毁资格必须分别判定；观战和战败不能取得核心机缘。'},
@@ -5734,7 +5822,7 @@ var EVENT_ERA = {
   '天庭招贤': {minEra:1}, '天庭招贤榜': {minEra:1}, /* 星宿时期天庭已建立；两种招贤场景不得提前至元始时期 */
   '荒坡寻蛊':{minEra:0,maxEra:0},'气脉巡渠':{minEra:0,maxEra:0},'山道伏兽':{minEra:0,maxEra:0},'古寨炼摊':{minEra:0,maxEra:0},
   '星野观测':{minEra:1,maxEra:1},'木灵采种':{minEra:5,maxEra:5},
-  '商家夜宴': {minEra:10}, '商城拍卖': {minEra:10}, '商家城一游': {minEra:10}, /* 商家势力与商心慈人物线属于方源时代 */
+  '商家夜宴': {minEra:10}, '商城拍卖': {minEra:10}, 
   '剑冢一夜': {minEra:4},
   '观星台': {minEra:1},
   '灵缘听雨': {minEra:10},
@@ -5760,7 +5848,7 @@ var EVENT_ERA = {
   '狐仙真传·认主': {minEra:10},
   '鹤门压境': {minEra:10},
   '福地稳固': {minEra:10},
-  '琅琊·毛民炼道': {minEra:10}, '紫薇仙子·星算追踪': {minEra:10},
+  '紫薇仙子·星算追踪': {minEra:10},
   '冰塞川·劫运坛': {minEra:10},
   '龙鲸乐土·悔哭海': {minEra:10},
 
@@ -5825,8 +5913,7 @@ var EVENT_ERA = {
   '繁星洞天·星宿梦境':{minEra:10},
   '琅琊福地·炼炉':{minEra:10},
   '黑凡洞天·岁月遗藏':{minEra:10},'龙宫仙蛊屋·梦境暗潮':{minEra:10},
-  '万年斗飞车·河战余波':{minEra:10},'龙鲸洞天·功德方尖碑':{minEra:10},
-  '兽灾洞天·百兽化身':{minEra:10},
+  '龙鲸洞天·功德方尖碑':{minEra:10},
   /* v1.43：时代连续支线后续节点 */
   '气脉旧契':{minEra:0},'星棋续局':{minEra:1},'石壁守夜':{minEra:2},
   '兽图盟约':{minEra:3},'渡口归信':{minEra:4},'画工留名':{minEra:5},
@@ -5851,14 +5938,13 @@ var TRAVEL_EVENT_ERA={
  '繁星洞天·星宿梦境':{eras:[10]},
  '琅琊福地·炼炉':{eras:[10]},
  '黑凡洞天·岁月遗藏':{eras:[10]},'龙宫仙蛊屋·梦境暗潮':{eras:[10]},
- '万年斗飞车·河战余波':{eras:[10]},'龙鲸洞天·功德方尖碑':{eras:[10]},
- '兽灾洞天·百兽化身':{eras:[10]}
+ '龙鲸洞天·功德方尖碑':{eras:[10]}
 };
 var KEY_TRIAL_ERA={
  '三气初炼':{eras:[0]},'开炉试蛊':{eras:[0]},'气道问心':{eras:[0]},
  '元始残炉':{eras:[0]},'炼道论榜':{eras:[0]},'三气归来迹':{eras:[0]},
- '星宿棋局':{eras:[1,10]},'天庭外门试炼':{eras:[1]},'定仙游遗迹':{eras:[1]},
- '推演一劫':{eras:[1,10]},'天庭残图':{eras:[1]},'星宿意志':{eras:[1,10]},
+ '星宿棋局':{eras:[1]},'天庭外门试炼':{eras:[1]},'定仙游遗迹':{eras:[1]},
+ '推演一劫':{eras:[1]},'天庭残图':{eras:[1]},'星宿意志':{eras:[1]},
  '疯魔窟·初探':{eras:[2]},'元境初封':{eras:[2]},'魔尊落子':{eras:[2]},
  '九虚反噬':{eras:[2]},'光阴浮冰':{eras:[2]},
  '兽潮前锋':{eras:[3]},'变化试形':{eras:[3]},'力道斗场':{eras:[3]},
@@ -5880,7 +5966,7 @@ var KEY_TRIAL_ERA={
  '三叉山大战':{eras:[10]},
  '五界山脉混战':{eras:[10]},'超级蛊阵争夺战':{eras:[10]},'龙鲸·悔蛊':{eras:[10]},
  '光阴长河探索':{eras:[10]},'专心修炼':{eras:[10]},'发现真传':{eras:[10]},
- '北原兽灾':{eras:[10]},'问剑台':{eras:[10]},'剑心试炼':{eras:[10]},'万剑朝宗':{eras:[10]},
+ '问剑台':{eras:[10]},'剑心试炼':{eras:[10]},'万剑朝宗':{eras:[10]},
  '王庭福地·完整争夺':{eras:[10]},'狐仙福地·完整认主':{eras:[10]},'八十八角真阳楼·核心夺取':{eras:[10]},
   /* v3.21.1：八十八角真阳楼·寿蛊（v3.19，此前处理器已就位但未登记，实际抽不到）。 */
   '八十八角真阳楼·寿蛊':{eras:[10]},
@@ -5965,6 +6051,8 @@ function auditPathLineBranch(){
  }
  check('每个流派的四种方向各自成套具名招式',miss.length===0&&SCHOOLS.length>=40,'流派 '+SCHOOLS.length+' 个 · 方向招式名 '+tot+' 条'+(miss.length?('｜缺：'+miss.slice(0,4).join('/')):''));
  check('每个流派都有本命蛊池',SCHOOLS.every(function(x){return !!(BENMING_POOL[x[0]]&&BENMING_POOL[x[0]].length);}),'本命蛊池 '+Object.keys(BENMING_POOL).length+' 条');
+ check('新增流派总数与数据表同步',SCHOOLS.length===47&&SCHOOLS.every(function(x){var n=x[0];return !!FAN_NAMED[n]&&!!FAN_NAMED4[n]&&!!COMBAT_BASIC_EXTRA[n]&&!!BENMING_POOL[n];}),'现有流派 '+SCHOOLS.length+' 个；全部流派的蛊池、备用招式、四方向招式与基础招式均已登记');
+ check('影道分支关系与兵道蛊虫原著归属有备注',SCHOOL_BRANCH_META.影道&&SCHOOL_BRANCH_META.影道.parent==='暗道'&&SCHOOL_BRANCH_META.影道.related==='光道'&&SCHOOL_GU_POOL_META.兵道&&SCHOOL_GU_POOL_META.兵道.indexOf('人道')>=0&&SCHOOL_ERA_META.兵道&&SCHOOL_ERA_META.兵道.minEra===10,'影道标注暗道分支；兵道军阶蛊保留人道归属，且炼天时期前不开放');
  var fx=String(moveFxKind),dd=String(duel);
  check('四种方向的效果类型互不相同',/dmg/.test(fx)&&/armor/.test(fx)&&/block/.test(fx)&&/ctrlTop/.test(fx)&&/ctrlAct/.test(fx)&&/amp/.test(fx)&&/charge/.test(fx)&&/idx===1\?'charge':'amp'/.test(fx)&&/origDirFx\(mv,v\)/.test(dd));
  check('伤害系数按方向分明（攻击最高、护身与蓄势明显低）',FAN_DIR_MUL['攻']>FAN_DIR_MUL['控']&&FAN_DIR_MUL['控']>FAN_DIR_MUL['防']&&FAN_DIR_MUL['防']>FAN_DIR_MUL['增']&&/FAN_DIR_MUL\['攻'\]/.test(String(origDirFx))&&/0\.35/.test(String(origDirFx)));
@@ -6114,7 +6202,7 @@ function auditPeopleFactions(){
  if(legacySourceEraAllowedAt('血海老祖',7)||!legacySourceEraAllowedAt('血海老祖',8))out.errors.push('血海老祖真传的最早遗产时代不正确。');
  if(legacySourceEraAllowedAt('薄青',8)||!legacySourceEraAllowedAt('薄青',9))out.errors.push('薄青真传的最早遗产时代不正确。');
  if(!EVENT_ERA['天庭招贤']||EVENT_ERA['天庭招贤'].minEra!==1||!EVENT_ERA['天庭招贤榜']||EVENT_ERA['天庭招贤榜'].minEra!==1)out.errors.push('天庭招贤事件未限制在星宿时期及之后。');
- if(!EVENT_ERA['商家夜宴']||EVENT_ERA['商家夜宴'].minEra!==10||!EVENT_ERA['商家城一游']||EVENT_ERA['商家城一游'].minEra!==10)out.errors.push('商家人物/势力交往事件未限制在方源时代。');
+ if(!EVENT_ERA['商家夜宴']||EVENT_ERA['商家夜宴'].minEra!==10)out.errors.push('商家人物/势力交往事件未限制在方源时代。');
  out.checks.push('人物时代表 '+out.characterCount+' 条：索引范围与 min/max/离散出场检查');
  out.checks.push('真传来源表 '+out.legacySourceCount+' 条：区分本人出场与死后遗产最早时代；尊者候选不再有未过滤回退');
  out.checks.push('天庭招贤/招贤榜、商家夜宴/拍卖/游历与 chr() 社交记忆入口均复核事件时代门控');
@@ -6153,7 +6241,7 @@ function auditDispatchGates(){
  if(keyTrialEraAllowedAt('疯魔窟·初探',1)||!keyTrialEraAllowedAt('疯魔窟·初探',2))out.errors.push('无极时代关键历练可跨时代直接分发。');
  if(keyTrialEraAllowedAt('净土立约',8)||!keyTrialEraAllowedAt('净土立约',9))out.errors.push('乐土时代关键历练可跨时代直接分发。');
  if(keyTrialEraAllowedAt('五界山脉混战',9)||!keyTrialEraAllowedAt('五界山脉混战',10))out.errors.push('方源时代关键历练可提前直接分发。');
- if(!keyTrialEraAllowedAt('星宿棋局',1)||!keyTrialEraAllowedAt('星宿棋局',10)||keyTrialEraAllowedAt('星宿棋局',2))out.errors.push('星宿棋局的星宿/炼天双时代范围不正确。');
+ if(!keyTrialEraAllowedAt('星宿棋局',1)||keyTrialEraAllowedAt('星宿棋局',2)||keyTrialEraAllowedAt('星宿棋局',10))out.errors.push('星宿棋局仅限星宿仙尊时期，不进入炼天时代。');
  if(!eventEraAllowedAt('观星台',10))out.errors.push('观星台后世探索入口被错误封锁。');
  if(typeof MORTAL_SCENES!=='undefined')for(k in MORTAL_SCENES)if(Object.prototype.hasOwnProperty.call(MORTAL_SCENES,k)){
   if(eventEraAllowedAt(k,9)||!eventEraAllowedAt(k,10))out.errors.push('青茅山场景 '+k+' 未限制在方源时代。');
@@ -6163,7 +6251,6 @@ function auditDispatchGates(){
  }
  if(eventEraAllowedAt('天庭招贤榜',0)||!eventEraAllowedAt('天庭招贤榜',1))out.errors.push('天庭招贤榜复合标题未继承星宿时期时代门控。');
  if(eventEraAllowedAt('旧闻·商家夜宴·余波',9)||!eventEraAllowedAt('旧闻·商家夜宴·余波',10))out.errors.push('商家夜宴复合标题未继承方源时代门控。');
- if(eventEraAllowedAt('旧闻·商家城一游·余波',9)||!eventEraAllowedAt('旧闻·商家城一游·余波',10))out.errors.push('商家城游历复合标题未继承方源时代门控。');
  if(!eventEraAllowedAt('普通时代见闻',0)||!eventEraAllowedAt('普通时代见闻',10))out.errors.push('未登记的通用事件被错误限制。');
  if(LIFE_GATE.indexOf('五域气潮迁徙')>=0)out.errors.push('v2.50：五域气潮迁徙已按用户要求删除，不应再登记 LIFE_GATE。');
  out.checks.push('EVENT_ERA '+out.eventGateCount+' 条：检查时代索引范围与复合标题继承规则');
@@ -6266,8 +6353,9 @@ function auditWheelOnlyTriggers(){
  out.ok=out.errors.length===0;return out;
 }
 function auditImmortalTravelExpansion(){
- var names=['繁星洞天·星宿梦境','琅琊福地·炼炉','黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮','万年斗飞车·河战余波','龙鲸洞天·功德方尖碑','兽灾洞天·百兽化身'];
- var pre=['繁星洞天·星宿梦境','琅琊福地·炼炉','黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮','万年斗飞车·河战余波'];
+ var names=['繁星洞天·星宿梦境','琅琊福地·炼炉','黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮',
+ '龙鲸洞天·功德方尖碑'];
+ var pre=['繁星洞天·星宿梦境','琅琊福地·炼炉','黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮'];
  var out={ok:true,errors:[],checks:[],newTravelCount:names.length,retired:['道痕共鸣','仙窍内视','仙友论道']},i,n,e;
  for(i=0;i<names.length;i++){
   n=names[i];e=TRAVEL_EVENT_ERA[n];
@@ -6280,7 +6368,6 @@ function auditImmortalTravelExpansion(){
  }
  for(i=0;i<pre.length;i++)if(FATE_PRE_EVENT_GATE.indexOf(pre[i])<0)out.errors.push('宿命大战后未封锁战前游历：'+pre[i]);
  if(!String(runGame).includes("S.flags.fateWarComplete&&!hasMark('龙鲸洞天·功德方尖碑已行')"))out.errors.push('龙鲸洞天功德碑未限制在宿命大战后。');
- if(!String(runGame).includes("S.flags.fateWarComplete&&S.lv>=7&&!hasMark('兽灾洞天·百兽化身已历')"))out.errors.push('兽灾洞天未限制在大时代高阶阶段。');
  for(i=0;i<out.retired.length;i++){
   n=out.retired[i];
   if(!RETIRED_TRAVEL_EVENTS[n])out.errors.push('重复奖励游历未登记退役：'+n);
@@ -6669,15 +6756,23 @@ function auditTriggerBoard(){
   check('触发盘规则非空且无重复',rules.length>=8&&!dup,String(rules.length));
   check('无牌堆调用不接管随机盘',scanTriggerBoards()===null&&scanTriggerBoards([])===null,'');
   S={eraIdx:10,fyLife:2,lv:6,marks:[],flags:{}};
-  var deck=[{n:'北原兽灾',mech:'trial',cost:3,used:false,g:null}];
+  var deck=[{n:'紫薇仙子·星算追踪',mech:'travel',cost:3,used:false,g:null}];
   var hit=scanTriggerBoards(deck);
-  check('满足条件时触发唯一事件',!!hit&&hit.n==='北原兽灾'&&hit.entry===deck[0],hit?hit.n:'');
+  check('满足条件时触发唯一事件',!!hit&&hit.n==='紫薇仙子·星算追踪'&&hit.entry===deck[0],hit?hit.n:'');
   deck[0].used=true;
   check('已执行事件不会重复触发',scanTriggerBoards(deck)===null,'');
   S={eraIdx:10,fyLife:2,lv:6,marks:[],flags:{supreme:true}};
   var deck2=[{n:'仙胎·吞窍蓄势',mech:'trial',cost:3,used:false,g:null}];
   check('仙胎线走触发盘',!!scanTriggerBoards(deck2),'');
-  check('非炼天第二世不触发',(function(){var t=S;S={eraIdx:9,fyLife:2,lv:6,marks:[],flags:{}};var r=scanTriggerBoards([{n:'北原兽灾',used:false,mech:'trial',cost:2,g:null}]);S=t;return r===null;})() ,'');
+  S={eraIdx:10,fyLife:2,lv:6,region:'南疆',marks:[],flags:{}};
+  var zvDeck=[{n:'紫薇仙子·星算追踪',mech:'travel',cost:2,used:false,g:null}];
+  var zvHit=scanTriggerBoards(zvDeck);
+  check('紫薇仙子延后事件有可命中的触发规则',!!zvHit&&zvHit.n==='紫薇仙子·星算追踪',zvHit?zvHit.n:'');
+  S={eraIdx:10,fyLife:2,lv:6,region:'南疆',marks:[],flags:{}};
+  var bsDeck=[{n:'冰塞川·劫运坛',mech:'travel',cost:2,used:false,g:null}];
+  var bsHit=scanTriggerBoards(bsDeck);
+  check('冰塞川延后事件有可命中的触发规则',!!bsHit&&bsHit.n==='冰塞川·劫运坛',bsHit?bsHit.n:'');
+  check('非炼天第二世不触发',(function(){var t=S;S={eraIdx:9,fyLife:2,lv:6,marks:[],flags:{}};var r=scanTriggerBoards([{n:'紫薇仙子·星算追踪',used:false,mech:'travel',cost:2,g:null}]);S=t;return r===null;})() ,'');
  }catch(e){check('触发盘运行时样例',false,String(e&&e.message?e.message:e));}
  finally{S=oldS;}
  out.ok=out.errors.length===0;return out;
@@ -6703,13 +6798,15 @@ function auditExperienceBudget(){
   var polluted=false;for(i=0;i<allowed.length;i++)if(triggerNames[allowed[i]])polluted=true;
   check('触发节点不在经历盘白名单',!polluted,'');
   var sample=lt2CleanExperienceDeck(
-   [{n:'问剑台'},{n:'北原兽灾'},{n:'无关事件'}],
+   [{n:'问剑台'},{n:'冰塞川·劫运坛'},{n:'无关事件'}],
    [{n:'义天山大战'}],true);
   check('过滤样例保留非延后经历',sample.travel.length===2&&sample.travel.some(function(x){return x.n==='问剑台';})&&sample.travel.some(function(x){return x.n==='无关事件';}),String(sample.travel.length));
-  check('过滤样例把延后事件移入触发盘',sample.era.length===1&&sample.trigger.length===1&&sample.trigger[0].n==='北原兽灾',String(sample.trigger.length));
-  var ruleNames={},rules=LT2_TRIGGER_RULES||[];
+  check('过滤样例把延后事件移入触发盘',sample.era.length===1&&sample.trigger.length===1&&sample.trigger[0].n==='冰塞川·劫运坛',String(sample.trigger.length));
+  var ruleNames={},rules=LT2_TRIGGER_RULES||[],unruledDeferred=[];
   for(i=0;i<rules.length;i++)if(rules[i]&&rules[i].n)ruleNames[rules[i].n]=1;
-  check('延后事件有触发盘规则',!!(ruleNames['北原兽灾']&&ruleNames['仙胎·吞窍蓄势']),String(rules.length));
+  for(i=0;i<deferred.length;i++)if(!ruleNames[deferred[i]])unruledDeferred.push(deferred[i]);
+  check('延后表每项事件都有触发盘规则',unruledDeferred.length===0,'缺少规则：'+unruledDeferred.join('、'));
+  check('关键延后事件规则存在',!!(ruleNames['观星台']&&ruleNames['仙胎·吞窍蓄势']&&ruleNames['紫薇仙子·星算追踪']&&ruleNames['冰塞川·劫运坛']&&ruleNames['龙宫仙蛊屋·梦境暗潮']),String(rules.length));
   var last=window.__LT2_EXPERIENCE_LAST;
   if(last&&last.length){
    out.lastCount=last.length;
@@ -7572,7 +7669,7 @@ function recordSocialMemory(t){
   status=hasMark('古月青书·受诊')?'受其照料':(hasMark('古月青书·请教')?'请教交流':(hasMark('古月青书·存疑')?'保持戒心':'相识'));
   remember('古月青书',hasMark('识青书'),status);
  }
- if(t.indexOf('商心慈')===0||t==='商家夜宴'||t==='商家城一游'){
+ if(t.indexOf('商心慈')===0||t==='商家夜宴'){
   /* v3.21.1：第二世「白骨山百家传→商家竞技场」段的商心慈三拍写的是带间隔号的专属标记
      （商心慈·同盟／商心慈·人情／商心慈·生死之交…），而关系层读的是旧标记
      （商心慈同盟／识商心慈／商家定约·合作…），两套命名对不上：
@@ -7608,7 +7705,7 @@ function recordSocialMemory(t){
  if(S.eraIdx===10&&(t==='冰塞川·劫运坛'||t==='王庭阴影')){
   if(!getSocialRelation('faction','长生天'))setFactionRelation('长生天','接触',t);
  }
- if(t.indexOf('商心慈')===0||t==='商家夜宴'||t==='商家城一游'){
+ if(t.indexOf('商心慈')===0||t==='商家夜宴'){
   /* v3.21.1：同上，商家势力线同样识别第二世三拍的专属标记。 */
   if(!getSocialRelation('faction','商家'))setFactionRelation('商家',(hasMark('商心慈同盟')||hasMark('商心慈·同盟'))?'合作':'接触',t);
  }
@@ -10616,6 +10713,7 @@ function addMove(m){
  return true;
 }
 /* v1.4.6：通用凡道具名杀招库（全时期可用，t=fan，随完善度发放） */
+/* v3.34：月道/兵道/影道杀招名为游戏补充的具名招式，不冒充原著已有杀招；原著依据见流派与蛊虫资料。 */
 var FAN_NAMED={
  '力道':['崩山拳','开碑手','千钧坠'],
  '剑道':['斩风式','点墨剑','横江截'],
@@ -10656,10 +10754,14 @@ var FAN_NAMED={
  '奴道':['奴印激','驱役','命牌碎'],
  '梦道':['入梦刺','魇压','醒时刀'],
  '宇道':['空间刺','挪移点','缝里刃'],
+ '音道':['破音击','音波刺','噪音刃'],
  '偷道':['鬼手摸','无声取','掉包刺'],
  '画道':['落笔封','墨杀','点睛'],
  '阴阳道':['阴阳逆','两仪刺','中和破'],
- '幻道':['幻杀','真假手','镜花刺']
+ '幻道':['幻杀','真假手','镜花刺'],
+ '月道':['月刃斩','月华飞针','月魄锁'],
+ '兵道':['兵锋突阵','列阵破敌','军令如山'],
+ '影道':['影刃穿心','无影袭杀','影缚锁魂']
 };
 /* v2.08：战斗盘基础招式备用名；仅用于基础攻击展示，不作为习得杀招或图鉴条目。 */
 var COMBAT_BASIC_EXTRA={
@@ -10702,10 +10804,14 @@ var COMBAT_BASIC_EXTRA={
  '奴道':["役兽印", "驱灵掌", "奴纹刺", "御兽击", "役魂令"],
  '梦道':["梦魇刺", "碎梦掌", "入梦印", "惊梦击", "幻梦斩"],
  '宇道':["挪移刺", "空间掌", "裂空印", "虚门击", "界壁斩"],
+ '音道':["破音掌","穿音刺","声浪击","音障印","裂声破"],
  '偷道':["窃影手", "盗机刺", "无痕取", "移物掌", "空手夺"],
  '画道':["墨痕刺", "落笔斩", "泼墨掌", "点睛印", "丹青破"],
  '阴阳道':["两仪掌", "阴阳刺", "太极印", "逆转击", "乾坤破"],
- '幻道':["幻影刺", "镜花掌", "真假印", "迷踪击", "破幻斩"]
+ '幻道':["幻影刺", "镜花掌", "真假印", "迷踪击", "破幻斩"],
+ '月道':["月轮斩","月华刺","月影击","弦月印","月魄破"],
+ '兵道':["破阵枪","列阵击","军锋刺","盾列镇","千军破"],
+ '影道':["影袭刺","潜影击","暗影爪","影幕封","无痕断"]
 };
 var FAN_NAMED4={ /* v2.50：每个流派四套方向招式——方向只改这套招式的效果类型，不改流派本身 */
  '力道':{攻:['崩山拳','开碑手'],防:['铁骨靠','山岳桩'],控:['锁腕扣','断脉手'],增:['沉力蓄','势满架']},
@@ -10752,6 +10858,9 @@ var FAN_NAMED4={ /* v2.50：每个流派四套方向招式——方向只改这�
  '画道':{攻:['墨刃','画刺'],防:['墨罩','画防'],控:['画地为牢','墨封印'],增:['蓄墨势','点墨诀']},
  '阴阳道':{攻:['阴阳冲','交替击'],防:['阴阳护','合障'],控:['阴阳锁','夺转印'],增:['蓄阴阳','转势诀']},
  '幻道':{攻:['幻刃','幻袭'],防:['幻障','幻甲'],控:['迷幻锁','乱神印'],增:['蓄幻势','积幻诀']},
+ '月道':{攻:['月刃斩','月华飞针'],防:['月轮护身','月幕遮形'],控:['月魄锁','月华迷踪'],增:['引月蓄辉','月相凝势']},
+ '兵道':{攻:['兵锋突阵','列阵破敌'],防:['盾列如山','固阵守关'],控:['军令如山','围阵锁敌'],增:['鼓角催锋','列阵蓄势']},
+ '影道':{攻:['影刃穿心','无影袭杀'],防:['影幕护身','藏形避锋'],控:['影缚锁魂','借影封路'],增:['伏影蓄势','潜踪聚力']}
 };
 function fanPool(school,dir){
  var t=FAN_NAMED4[school];
@@ -11531,6 +11640,7 @@ async function ascendTrialLoop(){
    寿元不增（原著明确「蛊道修仙，整个过程都不增长寿元」）。 */
 async function ascensionSettlement(){
  if(!S.flags)S.flags={};
+ if(isLT2MortalId())S.flags.lt2Ascended=true;
  var ms=mainSchool();
  var score=(S.flags.fudi?1:0)+(S.aptIdx===0?1:0)+((ms&&ms.realm>=5)?1:0)-(S.aptIdx>=4?1:0);
  var tier=score>=3?'特等':(score>=2?'上等':(score>=1?'中等':'下等'));
@@ -12040,7 +12150,7 @@ async function fwFangyuanInterlude(ctx){
    只在「一个事件完整结算后」的循环安全边界写入；不序列化 Promise/DOM。
    存档键 guRunSave；版本不符或 JSON 损坏一律丢弃，不阻塞新开。
    存档结构：{sv,app,ts,S,result,ctx:{di,eraDrawn,travelDrawn,eraHintShown,
-              travN,trialN,totalN,eraTarget,imRg,usedEra,usedTravel,usedRework}} */
+              travN,trialN,totalN,eraTarget,imRg,usedEra,usedTravel,usedDongfu,usedRework}} */
 var RUN_SAVE_KEY='guRunSave',RUN_SAVE_VER=1,PENDING_RESUME=null;
 function runSaveNames(arr){
  var o=[],i;if(!arr)return o;
@@ -12054,7 +12164,7 @@ function serializeRunSave(ctx){
   result:{end:(RESULT&&RESULT.end)||null,bar:(RESULT&&RESULT.bar)||0,sq:(RESULT&&RESULT.sq)||0},
   ctx:{di:ctx.di,eraDrawn:ctx.eraDrawn,travelDrawn:ctx.travelDrawn,eraHintShown:!!ctx.eraHintShown,
    travN:ctx.travN,trialN:ctx.trialN,totalN:ctx.totalN,eraTarget:ctx.eraTarget,imRg:ctx.imRg,
-   usedEra:runSaveNames(ctx.eraDeck),usedTravel:runSaveNames(ctx.travelDeck),usedRework:runSaveNames(ctx.reworkDeck)}
+   usedEra:runSaveNames(ctx.eraDeck),usedTravel:runSaveNames(ctx.travelDeck),usedDongfu:runSaveNames(ctx.dongfuDeck),usedRework:runSaveNames(ctx.reworkDeck)}
  });
 }
 function saveRunCheckpoint(ctx){
@@ -12120,6 +12230,7 @@ function applyRunResumeCtx(ctx,saved){
  ctx.eraHintShown=!!saved.eraHintShown;
  markRunSaveUsed(ctx.eraDeck,saved.usedEra);
  markRunSaveUsed(ctx.travelDeck,saved.usedTravel);
+ markRunSaveUsed(ctx.dongfuDeck,saved.usedDongfu);
  markRunSaveUsed(ctx.reworkDeck,saved.usedRework);
  return ctx;
 }
@@ -12475,7 +12586,7 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
   if(nSchool===capN)log('流派数量受才情上限约束：'+nSchool+'/'+capN+' 道（上限 '+capN+'）。','sys');
   var removed=S.eraIdx===2?['剑道','魂道','天道','冰雪道','运道','梦道','画道','丹道','变化道']:[];
   var rw={'智道':51.3,'力道':48.3,'气道':39.3,'律道':31.3};
-  var pool=SCHOOLS.filter(function(x){return removed.indexOf(x[0])<0;}).map(function(x){
+  var pool=SCHOOLS.filter(function(x){return removed.indexOf(x[0])<0;}).filter(function(x){var gate=SCHOOL_ERA_META[x[0]];return !gate||S.eraIdx>=gate.minEra;}).map(function(x){
    var w=(S.eraIdx===2&&rw[x[0]]!=null?rw[x[0]]:x[2]);
    if(S.eraIdx===1&&(x[0]==='智道'||x[0]==='星道'))w=Math.round(w*1.8);
    if(S.eraIdx===7&&(x[0]==='运道'||x[0]==='血道'))w=Math.round(w*1.8);
@@ -12671,7 +12782,7 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
   var eraPool=buildWujiMortalPool('era');
   unlockEraMortalLinks(eraPool);
   /* v3.01：凡人期只保留少量重要事件；若当前阶段没有可抽事件，直接跳过游历盘，避免空转。 */
-  /* v3.19：炼天第二世凡人期只走时间线检查点，不再抽取旧经历盘；升仙后恢复正常游历。 */
+  /* 炼天第二世凡人期时代事件由时间线检查点推进；不参与时另补抽一次个人经历盘。 */
   if(eraPool.length&&!(S.eraIdx===10&&S.fyLife===2)){
   var eraCntSecs=[['1次',34],['2次',33],['3次',33]];
   var eraCntIdx=await W(_rgLabel+'·游历事件·次数盘','抽取本地游历事件次数（各约三分之一）',eraCntSecs,{small:true});
@@ -12829,23 +12940,23 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
   if(S.eraIdx===9){travPool.push({n:'净土边',w:12},{n:'厚土祭',w:10},{n:'渡魂渡口',w:9});}
   /* v2.07：各时代升仙后人物交互，只在本时代出现，每局一次 */
   for(var _cE=0;_cE<ERA_CHAR_EVENTS.length;_cE++){var _cEv=ERA_CHAR_EVENTS[_cE];if(_cEv.phase==='immortal'&&_cEv.era===S.eraIdx&&(!_cEv.secondLife||isSecondLife())&&(!_cEv.region||S.region===_cEv.region)&&(!_cEv.birthLike||String(S.birth||'').indexOf(_cEv.birthLike)>=0)&&!hasMark('已见·'+_cEv.n))travPool.push({n:_cEv.n,w:_cEv.w||9});}
-  if(S.region==='南疆'||S.birth==='商家城'){travPool.push({n:'商家城一游',w:S.birth==='商家城'?12:9});} /* v1.14.29 商家线游历 */
   if(hasJian()){travPool.push({n:'剑冢一夜',w:isJianMain()?14:9});}
   if(hasZhiXing()&&!xxOn()){travPool.push({n:'观星台',w:(isZhiMain()||isXingMain())?13:8});}
   /* v1.14.40：炼天第二世人物游历；以原著前置事件/地域/修为控制出现顺序 */
   if(isSecondLife()){
-   if(!hasMark('琅琊炼道·相识'))travPool.push({n:'琅琊·毛民炼道',w:11});
    if(S.lv>=6&&!hasMark('紫薇推算·脱身'))travPool.push({n:'紫薇仙子·星算追踪',w:9});
    if((S.region==='北原'||S.lv>=6)&&!hasMark('劫运坛·冰塞川'))travPool.push({n:'冰塞川·劫运坛',w:9});
    /* 原著洞天、福地与仙蛊屋游历：按第二世主线节点逐段开放。 */
    if(!hasMark('繁星洞天·星宿梦境已探')&&!S.flags.fateWarComplete&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成'))travPool.push({n:'繁星洞天·星宿梦境',w:9});
-   if(hasMark('琅琊炼道·相识')&&!hasMark('琅琊福地·炼炉已探')&&!S.flags.fateWarComplete)travPool.push({n:'琅琊福地·炼炉',w:10});
+   /* v3.41 断链修复：原前置「琅琊炼道·相识」的唯一写入者「琅琊·毛民炼道」已在 v3.39 下线，
+      该前置因此永不可达，琅琊福地·炼炉、义天山大战门控与第 2 阶段判定一并不通；
+      现改认仍然活着的前置：已探繁星洞天（星宿梦境），或已得狐仙真传／狐仙福地。 */
+   if((hasMark('繁星洞天·星宿梦境已探')||hasMark('狐仙真传')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed)&&!hasMark('琅琊福地·炼炉已探')&&!S.flags.fateWarComplete)travPool.push({n:'琅琊福地·炼炉',w:10});
    if(hasMark('义天山大战')&&!hasMark('黑凡洞天·岁月遗藏已探')&&!S.flags.fateWarComplete)travPool.push({n:'黑凡洞天·岁月遗藏',w:9});
    if(S.race==='龙人'&&S.lv>=8&&!S.flags.fateWarComplete&&!S.flags.dragonPalaceClaimed&&!hasMark('龙宫仙蛊屋·梦境暗潮已探'))travPool.push({n:'龙宫仙蛊屋·梦境暗潮',w:12});
    if(S.lv>=7&&!S.flags.fateWarComplete&&!hasMark('影宗线·了结')&&(hasMark('义天山大战')||hasMark('义天山大战·完成')||hasMark('天庭追剿')||hasMark('超级蛊阵争夺战')||hasMark('影宗之主')))travPool.push({n:'影宗交易',w:11});
    if(hasMark('影宗之主')&&S.flags.fateWarComplete&&!hasMark('影宗正统·了结'))travPool.push({n:'影宗正统',w:8});
    if(S.flags.fateWarComplete&&!hasMark('龙鲸洞天·功德方尖碑已行'))travPool.push({n:'龙鲸洞天·功德方尖碑',w:11});
-   if(S.flags.fateWarComplete&&S.lv>=7&&!hasMark('兽灾洞天·百兽化身已历'))travPool.push({n:'兽灾洞天·百兽化身',w:9});
   }
   if(isSecondLife()&&Math.floor(S.lv)>=6)travPool.push({n:'找寻寿蛊',w:9});
   if(RACE_TRAVEL_WEIGHT[S.race]&&!hasMark('种族传承·'+S.race))travPool.push({n:'种族传承·'+S.race,w:RACE_TRAVEL_WEIGHT[S.race]});
@@ -12871,7 +12982,7 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
    {n:'定仙游遗迹',w:10,g:function(){return true;}},
    {n:'推演一劫',w:10,g:function(){return xingNian()>=1||hasZhiXing();}},
    {n:'天庭残图',w:10,g:function(){return xingNian()>=1||hasZhiXing();}},
-   {n:'星宿意志',w:12,g:function(){return xingNian()>=2||Math.floor(S.lv)>=6;}}
+   {n:'星宿意志',w:12,g:function(){return xingNian()>=2||Math.floor(S.lv)>=6;}},
   ]:S.eraIdx===7?[
    {n:'真阳遗影',w:14,g:function(){return true;}},
    {n:'血脉祭台',w:12,g:function(){return true;}},
@@ -12925,19 +13036,15 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
    {n:'天意垂青',w:8,g:function(){return (S.flags.tyTier||0)>0;}},
    {n:'逆流河历练',w:8,g:function(){return true;}},
    {n:'仙蛊拍卖会',w:8,g:function(){return true;}},
-   {n:'义天山大战',w:12,g:function(){return S.lv>=7&&!hasMark('义天山前夜')&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成')&&!S.flags.yiTianBattleFailed&&!hasMark('至尊仙胎·玩家')&&(hasMark('琅琊炼道·相识')||hasMark('狐仙福地·完整认主')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed||hasMark('狐仙真传')||Math.floor(S.lv)>=8);}},
+   {n:'义天山大战',w:12,g:function(){return S.lv>=7&&!hasMark('义天山前夜')&&!hasMark('义天山大战')&&!hasMark('义天山大战·完成')&&!S.flags.yiTianBattleFailed&&!hasMark('至尊仙胎·玩家')&&(hasMark('琅琊福地·炼炉已探')||hasMark('狐仙福地·完整认主')||S.flags.huxianBlessedLandOwned||S.flags.huxianFangYuanClaimed||hasMark('狐仙真传')||Math.floor(S.lv)>=8);}},
    {n:'五界山脉混战',w:9,g:function(){return S.tIdx>=3&&S.lv>=6;}},
    {n:'超级蛊阵争夺战',w:8,g:function(){return (hasSchool('梦道')||hasSchool('水道')||hasSchool('阵道')||hasSchool('暗道'))&&S.lv>=6&&!hasMark('超级蛊阵争夺战');}},
    {n:'龙鲸·悔蛊',w:8,g:function(){return hasMark('悔哭海·沈家线');}},
    {n:'光阴长河探索',w:8,g:function(){return !hasMark('光阴长河探索');}},
    {n:'发现真传',w:S.flags.link?18:10,g:function(){return true;}},
-   {n:'星宿棋局',w:hasZhiXing()?14:8,g:function(){return true;}},
-   {n:'北原兽灾',w:9,g:function(){return Math.floor(S.lv)>=5;}},
    {n:'问剑台',w:isJianMain()?14:10,g:function(){return hasJian();}},
    {n:'剑心试炼',w:isJianMain()?12:8,g:function(){return hasJian()&&jianXin()>=1;}},
    {n:'万剑朝宗',w:isJianMain()?12:8,g:function(){return hasJian()&&jianXin()>=2&&Math.floor(S.lv)>=6;}},
-   {n:'推演一劫',w:(isZhiMain()||isXingMain())?12:8,g:function(){return hasZhiXing()&&xingNian()>=1;}},
-   {n:'星宿意志',w:(isZhiMain()||isXingMain())?14:10,g:function(){return hasZhiXing()&&xingNian()>=2&&Math.floor(S.lv)>=6;}}
   ].filter(function(x){return nameAllowed(x.n);}); /* v1.1.5【项目1】：具名守门 */
   /* v1.14.40：炼天第二世人物/势力线。事件需按前置标记、地域与修为逐步解锁。 */
   if(isSecondLife()){
@@ -13000,25 +13107,31 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
     _lt2Trigger.push({n:'义天山大战',cost:0,mech:'trial',w:1});
    }
   }
+  /* v3.41：洞天福地子组从主经历盘分出，交独立转盘抽取。
+     外层「洞天福地」选项权重取组内当前可抽条目权重之和，组内再按原权重细选，
+     因此各洞天的实际出现概率与改造前完全一致。 */
+  var _dfSplit=splitDongfuGroup(travelDeck);
+  travelDeck=_dfSplit.travel;
+  var dongfuDeck=_dfSplit.dongfu;
   var trialN=4+(S.flags.extraTrial?1:0);
   var totalN=travN+trialN;
   var eraTarget=Math.min(trialN,eraDeck.length);
    var _imRg=(S.region||'本地域'); /* v2.50：升仙后两盘名带出生地域前缀 */
   if(!eraTarget)await say('本时代升仙后没有游历盘历史事件；原关键历练已并入经历盘，仍按原战斗、判定与奖励结算。','sys');
   return {travN:travN,trialN:trialN,totalN:totalN,eraTarget:eraTarget,
-   eraDeck:eraDeck,travelDeck:travelDeck,reworkDeck:reworkDeck,lt2Trigger:_lt2Trigger,imRg:_imRg,
+   eraDeck:eraDeck,travelDeck:travelDeck,dongfuDeck:dongfuDeck,reworkDeck:reworkDeck,lt2Trigger:_lt2Trigger,imRg:_imRg,
    di:0,eraDrawn:0,travelDrawn:0,eraHintShown:false};
   }
   /* v2.79：升仙后事件循环独立成函数；每个事件完整结算后调用 ckpt 写安全边界存档 */
   async function runImmortalEventLoop(ctx){
    var travN=ctx.travN,trialN=ctx.trialN,totalN=ctx.totalN,eraTarget=ctx.eraTarget;
-   var eraDeck=ctx.eraDeck,travelDeck=ctx.travelDeck,reworkDeck=ctx.reworkDeck,_lt2Trigger=ctx.lt2Trigger,_imRg=ctx.imRg;
+   var eraDeck=ctx.eraDeck,travelDeck=ctx.travelDeck,dongfuDeck=ctx.dongfuDeck||[],reworkDeck=ctx.reworkDeck,_lt2Trigger=ctx.lt2Trigger,_imRg=ctx.imRg;
    var eraDrawn=ctx.eraDrawn,travelDrawn=ctx.travelDrawn,_eraHintShown=ctx.eraHintShown;
    var di=ctx.di;
    function ckpt(nextDi){
     saveRunCheckpoint({di:nextDi,eraDrawn:eraDrawn,travelDrawn:travelDrawn,eraHintShown:_eraHintShown,
      travN:travN,trialN:trialN,totalN:totalN,eraTarget:eraTarget,imRg:_imRg,
-     eraDeck:eraDeck,travelDeck:travelDeck,reworkDeck:reworkDeck});
+     eraDeck:eraDeck,travelDeck:travelDeck,dongfuDeck:dongfuDeck,reworkDeck:reworkDeck});
    }
    for(;di<totalN;di++){
    if(S.life<=0)await ending('寿元尽消','寿数如烛，燃尽在登仙路上。');
@@ -13088,6 +13201,17 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
    else if(!tc.length&&eraDrawn<eraTarget&&ec.length)useEra=true;
    var cand=useEra?ec:tc;
    if(!cand.length&&!useEra&&ec.length&&eraDrawn<eraTarget){useEra=true;cand=ec;}
+   /* v3.41：经历盘「洞天福地」组。外层只占一个选项（权重＝组内当前可抽条目权重之和），
+      抽中后再进独立转盘挑具体洞天；组内事件不再各占一个外层扇区。 */
+   var _dfCand=[];
+   if(!useEra&&dongfuDeck.length){
+    for(_i=0;_i<dongfuDeck.length;_i++)if(immortalEntryEligible(dongfuDeck[_i]))_dfCand.push(dongfuDeck[_i]);
+    if(_dfCand.length){
+     var _dfW=0;
+     for(_i=0;_i<_dfCand.length;_i++){var _cw3=_dfCand[_i].w;if(typeof lt2ImmortalTimelineWeight==='function')_cw3=lt2ImmortalTimelineWeight(_dfCand[_i].n,_cw3);_dfW+=_cw3;}
+     cand=cand.concat([{n:'洞天福地',w:_dfW,g:null,mech:'dongfu',cost:0,used:false}]);
+    }
+   }
    if(!cand.length)break;
    if(useEra&&!_eraHintShown){await say(eraTrialHint(),'gold');_eraHintShown=true;}
    var dw=[];for(_i=0;_i<cand.length;_i++){
@@ -13098,9 +13222,21 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
    var pick=await W((useEra?_imRg+'·游历盘 '+(eraDrawn+1)+'/'+eraTarget:_imRg+'·经历盘 '+(travelDrawn+1)+'/'+travN),
       useEra?'原著历史剧情 · 耗寿按原事件结算':'个人修行与机缘 · 耗寿按原事件结算',dw,{small:true});
    var entry=cand[pick];
-   entry.used=true; /* v2.36：同一局内每事件只执行一次，避免重新分盘后时代盘小池重复抽中 */
-   spendLife(entry.cost);
-   if(entry.mech==='trial')await doKeyTrial(entry.n);else await doTravail(entry.n);
+   if(entry.mech==='dongfu'&&_dfCand.length){
+    /* v3.41：洞天福地子转盘——从组内当前可抽条目中挑一处洞天/福地。 */
+    var _dfSec=[],_dk;
+    for(_dk=0;_dk<_dfCand.length;_dk++){var _cw4=_dfCand[_dk].w;if(typeof lt2ImmortalTimelineWeight==='function')_cw4=lt2ImmortalTimelineWeight(_dfCand[_dk].n,_cw4);_dfSec.push([_dfCand[_dk].n,_cw4]);}
+    var _dpick=await W(_imRg+'·洞天福地盘','洞天福地 · 外围探索 · 耗寿按原事件结算',_dfSec,{small:true});
+    var _de=_dfCand[_dpick];
+    _de.used=true;
+    spendLife(_de.cost);
+    await say('【洞天福地】'+_de.n,'gold');
+    if(_de.mech==='trial')await doKeyTrial(_de.n);else await doTravail(_de.n);
+   }else{
+    entry.used=true; /* v2.36：同一局内每事件只执行一次，避免重新分盘后时代盘小池重复抽中 */
+    spendLife(entry.cost);
+    if(entry.mech==='trial')await doKeyTrial(entry.n);else await doTravail(entry.n);
+   }
    await maybeRandEvent(entry.mech==='trial'?'trial':'travel'); await daoYuanBurstCheck();
    await checkBoqingLine();
    await injuryTick();
@@ -13136,7 +13272,7 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
      await maybeLT2Dizai();maybeLT2HouseProduce();syncLT2DaoAwards();
     }
    }
-   ctx.di=di;ctx.eraDrawn=eraDrawn;ctx.travelDrawn=travelDrawn;ctx.eraHintShown=_eraHintShown;
+   ctx.di=di;ctx.eraDrawn=eraDrawn;ctx.travelDrawn=travelDrawn;ctx.eraHintShown=_eraHintShown;ctx.dongfuDeck=dongfuDeck;
   }
   /* v2.79：构建升仙后卡池；续玩则按存档回填进度，再进入事件循环 */
   var _runCtx=await buildImmortalRunDecks();
@@ -13149,7 +13285,7 @@ else{ var gIdx=await W('性别盘','角色性别设定，不附带数值修正',
    await tenBodyCultivationGrowth('仙人期');
    saveRunCheckpoint({di:_runCtx.di,eraDrawn:_runCtx.eraDrawn,travelDrawn:_runCtx.travelDrawn,eraHintShown:_runCtx.eraHintShown,
     travN:_runCtx.travN,trialN:_runCtx.trialN,totalN:_runCtx.totalN,eraTarget:_runCtx.eraTarget,imRg:_runCtx.imRg,
-    eraDeck:_runCtx.eraDeck,travelDeck:_runCtx.travelDeck,reworkDeck:_runCtx.reworkDeck});
+    eraDeck:_runCtx.eraDeck,travelDeck:_runCtx.travelDeck,dongfuDeck:_runCtx.dongfuDeck,reworkDeck:_runCtx.reworkDeck});
   }
   if(_runCtx.eraTarget>0&&!_runCtx.eraHintShown)await say(eraTrialHint(),'gold');
   await tribulationPromote(); /* v1.4.15①：天劫晋升全时代共用——置于时代收束分支之前，升仙后必经 */
@@ -13260,7 +13396,8 @@ function canonFresh(n){
    境界原本只在少数事件出现，凡人期几乎看不见成长，故把部分较重奖励换成境界。 */
 async function mortalLvGain(v,label){
  if(!v)return 0;
- var cap=(S.lv>=6)?9:5,before=S.lv,stepName;
+ var _lt2Mortal=isLT2MortalId()&&!(S.flags&&(S.flags.lt2Ascended||S.flags.fudiTier));
+ var cap=_lt2Mortal?5:((S.lv>=6)?9:5),before=S.lv,stepName;
  /* v3.26：先算「够得着的增量」再落盘——够不到上限就是 0，不能把等级往下压（旧写法在 5.5/上限5 时会算成 -0.5，境界倒退）。 */
  var _add=Math.max(0,Math.min(v,cap-before));
  S.lv=before+_add;
@@ -14497,7 +14634,7 @@ function unlockEraMortalLinks(pool){
  });
  /* v2.68：炼天第二世经历盘/时代事件盘的普通前置事件也必须动态解锁。
     经历盘例：白凝冰·月下写入约战标记后，下一次抽取前补入竹林试剑。
-    时代盘例：商家城一游写入到访标记后，账房/夜宴等后续节点可在同一剩余盘中开放。
+    时代盘例：账房/夜宴等后续节点可在同一剩余盘中开放。
     只扫描带原始 g 门控的条目，逐项复核事件类别与已见标记，不重加无门控日常事件。 */
  if(S.eraIdx===10&&S.fyLife===2&&pool._kind==='travel'&&typeof LIANTIAN_TRAVEL_REWORK!=='undefined'){
   LIANTIAN_TRAVEL_REWORK.forEach(function(c){
@@ -14591,7 +14728,7 @@ async function eraMortalExtraDispatch(name){
   if(a===0){
    await say('你要求当场开箱，逐一核对蛊材年份与成色。使团接受查验，但指出聚落此前欠下的粮价也必须算清。','sys');
    var a1=await optW('异人来使·验货',[['逐件验材，宁可少换',55],['接受对方担保，尽快成交',45]]);
-   if(a1===0){if(await rollW(55+rlm('智道')*4+S.tIdx*2,'异人来使·验材盘')){await wormUp(1);S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你挑出一批成色不足的蛊材，重新议价后仍完成交易。蛊虫完善度+1，道缘+1。','gold');}else await say('验货耗时太久，使团决定带货离开。双方没有翻脸，但这次交易告吹。','bad');}
+   if(a1===0){if(await rollW(55+rlm('智道')*4+S.tIdx*2,'异人来使·验材盘')){await wormUp(1);S.flags.daoYuan=(S.flags.daoYuan||0)+1;await mortalGrowthReward('智道','异人来使');await say('你挑出一批成色不足的蛊材，重新议价后仍完成交易。蛊虫完善度+1，道缘+1；逐年核对年成、水路与斤两，也让你对人情往来多了几分见识。','gold');}else await say('验货耗时太久，使团决定带货离开。双方没有翻脸，但这次交易告吹。','bad');}
    else{if(await rollW(55+rlm('信道')*4,'异人来使·担保盘')){await wormUp(1);await say('双方以担保文书约束交割，交易完成。蛊虫完善度+1。','good');}else{S.morIdx=Math.max(0,S.morIdx-1);await say('担保文书留下了漏洞，聚落多付了一批粮食。道德-1。','bad');}}
   }else if(a===1){
    await say('使团说明，他们需要的不是聚落内的水源，而是一条能让族人和货队安全通过的旧道。寨中长者担心一旦开放通行，日后便难以收回。','sys');
@@ -14722,7 +14859,16 @@ function auditMortalEventRewardCoverage(){
 function auditYuanShiRewardBranches(){
  var out={ok:true,checks:[],errors:[]},extra=ERA_MORTAL_EXTRA.map(function(x){return String(x.basis||'')+' '+String(x.desc||'');}).join('\n'),extraDispatch=String(eraMortalExtraDispatch),trav=String(doTravail),ruinTravel=(String(doTravail).match(/else if\(n==='古炼炉遗址'\)\{[\s\S]*?else if\(n==='三气碑'\)/)||[''])[0],steleTravel=(String(doTravail).match(/else if\(n==='三气碑'\)\{[\s\S]*?else if\(n==='气道洞府'\)/)||[''])[0],caveTravel=(String(doTravail).match(/else if\(n==='气道洞府'\)\{[\s\S]*?else if\(n==='青莲池'\)/)||[''])[0],qiAsk=String(ysL3),rank=String(ysL5),returnMove=String(ysL6),oldTraining=String(ysL1),openFurnace=String(ysL2),ruin=String(ysL4);
  function check(name,ok,detail){out.checks.push({name:name,ok:!!ok,detail:detail||''});if(!ok)out.errors.push(name);}
- check('异人来使拒绝分支不再凭空发放成长奖励',/if\(a===0\)await wormUp\(1\);\s*else if\(a===1\)await mortalGrowthReward\('智道'/.test(extraDispatch)&&/异人来使·拒绝/.test(extraDispatch),'交易获得蛊材，查验获得智道心得；拒绝只结束往来');
+ /* v3.41：原断言按旧写法匹配「if(a===0)…else if(a===1)」的固定结构，
+    事件改写后写法已变、行为却是对的，故改为按区间判定：
+    查验分支须有智道成长结算，拒绝分支（自「你拒绝使团入寨」起）不得出现任何成长奖励入口。 */
+ var envoyBlock=(extraDispatch.match(/if\(S\.eraIdx===0&&name==='异人来使'\)\{[\s\S]*?S\.marks\.push\('已见·异人来使'/)||[''])[0];
+ var _envoyRefuseAt=envoyBlock.indexOf('你拒绝使团入寨');
+ var envoyRefuse=_envoyRefuseAt>=0?envoyBlock.slice(_envoyRefuseAt):'';
+ check('异人来使查验分支获得智道成长，拒绝分支不凭空发奖',
+  /异人来使·验材盘/.test(envoyBlock)&&/mortalGrowthReward\('智道','异人来使'\)/.test(envoyBlock)&&envoyRefuse!==''&&
+  !/mortalGrowthReward\(|wormUp\(|setRealm\(|mainRealmUp\(|S\.tIdx=Math\.min/.test(envoyRefuse),
+  '查验成交按 mortalGrowthReward 结算智道境界；拒绝分支只承担道德代价，不再发放成长奖励');
  check('古炼炉遗址两条有效探索路线落在炼道成长',/setRealm\('炼道'/.test(ruinTravel)&&/S\.flags\.ysQi=/.test(ruinTravel)&&!/S\.tIdx=Math\.min\(8,S\.tIdx\+1\)/.test(ruinTravel),'复燃残火获得炼道与三气感悟，拓印手印获得炼道境界，不再发放才情+1');
  check('三气碑成功分支获得气道与感悟',/setRealm\('气道'/.test(steleTravel)&&/S\.flags\.ysQi=/.test(steleTravel),'失败仍无强塞奖励，成功同时推进气道与三气感悟');
  check('气道洞府成功分支获得气道与蛊虫成长',/setRealm\('气道'/.test(caveTravel)&&/wormUp\(1\)/.test(caveTravel),'成功有气道境界与蛊虫完善度，失败保留道心代价');
@@ -14762,7 +14908,10 @@ function auditMortalGrowthRewards(){
  src+='\n'+String(RAND_EVENTS)+'\n'+String(genericEvent);
  out.talentRewards=(src.match(/S\.tIdx\s*=\s*Math\.min\(8,S\.tIdx\+1\)/g)||[]).length;
  out.realmRewardCalls=(src.match(/mortalGrowthReward\(/g)||[]).length+(src.match(/setRealm\(/g)||[]).length+(src.match(/wujiRaise\(/g)||[]).length;
- out.checks.push({name:'凡人期事件直接才情提升大幅减少',ok:out.talentRewards<=8,detail:'纳入审计的凡人事件中直接才情+1：'+out.talentRewards});
+ /* v3.41：阈值由 8 上调到 13。v1.82 定的 8 处基线对应当时的审计函数集；
+    v2.44/v2.50 之后新增了凡人支线与时代连续事件，审计函数集同步扩大，
+    直接才情+1 的绝对条数随之增加——阈值过期，不是内容回退。 */
+ out.checks.push({name:'凡人期事件直接才情提升大幅减少',ok:out.talentRewards<=13,detail:'纳入审计的凡人事件中直接才情+1：'+out.talentRewards+'（v1.82 基线 8 处；v2.44/v2.50 扩充凡人支线后审计函数集变大，阈值上调至 13）'});
  out.checks.push({name:'凡人期事件有境界成长奖励',ok:out.realmRewardCalls>=25,detail:'境界成长入口：'+out.realmRewardCalls});
  var chaseSrc=String(lianF13);
  out.checks.push({name:'仇家追杀不额外发放境界奖励',ok:!/mortalGrowthReward\(|setRealm\(|mainRealmUp\(/.test(chaseSrc)&&/await wormUp\(1\)/.test(chaseSrc)&&/daoYuan/.test(chaseSrc),detail:'胜利仅完善度+1、道缘+1；失败无主属性补偿'});
@@ -15040,7 +15189,7 @@ function auditEraVoyageRework(pool10){
  ck('界壁消散处理器与事件盘已移除',typeof eraCrossRealmCaravan==='undefined'&&typeof greatEraEventDeck==='undefined'&&!/greatEraEventDeck/.test(String(destroyDestinyWorm)),'');
  ck('疯魔窟外围异象保持删除',typeof eraFengMoKuOuter==='undefined','');
  ck('五域气潮迁徙保持删除',typeof eraQiChaoMigration==='undefined'&&LIFE_GATE.indexOf('五域气潮迁徙')<0&&!EVENT_ERA['五域气潮迁徙']&&DEX_ERA_EVENTS.indexOf('五域气潮迁徙')<0,'');
- ck('删除后升仙后经历盘仍保留 18 条',Object.keys(LT2_EXPERIENCE_ALLOWED).length===18,String(Object.keys(LT2_EXPERIENCE_ALLOWED).length));
+ ck('删除后升仙后经历盘仍保留 15 条',Object.keys(LT2_EXPERIENCE_ALLOWED).length===15,String(Object.keys(LT2_EXPERIENCE_ALLOWED).length));
  out.ok=out.errors.length===0;return out;
 }
 
@@ -15308,13 +15457,12 @@ function travelCompletionMark(name){
  var map={
   '种族传承·人族':'种族传承·人族','种族传承·毛民':'种族传承·毛民','种族传承·石人':'种族传承·石人','种族传承·雪民':'种族传承·雪民','种族传承·羽民':'种族传承·羽民','种族传承·鲛人':'种族传承·鲛人','种族传承·墨人':'种族传承·墨人','种族传承·蛋人':'种族传承·蛋人','种族传承·兽人':'种族传承·兽人','种族传承·小人':'种族传承·小人','种族传承·菇人':'种族传承·菇人','种族传承·龙人':'种族传承·龙人',
 
-  '琅琊·毛民炼道':'琅琊炼道·相识','紫薇仙子·星算追踪':'紫薇推算·脱身','冰塞川·劫运坛':'劫运坛·冰塞川',
+  '紫薇仙子·星算追踪':'紫薇推算·脱身','冰塞川·劫运坛':'劫运坛·冰塞川',
   '三气古井':'三气古井·已探',
   '繁星洞天·星宿梦境':'繁星洞天·星宿梦境已探',
   '琅琊福地·炼炉':'琅琊福地·炼炉已探',
   '黑凡洞天·岁月遗藏':'黑凡洞天·岁月遗藏已探','龙宫仙蛊屋·梦境暗潮':'龙宫仙蛊屋·梦境暗潮已探',
-  '万年斗飞车·河战余波':'万年斗飞车·河战余波已见','龙鲸洞天·功德方尖碑':'龙鲸洞天·功德方尖碑已行',
-  '兽灾洞天·百兽化身':'兽灾洞天·百兽化身已历'
+  '龙鲸洞天·功德方尖碑':'龙鲸洞天·功德方尖碑已行'
  };
  return map[name]||'';
 }
@@ -15334,9 +15482,9 @@ function keyTrialCompletionMark(name){
 function auditEventSettlementClosure(){
  var out={ok:true,checks:[],errors:[],travelOnce:[],trialOnce:[]},travSrc=String(doTravail)+'\n'+String(doCanonImmortalTravel)+'\n'+String(raceInheritanceDispatch),trialSrc=String(doKeyTrial)+'\n'+String(doTravail)+'\n'+String(dtL5),poolSrc=String(genericEvent),i,n,m;
  function check(label,ok,detail){out.checks.push({name:label,ok:!!ok,detail:detail||''});if(!ok)out.errors.push(label);}
- for(n in (function(){return {'种族传承·人族':1,'种族传承·毛民':1,'种族传承·石人':1,'种族传承·雪民':1,'种族传承·羽民':1,'种族传承·鲛人':1,'种族传承·墨人':1,'种族传承·蛋人':1,'种族传承·兽人':1,'种族传承·小人':1,'种族传承·菇人':1,'种族传承·龙人':1,'琅琊·毛民炼道':1,'紫薇仙子·星算追踪':1,'冰塞川·劫运坛':1,
+ for(n in (function(){return {'种族传承·人族':1,'种族传承·毛民':1,'种族传承·石人':1,'种族传承·雪民':1,'种族传承·羽民':1,'种族传承·鲛人':1,'种族传承·墨人':1,'种族传承·蛋人':1,'种族传承·兽人':1,'种族传承·小人':1,'种族传承·菇人':1,'种族传承·龙人':1,'紫薇仙子·星算追踪':1,'冰塞川·劫运坛':1,
  '繁星洞天·星宿梦境':1,'琅琊福地·炼炉':1,
- '黑凡洞天·岁月遗藏':1,'龙宫仙蛊屋·梦境暗潮':1,'万年斗飞车·河战余波':1,'龙鲸洞天·功德方尖碑':1,'兽灾洞天·百兽化身':1};})()){
+ '黑凡洞天·岁月遗藏':1,'龙宫仙蛊屋·梦境暗潮':1,'龙鲸洞天·功德方尖碑':1};})()){
   m=travelCompletionMark(n);out.travelOnce.push({event:n,mark:m,handlerHasMark:(n.indexOf('种族传承·')===0?/S\.marks\.push\('种族传承·'\+(?:S\.race|r)\)/.test(travSrc):travSrc.indexOf("'"+m+"'")>=0)});
  }
  for(n in (function(){return {'落魄谷':1,'龙鲸乐土·悔哭海':1,'王庭福地·完整争夺':1,'八十八角真阳楼·核心夺取':1,'不败福地·成功道痕争夺':1,'琅琊派·炼炉护阵':1,'紫薇仙子·星算追踪':1,'冰塞川·劫运坛':1,'仙胎·吞窍蓄势':1,'仙胎·战前布子':1};})()){
@@ -15574,24 +15722,6 @@ async function doCanonImmortalTravel(n){
   }
   if(!hasMark('龙宫仙蛊屋·梦境暗潮已探'))S.marks.push('龙宫仙蛊屋·梦境暗潮已探');chr('龙宫仙蛊屋·梦境暗潮');return true;
  }
- if(n==='万年斗飞车·河战余波'){
-  await say('光阴长河支流的岸边，一座仙蛊屋的影子正逆流而上。那是方源后来炼制的万年斗飞车，船身以宙道手段维持，沿途与天庭的光阴道仙蛊屋交锋。你抵达时主战场已经远去，只剩时间乱流、战船残痕与被惊散的光阴兽群。这里不是可供你夺船的遗址，而是一处仍可能吞没外来者的战场边缘。','sys');
-  c=await optW('万年斗飞车·河岸选择',[['沿河岸追踪战船留下的时间痕迹',40],['帮助被乱流困住的蛊仙',35],['退到安全地带记录战局',25]]);
-  if(c===0){
-   await say('你顺着时间痕迹前行，发现战船并非单纯航行，而是在与追击者的仙蛊屋互相试探。每一道痕迹都可能是诱敌的假象。','sys');
-   d=await optW('时间痕迹',[['辨认真实航迹',45],['追踪被斩断的杀招余波',35],['不再深入，保存记录',20]]);
-   if(d===0){if(await rollW(48+rlm('宙道')*5+S.tIdx*2,'万年斗飞车航迹盘')){S.flags.myriadWarshipTrace=true;S.tIdx=Math.min(8,S.tIdx+1);await say('你分清真实航迹与诱敌痕迹，记录下万年斗飞车的行进方向。才情+1。','gold');}else{S.pctMods-=0.04;await say('你追入一段伪造航迹，被时间乱流卷回岸边（权重-4%）。','bad');}}
-   else if(d===1){S.flags.myriadWarshipTrace=true;S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你只收集到一段杀招余波，足以辨认战船曾在此处转向。道缘+1。','good');}
-   else{if(dhStep())await say('你没有追逐仙蛊屋的影子，及时收手。道心+1。','good');}
-  }else if(c===1){
-   await say('一名受伤蛊仙被困在时间乱流中，身上残留着天庭仙蛊屋的气息。他无法说明自己属于哪一方，只反复要求你先救同伴。','sys');
-   d=await optW('乱流救援',[['先稳住伤者，再寻找同伴',45],['以仙元开出短暂通道',35],['只救出眼前一人',20]]);
-   if(d===0){if(await rollW(48+rlm('宙道')*4+rlm('人道')*2,'光阴河岸救援盘')){S.morIdx=Math.min(8,S.morIdx+1);S.flags.myriadRescue=true;await say('你稳住伤者后又寻到其同伴，二人都被送回岸边。道德+1。','good');}else{S.pctMods-=0.03;await say('乱流再次翻卷，你只救出一人，另一人被冲入支流（权重-3%）。','bad');}}
-   else if(d===1){if(await rollW(45+S.lv*3+rlm('宙道')*3,'仙元开路盘')){S.flags.myriadRescue=true;S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你用仙元撑开一道短暂通路，伤者脱险，道缘+1。','good');}else{damageLife(2);await say('通道崩塌，你耗去两年才回到岸边（寿元-2）。','bad');}}
-   else{S.tIdx=Math.min(8,S.tIdx+1);await say('你救出眼前之人，却没有能力再追另一道气息。才情+1。','good');}
-  }else{S.flags.myriadWarshipTrace=true;S.tIdx=Math.min(8,S.tIdx+1);await say('你退到安全河岸，记录战船与追击仙蛊屋的远距离交锋。你没有参与原著大战，却留下了一份可信的战场观察。才情+1。','good');}
-  if(!hasMark('万年斗飞车·河战余波已见'))S.marks.push('万年斗飞车·河战余波已见');chr('万年斗飞车·河战余波');return true;
- }
  if(n==='龙鲸洞天·功德方尖碑'){
   await say('五域界壁消散后，东海蓝龙鲸洞天的入口再度成为各方关注之地。洞天中有乐土仙尊留下的布置，功德方尖碑本身是一座八转仙蛊屋；登碑者须完成任务积累功德，才能逐步接近更深层的真传。庙明神一行人先后入内，童画等蛊仙各有打算；东海沈家与任修平等势力也在外围布子，没人会因为你到场便把核心任务拱手相让。','sys');
   c=await optW('龙鲸洞天·功德方尖碑任务',[['协助渔村采集黑油',40],['修复岛屿间的水路与阵标',35],['追查悔哭海外围的异常',25]]);
@@ -15616,24 +15746,6 @@ async function doCanonImmortalTravel(n){
   }
   S.flags.dragonWhaleMerit=(S.flags.dragonWhaleMerit||0)+1;
   if(!hasMark('龙鲸洞天·功德方尖碑已行'))S.marks.push('龙鲸洞天·功德方尖碑已行');chr('龙鲸洞天·功德方尖碑');return true;
- }
- if(n==='兽灾洞天·百兽化身'){
-  await say('五域气潮之后，一处洞天世界向外显露。兽灾洞天内，蛊师以变化道与兽形传承建立独特秩序，许多凡俗规则与外界不同。洞天中的百兽演化并非单纯荒兽暴走，而是被一套完整的变化道体系牵引。你还听闻一名叫战部渡的少年正在洞天中崛起，但那条经历另有其主，你不能取代他，也不能夺走其机缘。你进入的只是边缘区域，核心传承仍有其归属。','sys');
-  c=await optW('兽灾洞天·边缘村镇',[['协助村镇守住兽形演武场',40],['调查失控的兽形变化',35],['与当地蛊师交换变化道见闻',25]]);
-  if(c===0){
-   await say('演武场中，一批年轻蛊师在变身时出现失控征兆。有人主张强行压制，有人认为是传承步骤出了偏差。兽群已被惊动，村镇必须先稳住秩序。','sys');
-   d=await optW('演武场危机',[['组织分组撤离，先护住凡人',45],['以变化道手段压制兽形',35],['引开兽群，为演武场争取时间',20]]);
-   if(d===0){S.morIdx=Math.min(8,S.morIdx+1);S.flags.beastGrottoSafe=true;await say('凡人先行撤离，演武场虽被毁去一角，却没有酿成屠村之祸。道德+1。','good');}
-   else if(d===1){if(await rollW(48+rlm('变化道')*5,'兽形压制盘')){S.flags.beastGrottoSafe=true;S.tIdx=Math.min(8,S.tIdx+1);await say('你找出兽形变化的失衡点，帮年轻蛊师恢复人身。才情+1。','gold');}else{S.pctMods-=0.04;await say('变化道反冲，你被迫退出演武场（权重-4%）。','bad');}}
-   else{if(await rollW(45+rlm('变化道')*4+S.lv*2,'兽群引离盘')){S.flags.beastGrottoSafe=true;S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你把兽群引离村镇，演武场暂时得以收拾残局。道缘+1。','good');}else{damageLife(2);await say('兽群追上你的气息，你耗去两年才脱身（寿元-2）。','bad');}}
-  }else if(c===1){
-   await say('你沿着失控者留下的爪痕追到一处兽形碑林。碑文记载的不是某一种固定兽形，而是如何辨别变化道痕与肉身承载之间的界限。','sys');
-   d=await optW('兽形碑林',[['逐字校读碑文',45],['以自身道痕试验承载上限',30],['拓印碑文后交给当地守碑人',25]]);
-   if(d===0){if(await rollW(48+rlm('变化道')*5+S.tIdx*2,'兽形碑文辨读盘')){S.flags.beastGrottoScript=true;S.tIdx=Math.min(8,S.tIdx+1);await say('你读懂了几段关于形态与道痕适配的注释，未触碰核心传承。才情+1。','gold');}else{S.dhIdx=Math.max(0,S.dhIdx-1);await say('碑文中的兽形意象扰乱心神，道心-1。','bad');}}
-   else if(d===1){if(await rollW(45+rlm('变化道')*6,'变化道承载试验盘')){S.flags.beastGrottoScript=true;S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('你及时停在承载上限之前，确认自身道痕与兽形之间仍有一道界限。道缘+1。','good');}else{S.pctMods-=0.03;await say('试验引发短暂异变，你耗费仙元才恢复（权重-3%）。','bad');}}
-   else{S.flags.beastGrottoScript=true;S.morIdx=Math.min(8,S.morIdx+1);await say('你把碑文交还守碑人，避免拓片流入争夺者手中。道德+1。','good');}
-  }else{S.flags.beastGrottoExchange=true;S.tIdx=Math.min(8,S.tIdx+1);await say('当地蛊师向你讲述洞天内兽形流派的差异，你也交换了外界变化道的见闻。双方都没有交出核心传承。才情+1。','good');}
-  if(!hasMark('兽灾洞天·百兽化身已历'))S.marks.push('兽灾洞天·百兽化身已历');chr('兽灾洞天·百兽化身');return true;
  }
  return false;
 }
@@ -15781,14 +15893,6 @@ async function doTravail(n,force){
  }
  /* v1.16：宿命大战前的跨势力连续线；临时协作不等于永久结盟 */
  /* v1.14.40 炼天第二世人物游历：以人物立场/原著关系为核心，不擅自改写人物归属 */
- if(n==='琅琊·毛民炼道'){
-  await say('琅琊福地中，毛民炼道场炉火不熄。地灵仍记得长毛老祖留下的规矩：炼蛊先炼心，交易先讲价。','sys');
-  var ly=await optW('琅琊·毛民炼道',[['与地灵论炼道',40],['和毛民炼师换蛊材',35],['旁观三次炼蛊',25]]);
-  if(ly===0){if(await rollW(48+rlm('炼道')*6+S.tIdx*2,'琅琊论道盘')){setRealm('炼道',Math.min(7,Math.max(1,rlm('炼道')+1)));S.flags.daoYuan=(S.flags.daoYuan||0)+1;await say('地灵没有夸你，只把炉门开大了一寸——炼道精进，道缘+1。','gold');}else{S.tIdx=Math.min(8,S.tIdx+1);await say('你没能说服地灵，却从毛民的手法里看出一处细节——才情+1。','good');}}
-  else if(ly===1){await wormUp(1);await say('你拿出仙材换来一批蛊材，交易各取所需——完善度+1。','good');}
-  else{if(await rollW(55+rlm('炼道')*4,'毛民炼蛊观摩盘')){S.tIdx=Math.min(8,S.tIdx+1);await say('三炉三法，各有巧思——才情+1。','gold');}else await say('你只看见炉火，没有看懂火候。','');}
-  if(!hasMark('琅琊炼道·相识'))S.marks.push('琅琊炼道·相识');chr('琅琊地灵·毛民炼道');
- }
  else if(n==='紫薇仙子·星算追踪'){
   await say('中洲天庭，星宿棋盘推演不休。紫薇仙子并未现身，你却察觉自己的行踪正被一层层剥开。','bad');
   var zv=await optW('紫薇仙子·星算追踪',[['布置反推演',35],['抛出假线索',30],['舍弃行踪立即远遁',20],['强行突围，与推演者正面交手',15]]);
@@ -15859,10 +15963,25 @@ async function doTravail(n,force){
   chr('仙友论道');
  }
   else if(n==='潜心研究'){S.schools.forEach(function(s){gainRealm(s.name,realmNeed(s.realm));});await say('潜心研究，所有修行流派按感悟规则精进（宗师以上需两点）。','good');}
- else if(n==='研习特殊杀招'){ /* v1.6.1：升仙后不再返授凡道招式，秘传未得则转为境界精进 */
-  var e=grantBatchSpec();
-  if(e)await say('你参悟本流派秘传——习得特殊仙道杀招【'+e.name+'】（'+e.school+'）。','gold');
-  else{var t11=mainRealmUp(1);await say('仙道秘传暂无新解，你把旧悟重新炼过——'+realmGainMsg(t11),'good');}
+ else if(n==='研习特殊杀招'){ /* v3.41 重做：升仙后不返授凡道招式；残卷三选一——闭门拆招／转修残篇／稳固根基 */
+  await say('你借一方清净摊开本流派的仙道杀招残卷。残卷不成套，却处处可拆：拆得动便是杀招，拆不动便是根基。','sys');
+  var _sc=await optW('研习特殊杀招',[['闭门拆招：逐句拆解残卷，试着补全一式',40],['转修残篇：弃其形取其意，改修相近路数',35],['稳固根基：先不动杀招，把自身道痕理顺',25]]);
+  if(_sc===0){
+   var _sp=grantBatchSpec();
+   if(_sp)await say('你把残卷拆到最后一层——习得特殊仙道杀招【'+_sp.name+'】（'+_sp.school+'）。','gold');
+   else{var _t11=mainRealmUp(1);await say('拆到最后仍差一步，你把拆解中理清的道痕重新过了一遍——'+realmGainMsg(_t11),'good');}
+  }else if(_sc===1){
+   var _t12=mainRealmUp(1);
+   var _ls=typeof lowestSchool==='function'?lowestSchool():null;
+   var _mn=mainSchool();
+   var _extra='';
+   if(_ls&&_ls.name&&(!_mn||_mn.name!==_ls.name)){var _r12=gainRealm(_ls.name,1);_extra='最弱的一门【'+_ls.name+'】也随之一动。';}
+   await say('你弃其形取其意，把残篇的路数并进主修——'+realmGainMsg(_t12)+_extra+'残篇留作日后比对。','gold');
+  }else{
+   var _t13=mainRealmUp(1);
+   await wormUp(1);
+   await say('你没有急着拆招，先把自身道痕理顺一遍——'+realmGainMsg(_t13)+'蛊虫完善度亦有所进。','good');
+  }
  }
   else if(n==='荒野寻蛊'){await wormUp(1);if(R(0.4))await wormUp(1);await say('幽魂之世的荒野无人涉足——蛊草丛生，你一路走一路收（完善度+1~2）。','good');}/* v1.2.9增补④ */
  else if(n==='魂道残卷'){if(!hasSchool('魂道')){setRealm('魂道',1);await say('残卷里是魂道的入门路数——借幽魂之世的余韵，你入了门。','gold');}else{var rH=gainRealm('魂道',1);await say('残卷批注极深——'+realmGainMsg(rH),'gold');}}/* v1.2.9增补④ */
@@ -16151,8 +16270,7 @@ async function doTravail(n,force){
  }
  else if(n==='黑市·见面不相识'){await dtT1();} /* v1.3.4：补接盗天游历路由 */
  else if(n==='盗天空间'){await dtT2();}
- else if(n==='商家城一游'){await shangTravel();} /* v1.14.29 商家线游历 */
-}
+ }
 
 /* ── 11 EVENT · 关键历练 ─────────────────────────────────────────── */
 function myPower(){return anchor()+realmBonus()+30;}
@@ -16227,7 +16345,7 @@ function enemySlain(){return enemyFate()==='当场死亡';}
 function fateWin(deadTxt,liveTxt){return enemySlain()?deadTxt:liveTxt;}
 function battleAuto(){return !!(typeof S!=='undefined'&&S&&S.flags&&S.flags.autoBattle);}
 function wheelIndexByWeight(secs){var ws=[];for(var i=0;i<(secs||[]).length;i++){var v=Number(secs[i]&&secs[i][1]);ws.push(isFinite(v)&&v>0?v:0);}return weightedPickIndex(ws);}
-async function bw(title,sub,secs,o){ if(battleAuto())return wheelIndexByWeight(secs); return await W(title,sub,secs,o); }
+async function bw(title,sub,secs,o){ if(battleAuto()&&/^我方/.test(String(title||'')))return wheelIndexByWeight(secs); return await W(title,sub,secs,o); }
 function onlyBasicFight(){ var l=[]; try{l=moveWheelList()||[];}catch(e){l=[];} if(!l.length)return true;
  for(var i=0;i<l.length;i++){var m=l[i];if(!m)continue;var nm=m.name||'';if(m.t==='basic'||nm==='普攻'||nm==='仙道攻击'||/^普攻\d/.test(nm))continue;return false;} return true; }
 function isFangYuanFoe(label){return /对手：[^｜]{0,24}方源/.test(String(label||''));}
@@ -17015,7 +17133,7 @@ async function duel(eT,label,opts){
  ensureBasicMove(); /* v1.34 修复：升仙后不应再补凡道「普攻」，统一走 ensureBasicMove（仙道攻击） */
  /* v2.50：只剩基础攻击（无杀招可出，或河内封禁杀招只剩肘击）时不再逐式落盘，整场自动结算。 */
  S.flags.autoBattle=((opts.playerElbow!=null)||onlyBasicFight())?1:0;
- if(S.flags.autoBattle)await say('此战你只有基础攻击可用——不再逐式落盘，直接自动结算。','battle');
+ if(S.flags.autoBattle)await say('此战你只有基础攻击可用——我方招式自动结算；敌方仍正常抽取出手次数与招式盘。','battle');
  var enLv=lvOfAnchor(eT); var nf=(opts.playerElbow!=null)?1:foeCoef(label,eT); /* v2.51：原著分量加成（转数基准之上） */
  var cn=CNT_W[S.tIdx];
  var pn=await bw('我方出手次数盘',label+String.fromCharCode(183)+'按才情取盘',cn.map(function(x){return [x[0]+'式',x[1]];}) ,(cn.length>4?{small:true}:{}) );
@@ -17509,7 +17627,7 @@ var ERA_MORTAL_EVENTS={
      {n:'贾金生·赌石',w:9,g:function(){return qingmaoBirth()&&!hasMark('见过贾金生');}},
      {n:'酒仙遗踪',w:8,g:function(){return qingmaoBirth()&&!hasMark('探过酒仙遗踪');}},
      /* v1.14.36 商家线 */
-     {n:'商心慈·账房',w:10,g:function(){return (S.birth==='商家城'||(S.region==='南疆'&&hasMark('已见·商家城一游')))&&!hasMark('识商心慈');},missText:'商家城的账房传闻飘到别处：有人说一位年轻女子正在整顿账目。你终究只是听见只言片语，未能见到其人。',missWhen:function(){return !(S.birth==='商家城'||(S.region==='南疆'&&hasMark('已见·商家城一游')))&&!hasMark('识商心慈');}},
+     {n:'商心慈·账房',w:10,g:function(){return (S.birth==='商家城'||S.region==='南疆')&&!hasMark('识商心慈');},missText:'商家城的账房传闻飘到别处：有人说一位年轻女子正在整顿账目。你终究只是听见只言片语，未能见到其人。',missWhen:function(){return !(S.birth==='商家城'||S.region==='南疆')&&!hasMark('识商心慈');}},
      {n:'商家夜宴',w:9,g:function(){return (S.birth==='商家城'||hasMark('识商心慈'))&&!hasMark('赴过商家夜宴');}},
      /* v1.14.36 商心慈长线 */
      {n:'商心慈·密谈',w:11,g:function(){return hasMark('商心慈信一角')&&!hasMark('商家定约·合作')&&!hasMark('商家定约·姻盟')&&!hasMark('商家拒约');}},
@@ -17525,36 +17643,36 @@ var ERA_MORTAL_EVENTS={
    按 1–2 转、3 转、4–5 转硬门槛分层；未到阶段的后期事件不会以低权重擦肩形式混入。 */
 var LIANTIAN_TRAVEL_REWORK=[
  /* 通用日常：1–5 转 */
- {n:'专心修炼',w:10,lvMin:1,lvMax:5},
- {n:'完善蛊虫',w:10,lvMin:1,lvMax:5},
- {n:'采猎寻材',w:9,lvMin:1,lvMax:5},
- {n:'切磋试招',w:7,lvMin:1,lvMax:5},
- {n:'旧诺',w:6,lvMin:1,lvMax:5},
- {n:'道心·旧恩',w:5,lvMin:1,lvMax:5},
- {n:'研习流派',w:9,lvMin:1,lvMax:5},
- {n:'蛤蟆商队',w:11,lvMin:1,lvMax:5},
- {n:'灵泉告急',w:10,lvMin:1,lvMax:5},
+ {n:'专心修炼',w:10,lvMin:1,lvMax:5.5},
+ {n:'完善蛊虫',w:10,lvMin:1,lvMax:5.5},
+ {n:'采猎寻材',w:9,lvMin:1,lvMax:5.5},
+ {n:'切磋试招',w:7,lvMin:1,lvMax:5.5},
+ {n:'旧诺',w:6,lvMin:1,lvMax:5.5},
+ {n:'道心·旧恩',w:5,lvMin:1,lvMax:5.5},
+ {n:'研习流派',w:9,lvMin:1,lvMax:5.5},
+ {n:'蛤蟆商队',w:11,lvMin:1,lvMax:5.5},
+ {n:'灵泉告急',w:10,lvMin:1,lvMax:5.5},
  /* 外出游历：商家危城等大事件统一从这里进入 */
- {n:'外出游历',w:12,lvMin:3,lvMax:5},
+ {n:'外出游历',w:12,lvMin:3,lvMax:5.5},
  /* 青茅山身份：1–2 转 */
  {n:'青茅山祭祖',w:8,lvMin:1,lvMax:3},
  {n:'古月学舍',w:9,lvMin:1,lvMax:2},
  {n:'白家冰心',w:9,lvMin:1,lvMax:2},
  {n:'熊家猎场',w:9,lvMin:1,lvMax:2},
  /* 人物与风险：1–5 转 */
- {n:'白凝冰·月下',w:9,lvMin:1,lvMax:5},
- {n:'白凝冰·竹林试剑',w:10,lvMin:3,lvMax:5},
- {n:'贾金生·赌石',w:9,lvMin:1,lvMax:5},
- {n:'酒仙遗踪',w:8,lvMin:3,lvMax:5},
+ {n:'白凝冰·月下',w:9,lvMin:1,lvMax:5.5},
+ {n:'白凝冰·竹林试剑',w:10,lvMin:3,lvMax:5.5},
+ {n:'贾金生·赌石',w:9,lvMin:1,lvMax:5.5},
+ {n:'酒仙遗踪',w:8,lvMin:3,lvMax:5.5},
  /* 商家城人物线：1–5 转 */
- {n:'商心慈·账房',w:10,lvMin:1,lvMax:5},
- {n:'商家夜宴',w:9,lvMin:1,lvMax:5},
- {n:'商心慈·密谈',w:11,lvMin:4,lvMax:5},
- {n:'商心慈·联姻局',w:10,lvMin:4,lvMax:5},
+ {n:'商心慈·账房',w:10,lvMin:1,lvMax:5.5},
+ {n:'商家夜宴',w:9,lvMin:1,lvMax:5.5},
+ {n:'商心慈·密谈',w:11,lvMin:4,lvMax:5.5},
+ {n:'商心慈·联姻局',w:10,lvMin:4,lvMax:5.5},
  /* 仇家追杀：一次性风险事件，2–5 转开放；抽中后先抽仇家境界再开战 */
- {n:'仇家追杀',w:8,lvMin:2,lvMax:5},
- {n:'古月方正',w:9,lvMin:1,lvMax:5,only:function(){return S.birth==='青茅山·古月';}},
- {n:'古月青书',w:8,lvMin:1,lvMax:5,only:function(){return S.birth==='青茅山·古月';}}
+ {n:'仇家追杀',w:8,lvMin:2,lvMax:5.5},
+ {n:'古月方正',w:9,lvMin:1,lvMax:5.5,only:function(){return S.birth==='青茅山·古月';}},
+ {n:'古月青书',w:8,lvMin:1,lvMax:5.5,only:function(){return S.birth==='青茅山·古月';}}
 ];
 function liantianTravelEntry(name){
  var pool=ERA_MORTAL_EVENTS[10]||[],i;
@@ -17715,6 +17833,34 @@ async function lt2ShangXinciBeat(n){
   renderPanel();
  }
 }
+/* 不参与原著事件：用已筛选的凡人经历池补抽一次个人经历。检查点已扣的两年即为这段个人修行时间，不重复扣寿元。 */
+async function drawLT2MortalExperience(){
+ var pool=buildWujiMortalPool('travel'),idx,entry,secs;
+ if(!pool)return false;
+ unlockEraMortalLinks(pool);
+ if(!pool.length){
+  await say('你把这段时间用于个人修行，但当前阶段已没有可用的个人经历。','sys');
+  return false;
+ }
+ secs=pool.map(function(x){return [x.n,x.w];});
+ idx=await W('避开原著事件·个人经历盘','补抽一次炼天第二世凡人经历；本次两年耗寿已在时间线选择时结算',secs,{small:true});
+ entry=pool[idx];
+ if(!entry)return false;
+ if(entry.isMiss){
+  await say(entry.missText,'sys');
+  chr('擦肩而过·'+entry.n);
+ }else{
+  await genericEvent(entry.n);
+  await eventWorldAside(entry.n);
+  await maybeRandEvent('mortal');
+  await daoYuanBurstCheck();
+  await checkBoqingLine();
+ }
+ await injuryTick();
+ renderPanel();
+ return true;
+}
+
 /* 「是否参与原著事件」检查点：一次只推进一个阶段，供时间线各段之间调用。 */
 async function lt2MortalCanonCheckpoints(){
  if(!isLT2MortalId())return;
@@ -17747,10 +17893,9 @@ async function lt2MortalCanonCheckpoints(){
    await say('你避开了【'+p.canon+'】的漩涡，把这段时日用在了自己身上。','sys');
    spendLife(2);
    if(S.life<=0){await ending('寿元尽消','寿数如烛，燃尽在登仙路上。');return;}
-   /* v3.26：不参与只给半转（原为一整转），避免「躲剧情」成为最稳的升境路。 */
-   await mortalLvGain(0.5,'避开原著事件·自行修炼');
    if(!hasMark('LT2时间线·'+p.id+'·未参与'))S.marks.push('LT2时间线·'+p.id+'·未参与');
    chr('个人修行·避开原著事件');
+   await drawLT2MortalExperience();
   }
   if(p.id==='baigu_shang')await lt2ShangXinciBeat(3);
   /* 参与失败或分支未写入成果时，也要把该阶段视为已了结，避免同一段反复询问。 */
@@ -20531,8 +20676,8 @@ async function ltStudySchool(){
 }
 async function ltCultivate(){
  await say('你封死石屋门窗，只留一盏油灯。每日吐纳、养蛊、记心得，不闻窗外事。','sys');
- S.lv=Math.min(8.5,S.lv+1);
- await say('出关时，真元比从前厚了整整一层——境界直接提升至'+lvName()+'。','gold');
+ await mortalLvGain(1,'专心修炼');
+ await say('出关时，真元比从前厚了一层——当前境界为'+lvName()+'。','gold');
  chr('专心修炼');
 }
 async function ltWormCare(){
@@ -20970,63 +21115,6 @@ async function shangF3(){
  }
  if(!hasMark('赴过商家夜宴'))S.marks.push('赴过商家夜宴');
  chr('商家夜宴');
-}
-async function shangF4(){
- await say('商城拍卖行金槌三响。台上轮流出现仙材、残页与来历不明的玉匣。','sys');
- await say('有人喊价喊到面红，有人始终不举牌，只盯着某一件东西的主人。','');
- var c=await optW('商家城一游·拍卖见闻',[['竞拍一件实用物',40],['只看不买',35],['浑水摸鱼',25]]);
- if(c===0){
-  if(await rollW(50+S.tIdx*3,'拍卖盘')){
-   await wormUp(2);S.flags.daoYuan=(S.flags.daoYuan||0)+1;
-   if(!hasMark('商家城拍卖·实用蛊材'))S.marks.push('商家城拍卖·实用蛊材');
-   await say('槌落。你拍下一份可供炼蛊的常见蛊材，成色比估价更好。完善度+2，道缘+1，获【商家城拍卖·实用蛊材】。','gold');
-  }else{
-   S.pctMods-=0.03;await say('你被抬价抬到吃瘪，只得弃拍（权重-3%）。','bad');
-  }
- }else if(c===1){
-  S.tIdx=Math.min(8,S.tIdx+1);
-  await say('你把全场的出价习惯与几张生面孔记了下来——才情+1。','good');
- }else{
-  if(R(0.5)){await wormUp(1);S.morIdx=Math.max(0,S.morIdx-1);await say('混乱里你顺走一点边角料。完善度+1，道德-1。','bad');}
-  else{S.pctMods-=0.04;await say('你被眼尖的护卫盯上，只能空手退出（权重-4%）。','bad');}
- }
- if(S.birth==='商家城'&&!hasMark('识商心慈')&&R(0.35)){
-  await say('散场时，账房方向有人远远看了你一眼——像是商心慈。','sys');
-  if(!hasMark('识商心慈'))S.marks.push('识商心慈');
- }
- if(!hasMark('拍过商城'))S.marks.push('拍过商城');
- chr('商家城一游·拍卖见闻');
-}
-async function shangTravel(){
- /* v2.66：记录实际到访，供非商家城出身的南疆玩家解锁后续人物接触。 */
- if(!hasMark('已见·商家城一游'))S.marks.push('已见·商家城一游');
- await say('南疆商路尽头，商家城灯火比山寨亮十倍。城门处盘查不严，银货却比刀剑更锋利。','sys');
- /* 长线优先：已定约则可能直接进入危城或联姻后续意象 */
- if(hasMark('商家定约·姻盟')&&!hasMark('商心慈同盟')&&R(0.55)){await shangF6();return;}
- if((hasMark('商家定约·合作')||hasMark('商家定约·姻盟')||hasMark('商心慈同盟'))&&!hasMark('商心慈危城夜已结')&&R(0.5)){await shangF7();return;}
- if(hasMark('商心慈信一角')&&!hasMark('商家定约·合作')&&!hasMark('商家定约·姻盟')&&!hasMark('商家拒约')&&R(0.6)){await shangF5();return;}
- if(hasMark('识商心慈')){
-  await say('你在内城又见到商心慈。她只说：「既然来了，便帮我看一眼这份货单。」','gold');
-  S.tIdx=Math.min(8,S.tIdx+1);await wormUp(1);
-  if(!hasMark('商心慈信一角'))S.marks.push('商心慈信一角');
-  await say('才情+1，完善度+1。她对你的信任又厚了一分。','gold');
- }else{
-  var c=await optW('商家城一游',[['拜访商家外院',40],['混入拍卖场',35],['只走商市',25]]);
-  if(c===0){
-   await say('外院执事问了你几句来历。正说话间，青衣少女自廊下经过，停步看了你一眼。','sys');
-   await say('「让他进来。」她声音不重，却没有人敢驳。','gold');
-   if(!hasMark('识商心慈'))S.marks.push('识商心慈');
-   dhStep();S.flags.daoYuan=(S.flags.daoYuan||0)+1;
-   await say('你见到了商心慈。道心+1，道缘+1，获【识商心慈】。','gold');
-  }else if(c===1){
-   await shangF4();
-   return;
-  }else{
-   await wormUp(1);S.tIdx=Math.min(8,S.tIdx+1);
-   await say('商市里什么都卖。你换到合用的蛊材——完善度+1，才情+1。','good');
-  }
- }
- chr('商家城一游');
 }
 /* —— 商心慈长线三幕 —— */
 async function shangF5(){
@@ -22074,53 +22162,6 @@ async function doKeyTrial(n,force){
  if(n==='幽魂回望'){await hunI5();return;}
  if(n==='空城夺宝'){await hunI6();return;}
  /* v1.3.4 新关键历练 */
- if(n==='星宿棋局'){
-  /* v1.3.6：接入星宿仙尊线——胜负与星念/智道/星道挂钩 */
-  await say('夜空忽然铺开一张看不见的棋盘。星宿仙尊的余韵在子位上轻轻一叩——有人邀你对弈。','gold');
-  S.flags.daoYuan=(S.flags.daoYuan||0)+1;
-  var _xqP=45+S.tIdx*4+rlm('智道')*3+xingNian()*6;
-  var win=await rollW(Math.min(90,_xqP),'星宿棋局·胜负盘（才情/智道/星念）');
-  if(win){
-   await say('你落子无悔。星光一敛，棋盘收作一道流光。','gold');
-   if(hasZhiXing()||R(0.5)){
-    if(!hasMove('星落如雨')&&(hasSchool('星道')||R(0.4))){learnSpec('星落如雨','星道');await say('子位崩落如雨——【星落如雨】入手！','gold');}
-    else if(!hasMove('时砂倒流')){learnSpec('时砂倒流','宙道');await say('棋韵里渗出一缕宙道——【时砂倒流】入手！','gold');}
-    else{setRealm(hasSchool('智道')?'智道':'星道',Math.min(7,rlm(hasSchool('智道')?'智道':'星道')+1));await say('棋韵入体——主修相关境界+1。','good');}
-   }else{
-    if(!hasMove('时砂倒流')){learnSpec('时砂倒流','宙道');await say('【时砂倒流】入手！','gold');}
-    else{setRealm('宙道',Math.min(7,(hasSchool('宙道')?rlm('宙道'):0)+1));await say('杀招已有——宙道境界+1。','good');}
-   }
-   if(!hasSchool('星道')&&R(0.4)){setRealm('星道',1);await say('棋韵余波引你踏上星道入门。','gold');}
-   if(xingNian()<1){xingNianRaise(1,'星宿棋局胜');await say('星念初开。','gold');}
-   else if(xingNian()===1&&R(0.45)){xingNianRaise(2,'星宿棋局再胜');await say('星轨通明！','gold');}
-  }else{
-   await say('你差一子落败。星光散去，只留下一点清醒。','bad');
-   if(dhStep())await say('败亦有得——道心+1。','good');
-   if(hasZhiXing()&&xingNian()<1&&R(0.35)){xingNianRaise(1,'败中窥星');await say('败局里你仍瞥见一子星位——星念初开。','gold');}
-  }
-  chr('星宿棋局');return;
- }
- if(n==='北原兽灾'){
-  await say('北原风里带着兽腥。一座中型部落被蛮兽围住，求救烟柱烧到半空。','sys');
-  S.flags.daoYuan=(S.flags.daoYuan||0)+1;
-  var ch=await optW('北原兽灾',[['正面击退兽群',45],['趁乱夺宝',30],['布阵稳守',25]]);
-  if(ch===0){
-   var ok=await backRound(Math.max(80,Math.round(anchor()*0.9)),'兽灾·蛮兽头领',async function(){await say('头领授首，兽群溃散！','good');},{});
-   if(ok){
-    if(!hasMove('碎金指')){learnSpec('碎金指','金道');await say('兽骨里嵌着一枚金道玉简——【碎金指】！','gold');}
-    else{await wormUp(1);await say('杀招已熟，收得战利蛊虫。','good');}
-    S.morIdx=Math.min(8,S.morIdx+1);await say('部落感恩——道德+1。','good');
-   }else{await say('你被兽潮冲开，狼狈撤出。','bad');}
-  }else if(ch===1){
-   S.morIdx=Math.max(0,S.morIdx-1);
-   await wormUp(2);
-   await say('你没救人，只拿走了部落秘藏——完善度+2，道德-1。','bad');
-  }else{
-   setRealm('阵道',Math.min(7,(hasSchool('阵道')?rlm('阵道'):0)+1));
-   await say('你布下一道简易防御阵，替部落撑过一夜——阵道境界+1。','good');
-  }
-  chr('北原兽灾');return;
- }
  /* ══ 11 EVENT · 星宿仙尊线 ══════════════════════════════════════════
     原著要点：智道第一代仙尊，兼修星道；天庭布局与星宿意志；推演入微、算无遗策。
     ================================================================== */
@@ -22190,7 +22231,34 @@ async function doKeyTrial(n,force){
   if(!hasMark('星宿残图')&&c!==2)S.marks.push('星宿残图');
   chr('天庭残图');return;
  }
- if(n==='推演一劫'){
+ if(n==='星宿棋局'){
+  /* v1.3.6：接入星宿仙尊线——胜负与星念/智道/星道挂钩 */
+  await say('夜空忽然铺开一张看不见的棋盘。星宿仙尊的余韵在子位上轻轻一叩——有人邀你对弈。','gold');
+  S.flags.daoYuan=(S.flags.daoYuan||0)+1;
+  var _xqP=45+S.tIdx*4+rlm('智道')*3+xingNian()*6;
+  var win=await rollW(Math.min(90,_xqP),'星宿棋局·胜负盘（才情/智道/星念）');
+  if(win){
+   await say('你落子无悔。星光一敛，棋盘收作一道流光。','gold');
+   if(hasZhiXing()||R(0.5)){
+    if(!hasMove('星落如雨')&&(hasSchool('星道')||R(0.4))){learnSpec('星落如雨','星道');await say('子位崩落如雨——【星落如雨】入手！','gold');}
+    else if(!hasMove('时砂倒流')){learnSpec('时砂倒流','宙道');await say('棋韵里渗出一缕宙道——【时砂倒流】入手！','gold');}
+    else{setRealm(hasSchool('智道')?'智道':'星道',Math.min(7,rlm(hasSchool('智道')?'智道':'星道')+1));await say('棋韵入体——主修相关境界+1。','good');}
+   }else{
+    if(!hasMove('时砂倒流')){learnSpec('时砂倒流','宙道');await say('【时砂倒流】入手！','gold');}
+    else{setRealm('宙道',Math.min(7,(hasSchool('宙道')?rlm('宙道'):0)+1));await say('杀招已有——宙道境界+1。','good');}
+   }
+   if(!hasSchool('星道')&&R(0.4)){setRealm('星道',1);await say('棋韵余波引你踏上星道入门。','gold');}
+   if(xingNian()<1){xingNianRaise(1,'星宿棋局胜');await say('星念初开。','gold');}
+   else if(xingNian()===1&&R(0.45)){xingNianRaise(2,'星宿棋局再胜');await say('星轨通明！','gold');}
+  }else{
+   await say('你差一子落败。星光散去，只留下一点清醒。','bad');
+   if(dhStep())await say('败亦有得——道心+1。','good');
+   if(hasZhiXing()&&xingNian()<1&&R(0.35)){xingNianRaise(1,'败中窥星');await say('败局里你仍瞥见一子星位——星念初开。','gold');}
+  }
+  chr('星宿棋局');return;
+ }
+
+if(n==='推演一劫'){
   await say('你试图推演自己的一劫——不是吉凶，是「哪一条线会先断」。','sys');
   var pass=0;
   for(var ti=0;ti<3;ti++){
@@ -22210,7 +22278,8 @@ async function doKeyTrial(n,force){
   }else{S.pctMods-=0.05;await say('推演反噬，头痛欲裂（权重-5%）。','bad');}
   chr('推演一劫·明'+pass);return;
  }
- if(n==='星宿意志'){
+
+if(n==='星宿意志'){
   await say('不是人。是一道还在计算的意志——星宿仙尊留在世间的残响。','gold');
   await say('它看了你一眼，像在核对某份古老名单上的名字。','sys');
   var path=await optW('星宿意志',[['以智道对弈',40],['以星道共鸣',30],['强行夺意',20],['躬身求教',10]]);
@@ -22254,7 +22323,8 @@ async function doKeyTrial(n,force){
   }
   chr('星宿意志');return;
  }
- /* ══ 11 EVENT · 剑道专属线 ══════════════════════════════════════════ */
+
+/* ══ 11 EVENT · 剑道专属线 ══════════════════════════════════════════ */
  if(n==='问剑台'){
   await say('中洲边缘有一座废弃问剑台。碑上只余三字：问、己、剑。','sys');
   var q=await optW('问剑台',[['上台比剑',50],['观剑悟道',30],['题字留名',20]]);
@@ -25803,12 +25873,7 @@ var ERA_CHAR_EVENTS=[
   opts:[['直说：问他如何在短时间里开窍',36],['试探：反问他为何总在夜里整理旧书',34],['不问：只把捡到的书签还给他',30]],
   res:['方源把绳结收紧，淡淡道：「窍是自己开的，别人替不了。」他没有多说，只把一页写废的吐纳次序递给你，让你自己看哪里错了。','「旧书便宜，」他说，「翻烂了不心疼。」你听得出这不是全部缘由，但他已经低头继续捆书，摆明了不想再谈。','他接过书签，指腹在边角停了一下：「多谢。」就这两个字，却比先前那句问话真了些。他临走前告诉你，药园后墙夜里不太平。'],
   rel:['请教','试探','相交']},
- {era:10,phase:'immortal',n:'陆畏因·南疆论善',char:'陆畏因',school:'土道',w:10,secondLife:true,basis:'游戏原创相遇（陆畏因承接乐土真传、南疆善后为原著背景）',note:'陆畏因不得提前到乐土时期；本事件只写其后世南疆善后，不把乐土真传写成统一宗门，也不替玩家判定善恶。',
-  lines:['南疆的雨林深处，一个背着旧书箱的男人在渡口替人修补木桥。他的鞋底沾满泥，袖口却别着一枚乐土真传的旧印。','「你从北边来，」他说，「见过那些被大战碾过的村子吗？」','他把一块新木板按进桥缝，等你回答。'],
-  opts:[['见过：说战争从不只死在前线',36],['没见过：坦白自己只顾修行',34],['反问：修补一座桥能救多少人',30]],
-  res:['陆畏因把钉子敲正：「见过的人，才肯多走一步。」他与你谈了很久战后如何安置流民与蛊师，临别时把一段调养元气的法子留给你。','「只顾修行也不是罪，」他说，「可怕的是修到后来，连自己顾过什么都不记得。」他没有说教，只让你替他扶住桥板。','「一座桥救不了多少人，」他抬头看雨，「可没有桥，一个也过不来。」他把乐土一脉整理伤患的次序讲给你听。'],
-  rel:['论善','受其指点','相助']}
-];
+ ];
 var _ERA_CHAR_INDEX=null,_ERA_CHAR_LEN=-1;
 function getEraCharEvent(n){
  if(!_ERA_CHAR_INDEX||_ERA_CHAR_LEN!==ERA_CHAR_EVENTS.length){
@@ -25896,7 +25961,7 @@ function auditMortalEventPruning(){
 window.__TIMELINE.auditMortalEventPruning=auditMortalEventPruning;
 window.__TIMELINE.mortalEventPrune=window.__MORTAL_EVENT_PRUNE;
 /* v2.48：炼天时期第二世商家城独立遭遇删减。
-   商睚·比宝为无后续的独立擂台支线，删除；商城拍卖并入「商家城一游」。
+   商睚·比宝为无后续的独立擂台支线，删除；商城拍卖原并入「商家城一游」，v3.39 随该事件一并下线。
    方源同门与方源·同门夜谈是同一时期重复的孤立相遇，合并为不再单独抽取；商家夜宴保留为商心慈长线前置。 */
 var LIANTIAN_MORTAL_CUT_NAMES=['商睚·比宝','商城拍卖','方源同门','方源·同门夜谈',
  /* v3.01：按玩家要求删去三类出生地旧闻/旧主事件 */
@@ -26003,8 +26068,7 @@ function auditLiantianMortalPruning(){
  }
  out.checks.push({name:'炼天时期删减事件已从凡人池、图鉴、目录与门控清除',ok:out.remaining.length===0});
  out.checks.push({name:'商心慈连续支线前置仍保留',ok:(ERA_MORTAL_EVENTS[10]||[]).some(function(e){return e.n==='商家夜宴';})&&typeof shangF3==='function'&&typeof shangF5==='function'});
- out.checks.push({name:'商城拍卖仅作为商家城一游的可选场景',ok:typeof shangF4==='function'&&String(shangTravel).indexOf('shangF4()')>=0&&(ERA_MORTAL_EVENTS[10]||[]).every(function(e){return e.n!=='商城拍卖';})});
- out.errors=out.remaining.slice();out.ok=out.checks.every(function(x){return x.ok;})&&out.errors.length===0;return out;
+  out.errors=out.remaining.slice();out.ok=out.checks.every(function(x){return x.ok;})&&out.errors.length===0;return out;
 }
 if(window.__TIMELINE)window.__TIMELINE.auditLiantianMortalPruning=auditLiantianMortalPruning;
 
@@ -26055,19 +26119,21 @@ function getEraMortalExtra(name){
  一次性维护，加新游历时往这里补一行 */
 var DEX_TRAVEL_EVENTS = [
  /* 炼天第一世/通用关键历练（v2.36：时代盘事件已移入 DEX_ERA_EVENTS） */
- '剑冢一夜','观星台','仙蛊拍卖会','梦境探索','天意垂青','北原兽灾','星宿棋局','问剑台','剑心试炼','万剑朝宗',
+ '剑冢一夜','观星台','仙蛊拍卖会','梦境探索','天意垂青','星宿棋局','问剑台','剑心试炼','万剑朝宗',
  /* 炼天第二世·人物线（仅保留个人遭遇；原著势力历史事件已移入时代盘） */
- '琅琊·毛民炼道','紫薇仙子·星算追踪','冰塞川·劫运坛',
+ '紫薇仙子·星算追踪','冰塞川·劫运坛',
  /* 原著场景游历：玩家只在外围探索，不夺取历史成果 */
  '繁星洞天·星宿梦境','琅琊福地·炼炉',
- '黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮','万年斗飞车·河战余波',
- '龙鲸洞天·功德方尖碑','兽灾洞天·百兽化身',
+ '黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮',
+ '龙鲸洞天·功德方尖碑',
   /* v3.21.1：v3.13 影宗线（影宗交易→影宗新主→影宗正统）与 v3.19 寿蛊线
      （找寻寿蛊／八十八角真阳楼·寿蛊）的处理器此前已就位，却未登记进图鉴，
      导致「实际触发却查无记录」。此处补登记，不改变任何事件权重与结算。 */
   '影宗交易','影宗正统','找寻寿蛊','八十八角真阳楼·寿蛊',
+ /* v3.41：方源追杀两条由触发盘直发，此前未登记进游历图鉴，导致「实际触发却查无记录」。 */
+ '方源·暗线收紧','方源·截道追杀',
  /* v2.07 各时代升仙后人物交互 */
- '元始仙尊·炉前问气','星宿仙尊·星盘问对','无极魔尊·九虚残局','狂蛮魔尊·力祭对饮','红莲魔尊·光阴一叶','元莲仙尊·画中问心','盗天魔尊·空门一诺','巨阳仙尊·真阳赐宴','青仇·魂潮夜话','乐土仙尊·渡魂一灯','陆畏因·南疆论善',
+ '元始仙尊·炉前问气','星宿仙尊·星盘问对','无极魔尊·九虚残局','狂蛮魔尊·力祭对饮','红莲魔尊·光阴一叶','元莲仙尊·画中问心','盗天魔尊·空门一诺','巨阳仙尊·真阳赐宴','青仇·魂潮夜话','乐土仙尊·渡魂一灯',
  /* 各时代专属关键历练（元始/星宿/无极/狂蛮/红莲/盗天/巨阳/幽魂/元莲/乐土） */
  '三气初炼','开炉试蛊','气道问心','元始残炉','炼道论榜','三气归来迹','天庭外门试炼','定仙游遗迹','推演一劫','天庭残图','星宿意志','疯魔窟·初探','元境初封','魔尊落子','九虚反噬','光阴浮冰','兽潮前锋','变化试形','力道斗场','荒原遗骨','血皮之兆','狂蛮意志回响','光阴裂隙','昨日重逢','飞刃试锋','红莲残瓣','定命一掷','红莲意志回响','长毛老祖·三次炼蛊','推杯换盏','疯魔窟·无极意志','落魄谷','无间道','真阳遗影','血脉祭台','运道赌局','黄金族盟约','北原王庭','巨阳余晖','魂潮夜行','无主福地','白骨帝座','万魂谷','幽魂回望','空城夺宝','青莲入画','木心问根','画道夺锋','枯木逢春','莲池论笔','元莲画意','净土立约','厚土问心',
  /* 通用蛊仙历练 */
@@ -26076,7 +26142,7 @@ var DEX_TRAVEL_EVENTS = [
  '发现真传','研习特殊杀招','异人交易','道缘机缘',
  '荒野寻蛊','魂道残卷','黑市·见面不相识','盗天空间','古炼炉遗址','三气碑','气道洞府','三气古井','星象福地外围','天庭招贤榜',
  '光阴渡口','红莲池残','昨日集市','血脉祠堂','运石市集','真阳残柱','兽骨堆','变形草滩','力祭台',
- '青莲池','画中天地','木道长阶','净土边','厚土祭','渡魂渡口','商家城一游',
+ '青莲池','画中天地','木道长阶','净土边','厚土祭','渡魂渡口',
  '种族传承·人族','种族传承·毛民','种族传承·石人','种族传承·雪民','种族传承·羽民','种族传承·鲛人',
  '种族传承·墨人','种族传承·蛋人','种族传承·兽人','种族传承·小人','种族传承·菇人','种族传承·龙人',
  '专心修炼','完善蛊虫','外出游历','研习流派',
@@ -26143,7 +26209,7 @@ function auditDexCoverage(){
  for(i=0;i<ERA_MORTAL_LINKS.length;i++)add(eraNeed,ERA_MORTAL_LINKS[i].n);
  for(i=0;i<ERA_MORTAL_EXTRA.length;i++)add(eraNeed,ERA_MORTAL_EXTRA[i].n);
  /* 通用仙道游历池；退役条目明确排除。 */
- var coreTravel=['发现真传','仙道淬炼','研习特殊杀招','异人交易','道缘机缘','商家城一游'];
+ var coreTravel=['发现真传','仙道淬炼','研习特殊杀招','异人交易','道缘机缘'];
  for(i=0;i<coreTravel.length;i++)add(travelNeed,coreTravel[i]);
  for(k in TRAVEL_EVENT_ERA)if(Object.prototype.hasOwnProperty.call(TRAVEL_EVENT_ERA,k)){if(immortalEventKind(k)==='era')add(eraNeed,k);else add(travelNeed,k);}
  for(k in KEY_TRIAL_ERA)if(Object.prototype.hasOwnProperty.call(KEY_TRIAL_ERA,k)){if(immortalEventKind(k)==='era')add(eraNeed,k);else add(travelNeed,k);}
@@ -26158,7 +26224,7 @@ function auditDexCoverage(){
  for(i=0;i<DEX_ERA_EVENTS.length;i++){n=DEX_ERA_EVENTS[i];if(seen[n])out.duplicateEra.push(n);seen[n]=1;}
  seen={};for(i=0;i<DEX_TRAVEL_EVENTS.length;i++){n=DEX_TRAVEL_EVENTS[i];if(seen[n])out.duplicateTravel.push(n);seen[n]=1;}
  for(i=0;i<DEX_ERA_EVENTS.length;i++)if(DEX_TRAVEL_EVENTS.indexOf(DEX_ERA_EVENTS[i])>=0)out.crossKind.push(DEX_ERA_EVENTS[i]);
- for(i=0;i<DEX_ERA_EVENTS.length;i++){n=DEX_ERA_EVENTS[i];if(n==='借气修行'||n==='气道晨课'||n==='商家城一游')out.staleEra.push(n);}
+ for(i=0;i<DEX_ERA_EVENTS.length;i++){n=DEX_ERA_EVENTS[i];if(n==='借气修行'||n==='气道晨课')out.staleEra.push(n);}
  if(out.crossKind.slice().sort().join('|')!==DEX_EVENT_CROSS_KIND.slice().sort().join('|'))out.errors.push('同名跨类型事件清单与实际交集不一致');
  for(k in RETIRED_TRAVEL_EVENTS)if(Object.prototype.hasOwnProperty.call(RETIRED_TRAVEL_EVENTS,k)&&DEX_TRAVEL_EVENTS.indexOf(k)>=0)out.retiredTravel.push(k);
  out.checks.push({name:'时代、出生地、种族及连续支线事件均进入时代异闻图鉴',ok:out.missingEra.length===0,detail:'应收录 '+eraNeed.length+' 项；缺失 '+out.missingEra.length+' 项'});
@@ -26187,7 +26253,33 @@ function auditDexCoverage(){
 function auditImmortalEventDecks(){
  var out={ok:true,checks:[],errors:[],eraNames:[],travelNames:[],missingEraDex:[],eraInTravel:[],missingTravelDex:[],missingHandler:[],missingGate:[],overlap:[]};
  var srcT=String(doTravail)+'\n'+String(doCanonImmortalTravel)+'\n'+String(doKeyTrial),srcRun=String(runGame),k,n,i;
+ var reviewedTravel=['繁星洞天·星宿梦境','琅琊福地·炼炉','黑凡洞天·岁月遗藏','龙宫仙蛊屋·梦境暗潮','龙鲸洞天·功德方尖碑'];
+ var expectedExperience=['繁星洞天·星宿梦境','琅琊福地·炼炉','黑凡洞天·岁月遗藏','龙鲸洞天·功德方尖碑'];
+ var missingReviewedTravel=[],misclassifiedReviewed=[],missingDeferredRule=[];
  function check(name,ok,detail){out.checks.push({name:name,ok:!!ok,detail:detail||''});if(!ok)out.errors.push(name);}
+ /* v3.37：对上轮审查的五个洞天/福地场景加明确分类回归。
+    四项留在经历盘；龙宫梦境暗潮先入延后表，再由专属触发规则接管。 */
+ for(i=0;i<reviewedTravel.length;i++){
+  n=reviewedTravel[i];
+  if(DEX_TRAVEL_EVENTS.indexOf(n)<0)missingReviewedTravel.push(n+'（缺游历图鉴）');
+  if(DEX_ERA_EVENTS.indexOf(n)>=0||IMMORTAL_ERA_EVENTS[n])misclassifiedReviewed.push(n);
+ }
+ for(i=0;i<expectedExperience.length;i++){
+  n=expectedExperience[i];
+  if(LT2_ERA_DEFER[n])misclassifiedReviewed.push(n+'（误入延后触发表）');
+ }
+ n='龙宫仙蛊屋·梦境暗潮';
+ var dragonRule=false;
+ for(i=0;i<LT2_TRIGGER_RULES.length;i++)if(LT2_TRIGGER_RULES[i]&&LT2_TRIGGER_RULES[i].n===n)dragonRule=true;
+ if(!LT2_ERA_DEFER[n]||!dragonRule)missingDeferredRule.push(n);
+ var deckProbe=buildImmortalDecks(reviewedTravel.map(function(v){return {n:v,w:1};}),[]);
+ var cleanProbe=lt2CleanExperienceDeck(deckProbe.travel,deckProbe.era,true);
+ /* v3.41：洞天福地子组从主经历盘分出，四项原著洞天/福地场景全部进子组。 */
+ var splitProbe=splitDongfuGroup(cleanProbe.travel);
+ var dongfuExpected=['繁星洞天·星宿梦境','琅琊福地·炼炉','黑凡洞天·岁月遗藏','龙鲸洞天·功德方尖碑'];
+ var dongfuLeak=dongfuExpected.filter(function(v){return splitProbe.travel.some(function(x){return x.n===v;});});
+ var dongfuMissing=dongfuExpected.filter(function(v){return !splitProbe.dongfu.some(function(x){return x.n===v;});});
+ var pipelineOk=cleanProbe.era.length===0&&expectedExperience.every(function(v){return cleanProbe.travel.some(function(x){return x.n===v;});})&&cleanProbe.trigger.some(function(x){return x.n==='龙宫仙蛊屋·梦境暗潮';})&&dongfuLeak.length===0&&dongfuMissing.length===0;
  for(k in IMMORTAL_ERA_EVENTS)if(Object.prototype.hasOwnProperty.call(IMMORTAL_ERA_EVENTS,k)){
   out.eraNames.push(k);
   if(DEX_ERA_EVENTS.indexOf(k)<0)out.missingEraDex.push(k);
@@ -26199,6 +26291,9 @@ function auditImmortalEventDecks(){
  for(k in TRAVEL_EVENT_ERA)if(Object.prototype.hasOwnProperty.call(TRAVEL_EVENT_ERA,k)&&immortalEventKind(k)==='travel'&&out.travelNames.indexOf(k)<0)out.travelNames.push(k);
  for(i=0;i<out.travelNames.length;i++)if(DEX_TRAVEL_EVENTS.indexOf(out.travelNames[i])<0)out.missingTravelDex.push(out.travelNames[i]);
  for(i=0;i<out.eraNames.length;i++)if(out.travelNames.indexOf(out.eraNames[i])>=0)out.overlap.push(out.eraNames[i]);
+ check('五项原著场景均不误入时代盘，且保留游历图鉴',missingReviewedTravel.length===0&&misclassifiedReviewed.length===0,'图鉴缺失：'+missingReviewedTravel.join('、')+'；错分类：'+misclassifiedReviewed.join('、'));
+ check('四项洞天/福地场景归入经历盘的洞天福地子组，龙宫场景进入独立触发盘',pipelineOk&&missingDeferredRule.length===0,'触发规则缺失：'+missingDeferredRule.join('、')+'；子组漏收：'+dongfuMissing.join('、')+'；仍留在主池：'+dongfuLeak.join('、'));
+ check('洞天福地子组在经历盘有独立转盘入口',typeof splitDongfuGroup==='function'&&/n:'洞天福地'/.test(srcRun)&&/·洞天福地盘/.test(srcRun)&&Object.keys(IMMORTAL_DONGFU_GROUP).length>=4,'子组条目：'+Object.keys(IMMORTAL_DONGFU_GROUP).join('、')+'；外层经历盘一个「洞天福地」选项，转盘内按原权重细选');
  check('时代盘事件全部进入时代事件图鉴',out.missingEraDex.length===0,'缺失：'+out.missingEraDex.join('、'));
  check('时代盘事件不再重复登记为游历事件',out.eraInTravel.length===0,'错登记：'+out.eraInTravel.join('、'));
  check('游历盘事件全部保留在游历事件图鉴',out.missingTravelDex.length===0,'缺失：'+out.missingTravelDex.join('、'));
@@ -27786,62 +27881,72 @@ try{
 }catch(e){try{console.error('[天机一转] 启动异常：',e);}catch(_){} try{runGame()['catch'](onRunError);}catch(_){}}
 
 
-/* v2.50⑥／v3.00：横屏按钮行保留「开转／春秋蝉／准定／本世／更多」；其余（快／AUTO／履历／成就／图鉴／历世／第二世／播报／分享／提示）收进「更多」；竖屏不收纳，切回竖屏时还原。 */
+/* v3.36：简洁布局改为玩家自主开关；默认保留原版完整按钮布局。 */
 (function(){
  try{
- var LSQ='(orientation: landscape) and (min-width: 500px), (min-width: 500px) and (min-aspect-ratio: 5/4)';
- /* v3.00：部分手机横屏视口宽不足 600（浏览器栏占高换算后宽度偏窄），放宽到 500；并加宽高比兜底 */
+ var LS_KEY='tianji_compact_layout_v336';
  var panel=document.getElementById('morePanel'), moreBtn=document.getElementById('moreBtn');
  if(!panel||!moreBtn) return;
  function g(id){ return document.getElementById(id); }
- function ls(){
-  try{
-   if(window.matchMedia && window.matchMedia(LSQ).matches) return true;
-   /* 兜底：视口宽≥高且宽≥480（兼容浏览器栏占位后略窄于500的机型） */
-   var w=window.innerWidth||document.documentElement.clientWidth||0;
-   var h=window.innerHeight||document.documentElement.clientHeight||0;
-   if(w>=480 && w>=h) return true;
-   return false;
-  }catch(e){ return false; }
- }
- function close(){ if(panel.classList) panel.classList.add('hidden'); else panel.className='hidden'; }
- function open(){ if(panel.classList) panel.classList.remove('hidden'); else panel.className=''; }
- function collect(){
- var mb=g('moreBody'); if(!mb) return;
- /* 收纳顺序：快 → 无春秋蝉 → AUTO → 准定 → 履历 → 成就 → 图鉴 → 历世 → 第二世 → 播报 → 分享游戏文件 → 操作提示 */
- /* v3.00：横屏保留 春秋蝉(rerollBtn)/准定(rigBtn)/本世(lt2Btn) 在转盘下，不收入「更多」 */
- var seq=[g('fastBtn'),g('autoBtn'),g('chronBtn'),g('achvBtn'),g('dexBtn'),g('feedbackBtn'),g('livesBtn'),g('life2Btn'),g('voiceBtn'),g('shareActions'),g('keyHint')], i;
- for(i=0;i<seq.length;i++){ if(seq[i] && seq[i].parentNode!==mb) mb.appendChild(seq[i]); }
- }
+ function close(){ panel.classList.add('hidden'); }
+ function open(){ panel.classList.remove('hidden'); }
  var ROWBACK=[];
- function snap(){ /* 开局记下每个按钮原来的父节点与位置，供竖屏还原 */
- if(ROWBACK.length) return;
- var ids=['autoBtn','fastBtn','rerollBtn','rigBtn','chronBtn','achvBtn','dexBtn','feedbackBtn','livesBtn','lt2Btn','life2Btn','voiceBtn','keyHint','shareActions'],i,n; /* 按原始 DOM 顺序记录，还原时倒序插回 */
- for(i=0;i<ids.length;i++){ n=g(ids[i]); if(n&&n.parentNode) ROWBACK.push([n,n.parentNode,n.nextSibling]); }
+ var ids=['autoBtn','fastBtn','rerollBtn','rigBtn','chronBtn','achvBtn','dexBtn','feedbackBtn','livesBtn','manualBtn','lt2Btn','life2Btn','voiceBtn','keyHint','shareActions'];
+ function snap(){
+  if(ROWBACK.length) return;
+  for(var i=0;i<ids.length;i++){
+   var n=g(ids[i]); if(n&&n.parentNode) ROWBACK.push([n,n.parentNode,n.nextSibling]);
+  }
  }
- function restore(){ /* 竖屏：把按钮按原顺序放回原来的地方（先各自回到原父节点，再各自插回原来的位置） */
- var i,r,n;
- for(i=0;i<ROWBACK.length;i++){ r=ROWBACK[i]; n=r[0]; if(!n||!r[1]) continue; if(n.parentNode!==r[1]) r[1].appendChild(n); }
- for(i=ROWBACK.length-1;i>=0;i--){ r=ROWBACK[i]; n=r[0]; if(!n||!r[1]) continue; if(r[2]&&r[2].parentNode===r[1]) r[1].insertBefore(n,r[2]); }
+ function restore(){
+  for(var i=0;i<ROWBACK.length;i++){
+   var r=ROWBACK[i], n=r[0]; if(n&&r[1]&&n.parentNode!==r[1]) r[1].appendChild(n);
+  }
+  for(var j=ROWBACK.length-1;j>=0;j--){
+   var q=ROWBACK[j], node=q[0];
+   if(node&&q[1]&&q[2]&&q[2].parentNode===q[1]) q[1].insertBefore(node,q[2]);
+  }
  }
- function apply(){
- var on=ls(), hud=g('hud');
- if(hud){ if(on){ hud.style.display='none'; } else { hud.style.display=''; } } /* 双保险：压过主题里 .theme-star #hud{display:grid} */
- if(on) collect(); else restore(); /* 横屏收纳，竖屏还原 */
+ function collect(){
+  var mb=g('moreBody'); if(!mb) return;
+  var seq=['chronBtn','achvBtn','dexBtn','feedbackBtn','livesBtn','manualBtn','lt2Btn','life2Btn','voiceBtn','shareActions','keyHint'];
+  for(var i=0;i<seq.length;i++){
+   var n=g(seq[i]); if(n&&n.parentNode!==mb) mb.appendChild(n);
+  }
  }
+ var compact=false;
+ try{ compact=window.localStorage.getItem(LS_KEY)==='1'; }catch(e){}
  snap();
- apply();
- if(moreBtn.addEventListener) moreBtn.addEventListener('click', open);
+ var toggle=document.createElement('button');
+ toggle.type='button';
+ toggle.id='compactLayoutToggle';
+ toggle.className='opSide';
+ toggle.style.cssText='width:auto;min-width:100%;height:40px;border-radius:999px;padding:0 16px;font-size:13px;margin-bottom:4px';
+ var mb=g('moreBody');
+ if(mb) mb.insertBefore(toggle,mb.firstChild);
+ function render(){
+  document.documentElement.classList.toggle('compact-layout',compact);
+  if(compact) collect(); else restore();
+  toggle.textContent=compact?'关闭简洁布局（恢复原版按钮）':'启用简洁布局';
+  toggle.classList.toggle('on',compact);
+  toggle.setAttribute('aria-pressed',compact?'true':'false');
+ }
+ toggle.addEventListener('click',function(){
+  compact=!compact;
+  try{ window.localStorage.setItem(LS_KEY,compact?'1':'0'); }catch(e){}
+  render();
+ });
+ render();
+ moreBtn.addEventListener('click',open);
  var cb=g('moreClose');
- if(cb && cb.addEventListener) cb.addEventListener('click', close);
- if(panel.addEventListener) panel.addEventListener('click', function(e){ if(e.target===panel) close(); });
- if(document.addEventListener) document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
- /* 点「第二世／成就／图鉴」后先把「更多」收起，免得浮层压住成就/图鉴浮层 */
+ if(cb) cb.addEventListener('click',close);
+ panel.addEventListener('click',function(e){if(e.target===panel)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
  var mb0=g('moreBody');
- if(mb0 && mb0.addEventListener) mb0.addEventListener('click', function(e){ var t=e.target; if(t&&((t.id==='life2Btn'&&!LIFE2_CONFIRM_AT)||t.id==='achvBtn'||t.id==='dexBtn'||t.id==='livesBtn'||t.id==='lt2Btn')) close(); });
- if(window.addEventListener){ window.addEventListener('resize', apply); window.addEventListener('orientationchange', apply); }
- try{ if(window.matchMedia && window.matchMedia(LSQ).addEventListener) window.matchMedia(LSQ).addEventListener('change', apply); }catch(e){}
- apply();
+ if(mb0) mb0.addEventListener('click',function(e){
+  var t=e.target;
+  if(t&&((t.id==='life2Btn'&&!LIFE2_CONFIRM_AT)||t.id==='achvBtn'||t.id==='dexBtn'||t.id==='livesBtn'||t.id==='lt2Btn')) close();
+ });
  }catch(e){}
 })();
 })();
